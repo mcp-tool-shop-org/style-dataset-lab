@@ -245,8 +245,8 @@
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 11,
-        "lines": 61,
+        "commits": 12,
+        "lines": 64,
         "path": ".gitignore"
       },
       {
@@ -301,7 +301,7 @@
       },
       {
         "commits": 31,
-        "lines": 790,
+        "lines": 786,
         "path": "atlas/README.md"
       },
       {
@@ -311,17 +311,17 @@
       },
       {
         "commits": 31,
-        "lines": 2591,
+        "lines": 2558,
         "path": "atlas/page.json"
       },
       {
         "commits": 31,
-        "lines": 61736,
+        "lines": 61935,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 31,
-        "lines": 46768,
+        "lines": 46770,
         "path": "atlas/structure.json"
       },
       {
@@ -655,8 +655,8 @@
         "path": "lib/workflow-profiles.js"
       },
       {
-        "commits": 11,
-        "lines": 654,
+        "commits": 12,
+        "lines": 666,
         "path": "package-lock.json"
       },
       {
@@ -7181,7 +7181,7 @@
       },
       {
         "commits": 1,
-        "lines": 43,
+        "lines": 45,
         "path": "scripts/colab/lane3/colab-window.toml"
       },
       {
@@ -7201,7 +7201,7 @@
       },
       {
         "commits": 1,
-        "lines": 285,
+        "lines": 291,
         "path": "scripts/colab/lane3/vm_job.sh"
       },
       {
@@ -7480,8 +7480,8 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 3,
-        "lines": 5970,
+        "commits": 4,
+        "lines": 8261,
         "path": "site/package-lock.json"
       },
       {
@@ -7706,7 +7706,7 @@
       },
       {
         "commits": 1,
-        "lines": 116,
+        "lines": 127,
         "path": "tests/colab/test_colab_runner_manifests.py"
       },
       {
@@ -8095,9 +8095,17 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-11-27T06:01:04.091Z",
+  "generatedAt": "2026-12-05T18:23:41.800Z",
   "generatedFrom": {
-    "commit": "c52019608b504d0c173a37f5b39827d2e3b0e524"
+    "commit": "4b53b1286825ca65ce4ad405150eb6fe3be79ced"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [
     {
@@ -8439,9 +8447,9 @@
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 11,
+      "either": 12,
       "shared": 7,
-      "strength": 0.636364
+      "strength": 0.583333
     },
     {
       "a": "package.json",
@@ -8601,16 +8609,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-11-26T23:31:58-05:00",
+    "headDate": "2026-12-01T06:43:33-05:00",
     "inScopeFiles": 2452,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 144,
+    "qualifyingCommits": 146,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-31T04:31:58.000Z",
+    "since": "2026-06-04T11:43:33.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

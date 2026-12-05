@@ -25,7 +25,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "bd482d378ae146c558046c0b06afd9be728b47e044ca7e2e08eab6985c7e06df",
+          "hash": "14d0695b78d6c50786a71fcddf39e33313ef27fd5b78c61bdf4e3c2ff699e586",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -489,6 +489,20 @@
             }
           ],
           "hash": "e5a37016259e53a3efe600ed550f4b9119ac2016c7f2b91377d93916ff43c92e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 22,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "lib/captions.js",
             "lib/rows.js",
@@ -502,6 +516,12 @@
             "lib/export.js",
             "lib/log.js",
             "lib/rows.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/yaml"
+            }
           ],
           "path": "lib/adapters/ai-toolkit.js"
         },
@@ -1691,6 +1711,26 @@
             }
           ],
           "hash": "00dca14e0fbe686e2dec810e3fe464ca91041509bbf332826e8b80d3e97541db",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "parse"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/yaml"
+            }
+          ],
           "path": "lib/canon-build/frontmatter.js"
         },
         {
@@ -4351,6 +4391,7 @@
             "projects/ai-eye-test/compositor/compositor.py"
           ],
           "path": "projects/ai-eye-test/compositor/test_compositor.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4375,6 +4416,7 @@
             "projects/ai-eye-test/compositor/phase2.py"
           ],
           "path": "projects/ai-eye-test/compositor/test_phase2.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12702,7 +12744,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "a71cd5be4ab8c32853d99bd41017557f35adcebc1df718dd3205ebb8f74f61f8",
+          "hash": "24b1ffb4972659b6c892d5fdfcf97a76dba371e92dd446bcd8445043c0f664ef",
           "path": "package-lock.json"
         },
         {
@@ -13216,6 +13258,23 @@
             }
           ],
           "hash": "5fd33e898cf5d133de0d90b55b63703efff80f983e925fa9a21c3e57d1922d18",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "parse"
+                },
+                {
+                  "name": "stringify"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "lib/canon-build/load-config.js",
             "lib/canon-build/load-entry.js",
@@ -13235,6 +13294,12 @@
             "lib/freeze-stamp.js",
             "lib/paths.js",
             "scripts/_shared-args.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/yaml"
+            }
           ],
           "path": "scripts/canon-freeze.js"
         },
@@ -13270,6 +13335,20 @@
             }
           ],
           "hash": "304b62093a9036d7051c59483113d3813019d1182eb46006fb253791f2d3d6ce",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "stringify"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "lib/canon-build/load-config.js",
             "lib/canon-build/load-entry.js",
@@ -13287,6 +13366,12 @@
             "lib/freeze-stamp.js",
             "lib/paths.js",
             "scripts/_shared-args.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/yaml"
+            }
           ],
           "path": "scripts/canon-unfreeze.js"
         },
@@ -17131,10 +17216,62 @@
       "files": [
         {
           "hash": "8fd53a2b65dadb1b31ba703538b39e09763426485d26a986c350d40d197fdc49",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "5ec4d99a215539afd0754989ab5f620558f5a98d8c4244a9c801246d4b1165cf",
+          "hash": "57694d9ec4d91f8bf17d350c6154eb8fe991671d6b95be1748fd387d93da66dc",
           "path": "site/package-lock.json"
         },
         {
@@ -17148,6 +17285,38 @@
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -17230,6 +17399,68 @@
         },
         {
           "hash": "851c407daae29e28aa8948da9f068bbed551921b5a1855e0fd3ff460d03a511d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/layouts/SiteLayout.astro",
@@ -17240,11 +17471,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "ad0964566b6457cc47ac4ac9af0774218a00ac8fdc1d978654f0e9e2e0a787b3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -17525,6 +17783,7 @@
             "scripts/checkpoint-eval/checkpoint_eval.py"
           ],
           "path": "tests/checkpoint_eval/test_checkpoint_eval.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17903,6 +18162,7 @@
             "scripts/colab/classify_install_log.py"
           ],
           "path": "tests/colab/test_classify_install_log.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17913,6 +18173,7 @@
           ],
           "hash": "0d64092c4854e4c42cf147fe5d6341961e6aa32142a661de700db61df801bc00",
           "path": "tests/colab/test_colab_runner_manifests.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17926,6 +18187,7 @@
             "scripts/colab/lane1_render.py"
           ],
           "path": "tests/colab/test_lane1_jobs_from_canon.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17956,6 +18218,7 @@
             "scripts/colab/lane3_rung.py"
           ],
           "path": "tests/colab/test_lane1_render.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17995,6 +18258,7 @@
             "scripts/colab/lane3_rung.py"
           ],
           "path": "tests/colab/test_lane3_gpu_rung.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18010,6 +18274,7 @@
             "scripts/colab/lane3_rung.py"
           ],
           "path": "tests/colab/test_lane3_inprocess_fix3.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18023,6 +18288,7 @@
           ],
           "hash": "53ca09528cb6b815da5b0221189b78e5d8d223a67fb78ebcff96ab2f2dca871d",
           "path": "tests/colab/test_lane3_install_stub.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18035,6 +18301,7 @@
             "tests/colab/fixtures/fake_colab.py"
           ],
           "path": "tests/colab/test_lane3_local_wheels_lock.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18059,6 +18326,7 @@
             "scripts/colab/lane3/walk_probe.py"
           ],
           "path": "tests/colab/test_lane3_walk_probe.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18080,7 +18348,8 @@
           "importsFiles": [
             "tests/colab/fixtures/fake_colab.py"
           ],
-          "path": "tests/colab/test_preflight_resolve.py"
+          "path": "tests/colab/test_preflight_resolve.py",
+          "pytestStyle": true
         },
         {
           "hash": "2494c82673dea71514b707801c820353d9a7a79aa2620e55a8f87a731b6b7b13",
@@ -18615,8 +18884,28 @@
         },
         {
           "hash": "30ce86bddd44f50af737bd57d5b124f04b2695ddf34305b9efb7e3b0c47a973a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "lib/adapters/ai-toolkit.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/yaml"
+            }
           ],
           "path": "tests/lib-pipeline/ai-toolkit-adapter.test.js",
           "testFramework": "node --test"
@@ -18729,10 +19018,30 @@
         },
         {
           "hash": "1f0a7b833584c154dcb7735a6b11b40ca951ad069afd2b00406a2ddd5aa16192",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "lib/adapters/ai-toolkit.js",
             "lib/train-runs.js",
             "lib/training-profiles.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/yaml"
+            }
           ],
           "path": "tests/lib-pipeline/lane3-train-guards.test.js",
           "testFramework": "node --test"
@@ -20163,9 +20472,9 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c52019608b504d0c173a37f5b39827d2e3b0e524",
+    "commit": "4b53b1286825ca65ce4ad405150eb6fe3be79ced",
     "tracked": 2447
   },
   "landings": [
@@ -23180,7 +23489,110 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "@mcptoolshop/style-dataset-lab",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "3.7.0"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "3.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "yaml",
+      "purl": "pkg:npm/yaml",
+      "range": "^2.8.3",
+      "version": "2.9.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "c8",
+      "purl": "pkg:npm/c8",
+      "range": "^12.0.0",
+      "version": "12.0.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.1",
+      "version": "0.42.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.3",
+      "version": "7.4.13",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "Publish"
+      ],
+      "how": "named by the publish",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/style-dataset-lab",
+      "purl": "pkg:npm/%40mcptoolshop/style-dataset-lab",
+      "repository": "https://github.com/mcp-tool-shop-org/style-dataset-lab",
+      "version": "3.7.0"
+    }
+  ],
   "submodules": [],
   "symlinks": [],
   "testFiles": 129,
