@@ -1,14 +1,14 @@
 # style-dataset-lab: how it works
 
-Mapped at 2026-11-27 from commit c520196 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 4b53b12 by Atlas 1.28.0.
 
 ## What this is
 
 13 parts, mostly JSON data (1793 files); code in JavaScript (248), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 4 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
 
-## What changed since 2026-11-27 (aa51a03)
+## What changed since 2026-11-27 (c520196)
 
-Nothing structural changed since 2026-11-27; 5 files changed content.
+Nothing structural changed since 2026-11-27; 3 files changed content.
 
 ## What comes in
 
@@ -115,7 +115,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, runtime/, schemas/, site/, templates/ and workflows/; 43 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root, site/ and workflows/. The data in runtime/, schemas/ and templates/ is written by no code this map names; 43 writes with paths built at run time may land here.
 
 ## Where to start
 
