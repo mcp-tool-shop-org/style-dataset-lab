@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.7.1] - 2026-12-08
+
+### Security
+
+- **OpenSSF Scorecard & Best Practices hardening:** added `.github/workflows/scorecard.yml`, added the OpenSSF Best Practices Passing badge to `README.md`, hardened `SECURITY.md`, tightened GitHub Actions workflow permissions (`permissions: {}` at workflow scope, least-privilege per job, `persist-credentials: false`, explicit `timeout-minutes`), and SHA-pinned all GitHub Actions across `ci.yml`, `pages.yml`, `publish.yml`, and `scorecard.yml`.
+- **Supply-chain & dependency hygiene:** updated `.github/dependabot.yml` configuration (`github-actions`, root `npm`, `/site` `npm`) and resolved npm audit advisories in root and `site/` lockfiles (`cross-spawn`, `glob`, `minimatch`).
+- **Input validation & fuzz verification:** hardened `lib/args.js` (`Object.hasOwn` lookup and `__proto__` safety), `lib/npy-meta.js` (buffer & safe-integer shape checks), and `lib/png-meta.js` (dimension validation & corrupt `zTXt`/`iTXt` chunk error handling), and added `fast-check` fuzz test coverage in `tests/fuzz/fuzz.test.js`.
+
 ## Unreleased
 
 ### Changed
