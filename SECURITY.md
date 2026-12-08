@@ -22,10 +22,15 @@ style-dataset-lab is a **local-only** visual dataset factory. It connects to a C
 
 ## Reporting a Vulnerability
 
-If you discover a security issue, please email:
+If you discover a security vulnerability in this project, please report it responsibly.
 
-**64996768+mcp-tool-shop@users.noreply.github.com**
+**Preferred:** Open a [private Security Advisory](https://github.com/mcp-tool-shop-org/style-dataset-lab/security/advisories/new) on GitHub.
 
-Expected response time: **72 hours**.
+**Alternative:** Email `64996768+mcp-tool-shop@users.noreply.github.com`
+
+**Response timeline:**
+- Acknowledgment within **48 hours**
+- Triage and severity assessment within **7 days**
+- Fix, mitigation, or coordinated disclosure within **90 days**
 
 Please do not open public issues for security vulnerabilities.

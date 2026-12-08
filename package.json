@@ -84,7 +84,8 @@
   "author": "mcp-tool-shop",
   "license": "MIT",
   "devDependencies": {
-    "c8": "^12.0.0"
+    "c8": "^12.0.0",
+    "fast-check": "^4.11.0"
   },
   "dependencies": {
     "yaml": "^2.8.3"
