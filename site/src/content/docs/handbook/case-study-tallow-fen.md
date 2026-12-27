@@ -42,10 +42,10 @@ The run shipped **`tallow_fen_style_v3.safetensors` at LoRA weight 1.5** on base
 
 ## Why it matters
 
-The Tallow Fen proves the **floor** of the pipeline: a brand-new canon, an exploratory subject where the model holds strong wrong priors, and a curation gate honest enough to reject 58% of everything generated — and it still produced a coherent, shipped style. Contrast it with the [Rustline case study](./case-study-rustline/), the converged ~96%-yield profile, to see the same pipeline at both extremes.
+The Tallow Fen proves the **floor** of the pipeline: a brand-new canon, an exploratory subject where the model holds strong wrong priors, and a curation gate honest enough to reject 58% of everything generated — and it still produced a coherent, shipped style. Contrast it with the [Rustline case study](../case-study-rustline/), the converged ~96%-yield profile, to see the same pipeline at both extremes.
 
 ## Related
 
-- [Canon Build — Three Projections](./canon-build/) — how canon becomes constitution, rubric, and terminology
-- [Two-LoRA Stacking Contract](./two-lora-stacking/) — how shipped style-LoRAs compose at generation time
-- [End-to-End Production Loop](./production-loop/) — the full canon → dataset → training → run → re-ingest cycle
+- [Canon Build — Three Projections](../canon-build/) — how canon becomes constitution, rubric, and terminology
+- [Two-LoRA Stacking Contract](../two-lora-stacking/) — how shipped style-LoRAs compose at generation time
+- [End-to-End Production Loop](../production-loop/) — the full canon → dataset → training → run → re-ingest cycle

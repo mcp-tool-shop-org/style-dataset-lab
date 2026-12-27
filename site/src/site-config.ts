@@ -10,7 +10,7 @@ export const config: SiteConfig = {
   footerText: 'MIT Licensed — built by <a href="https://github.com/mcp-tool-shop-org" style="color:var(--color-muted);text-decoration:underline">mcp-tool-shop-org</a>',
 
   hero: {
-    badge: 'v3.0.0',
+    badge: 'v3.7.1',
     headline: 'Style Dataset Lab',
     headlineAccent: 'Build canon-aligned datasets, train style assets, and put them to work.',
     description: 'Define your visual canon. Generate concept art against those rules. Curate, bind, and package versioned datasets. Then compile production briefs, run them through ComfyUI, critique and batch-produce real work surfaces, select the best results, and re-ingest them into your corpus. Every record carries provenance, judgment, and canon binding. The full loop closes.',
@@ -34,8 +34,7 @@ export const config: SiteConfig = {
         { title: 'Write the rules', desc: 'Define your style constitution: what passes, what fails, and why. Per-dimension scoring rubrics, subject lanes, faction vocabulary. Five domain templates ship with production-grade rules.' },
         { title: 'Generate and curate', desc: 'Generate concept art via ComfyUI with full provenance tracking. Review every image against your rubric. Approve, reject, or mark borderline with per-dimension scores.' },
         { title: 'Bind to canon', desc: 'Every approved asset is bound to the specific constitution rules it satisfies. Not a tag. A graded, traceable verdict with rationale.' },
-        { title: 'Freeze versioned datasets', desc: 'Frozen snapshots with config fingerprints. Leakage-safe splits where subject families never cross partition boundaries. Self-contained export packages with checksums.' },
-        { title: 'Build training packages', desc: 'Manifest-bound, adapter-driven packages for specific trainers. Ships with generic-image-caption and diffusers-lora. Adapters transform layout but never mutate truth.' },
+        { title: 'Freeze & package datasets', desc: 'Frozen fingerprinted snapshots, leakage-safe subject-isolated splits, checksummed exports, and manifest-bound trainer packages (generic-image-caption, diffusers-lora) whose adapters never mutate truth.' },
         { title: 'Run production workflows', desc: 'Compile generation briefs from project truth. Execute through ComfyUI. Critique runs, refine briefs, batch-produce expression sheets and environment boards.' },
         { title: 'Select and re-ingest', desc: 'Choose the best outputs. Selected work returns as candidate records with full generation provenance. Same review, same binding, same standards. The corpus grows.' },
       ],

@@ -15,7 +15,7 @@ Before starting, you need a project with:
 - Canon binding (`sdlab bind` has been run, producing pass/fail/partial assertions)
 - A valid project config (`sdlab project doctor` passes)
 
-If you don't have curated records yet, see [Getting Started](./getting-started/) first.
+If you don't have curated records yet, see [Getting Started](../getting-started/) first.
 
 ## Step 1: Check eligibility
 

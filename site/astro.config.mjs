@@ -15,11 +15,16 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/mcp-tool-shop-org/style-dataset-lab' },
       ],
+      components: {
+        Search: './src/components/Search.astro',
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
       // Explicit sidebar (was autogenerate) so the case studies land in their
       // own "Proven in production" group instead of the flat Handbook list.
       // Handbook pages listed by slug in reading order; labels come from each
       // page's own title. New handbook pages must be added here by hand.
       sidebar: [
+        { label: '← Style Dataset Lab Home', link: '/' },
         {
           label: 'Handbook',
           items: [

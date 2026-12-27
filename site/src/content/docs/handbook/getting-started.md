@@ -5,20 +5,6 @@ sidebar:
   order: 1
 ---
 
-## Prerequisites
-
-You need three things running before you start:
-
-1. **ComfyUI** -- a local Stable Diffusion backend. Install from [github.com/comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI). Style Dataset Lab drives it over HTTP on `localhost:8188`.
-
-2. **Node.js 20+** -- all scripts are ESM JavaScript. No build step, no TypeScript compilation.
-
-3. **repo-dataset** (optional, for export) -- the `@mcptoolshop/repo-dataset` CLI reads your records and images to produce training data. Install from [github.com/mcp-tool-shop-org/repo-dataset](https://github.com/mcp-tool-shop-org/repo-dataset).
-
-### Model weights
-
-The default generation setup uses an SDXL checkpoint and a style LoRA. Configure these in your project's `project.json` under `defaults.checkpoint` and `defaults.loras`. Place model files in your ComfyUI `models/checkpoints/` and `models/loras/` directories.
-
 ## Install
 
 ```bash
@@ -51,6 +37,20 @@ sdlab project doctor --project my-project
 ```
 
 Doctor checks config files, lane patterns, rubric dimensions, constitution rules, and directory structure. Fix any failures before generating.
+
+## Prerequisites
+
+Make sure these three components are ready before running live generations:
+
+1. **Node.js 20+** -- all scripts are ESM JavaScript. No build step, no TypeScript compilation.
+
+2. **ComfyUI** -- a local Stable Diffusion backend. Install from [github.com/comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI). Style Dataset Lab drives it over HTTP on `localhost:8188`.
+
+3. **repo-dataset** (optional, for export) -- the `@mcptoolshop/repo-dataset` CLI reads your records and images to produce training data. Install from [github.com/mcp-tool-shop-org/repo-dataset](https://github.com/mcp-tool-shop-org/repo-dataset).
+
+### Model weights
+
+The default generation setup uses an SDXL checkpoint and a style LoRA. Configure these in your project's `project.json` under `defaults.checkpoint` and `defaults.loras`. Place model files in your ComfyUI `models/checkpoints/` and `models/loras/` directories.
 
 ## Customize your canon
 
