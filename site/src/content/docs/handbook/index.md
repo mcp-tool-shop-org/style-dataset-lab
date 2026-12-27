@@ -77,11 +77,43 @@ Use `sdlab project doctor` to validate any project's config completeness.
 
 The repo includes `projects/star-freight/` as a complete working example -- a gritty sci-fi RPG with 5 factions, 1,182 curated records, 28 prompt waves, 7 lanes, and 24 constitution rules. Clone the repo to explore it.
 
-## Next steps
+## Chapter directory
 
-- [Getting Started](./getting-started/) -- install, scaffold a project, first generation
-- [Dataset Workflow](./dataset-workflow/) -- end-to-end: snapshot, split, export, eval
-- [Production Loop](./production-loop/) -- brief, run, critique, batch, select, re-ingest
-- [Reference](./reference/) -- all CLI commands with flags and arguments
-- [Architecture](./architecture/) -- pipeline flow, record schemas, config files
-- [Security](./security/) -- threat model and trust boundaries
+Every guide, architectural contract, compute lane, and production case study in this handbook:
+
+<div class="sdlab-dir-grid">
+  <div class="sdlab-dir-card">
+    <h3>Start &amp; Core Pipeline</h3>
+    <ul>
+      <li><a href="./getting-started/">Getting Started</a> — install, scaffold, validate, and run your first wave</li>
+      <li><a href="./reviewing-candidates/">Reviewing candidates</a> — triage visually and inspect pixel metrics before curating</li>
+      <li><a href="./dataset-workflow/">Dataset Workflow</a> — snapshot, split, export package, and eval pack</li>
+      <li><a href="./production-loop/">End-to-End Production Loop</a> — brief, run, critique, batch, select, re-ingest</li>
+    </ul>
+  </div>
+  <div class="sdlab-dir-card">
+    <h3>Canon &amp; Governance</h3>
+    <ul>
+      <li><a href="./architecture/">Architecture</a> — pipeline flow, record schemas, and config files</li>
+      <li><a href="./canon-build/">Canon Build — Three Projections</a> — dataset, Jinja prompts, and Role OS context from one store</li>
+      <li><a href="./canon-freeze/">Canon Freeze — Witness Chain</a> — stamp witness hashes and detect drift mechanically</li>
+      <li><a href="./security/">Security</a> — threat model, trust boundaries, and data handling</li>
+    </ul>
+  </div>
+  <div class="sdlab-dir-card">
+    <h3>LoRA, Assets &amp; Compute</h3>
+    <ul>
+      <li><a href="./two-lora-stacking/">Two-LoRA Stacking Contract</a> — composing World LoRAs with per-character identity LoRAs</li>
+      <li><a href="./asset-lane/">The Asset Lane</a> — admitting 3D asset exports under <code>asset-source.json</code></li>
+      <li><a href="./colab-lanes/">Colab Lanes</a> — opt-in capped Colab render and LoRA training manifests</li>
+      <li><a href="./reference/">Reference</a> — complete CLI commands, flags, config files, and scripts</li>
+    </ul>
+  </div>
+  <div class="sdlab-dir-card">
+    <h3>Proven in Production</h3>
+    <ul>
+      <li><a href="./case-study-tallow-fen/">Case Study: The Tallow Fen</a> — high-rejection creature-design bestiary LoRA (293 records, 25 waves)</li>
+      <li><a href="./case-study-rustline/">Case Study: Rustline</a> — converged concept-design two-LoRA default (180 records, 46 waves)</li>
+    </ul>
+  </div>
+</div>

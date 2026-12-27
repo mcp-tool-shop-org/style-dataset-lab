@@ -491,7 +491,7 @@ sdlab eval-pack list [--project <name>]
 sdlab eval-pack show <eval-id> [--project <name>]
 ```
 
-See [Dataset Workflow](./dataset-workflow/) for the full end-to-end walkthrough.
+See [Dataset Workflow](../dataset-workflow/) for the full end-to-end walkthrough.
 
 ### sdlab checkpoint-eval
 

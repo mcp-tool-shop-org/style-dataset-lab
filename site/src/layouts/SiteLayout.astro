@@ -66,10 +66,23 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   </head>
 
   <body class="min-h-screen bg-surface text-heading antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-action-text focus:outline-none focus:ring-2 focus:ring-heading"
+    >
+      Skip to main content
+    </a>
+
     <div class="mx-auto max-w-6xl px-4">
       <header class="flex items-center justify-between py-6">
-        <a href={base} class="flex items-center gap-2 font-semibold tracking-tight">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-strong">
+        <a
+          href={base}
+          class="flex items-center gap-2 font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-lg"
+        >
+          <span
+            aria-hidden="true"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-strong text-amber-400"
+          >
             {logoBadge}
           </span>
           <span>{brandName}</span>
@@ -77,14 +90,19 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
         <nav aria-label="Main navigation" class="hidden items-center gap-6 text-sm text-muted md:flex">
           {nav.map((item: { href: string; label: string }) => (
-            <a href={item.href} class="hover:text-heading">{item.label}</a>
+            <a
+              href={item.href}
+              class="rounded-md px-1 py-0.5 hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading"
+            >
+              {item.label}
+            </a>
           ))}
         </nav>
 
         <div class="flex items-center gap-3">
           {npmUrl && (
             <a
-              class="hidden rounded-xl border border-edge px-4 py-2 text-sm text-body hover:bg-surface-raised md:inline-flex"
+              class="hidden rounded-xl border border-edge px-4 py-2 text-sm text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading md:inline-flex"
               href={npmUrl}
               target="_blank"
               rel="noreferrer"
@@ -93,7 +111,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
             </a>
           )}
           <a
-            class="hidden rounded-xl bg-action px-4 py-2 text-sm font-medium text-action-text hover:bg-action-hover md:inline-flex"
+            class="hidden rounded-xl bg-action px-4 py-2 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading focus-visible:ring-offset-2 focus-visible:ring-offset-surface md:inline-flex"
             href={repoUrl}
             target="_blank"
             rel="noreferrer"
@@ -103,13 +121,13 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
           {/*
            * Mobile-only nav toggle. Uses <details>/<summary> so the menu works
-           * without JavaScript — collapses by default, expands to a full-width
-           * drawer underneath the header. The list-marker is hidden via CSS.
+           * without JavaScript — collapses by default, expands to a drawer
+           * containing plain semantic navigation links (no ARIA menu misuse).
            */}
           <details class="relative md:hidden" id="mobile-nav">
             <summary
               aria-label="Toggle navigation menu"
-              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-edge text-body hover:bg-surface-raised"
+              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-edge text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -128,15 +146,11 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                 <line x1="3" y1="18" x2="21" y2="18" />
               </svg>
             </summary>
-            <div
-              class="absolute right-0 top-12 z-30 w-56 rounded-xl border border-edge bg-surface-strong p-3 shadow-xl"
-              role="menu"
-            >
+            <div class="absolute right-0 top-12 z-30 w-56 rounded-xl border border-edge bg-surface-strong p-3 shadow-xl">
               <nav aria-label="Mobile navigation" class="flex flex-col gap-1 text-sm">
                 {nav.map((item: { href: string; label: string }) => (
                   <a
                     href={item.href}
-                    role="menuitem"
                     class="rounded-lg px-3 py-2 text-body hover:bg-surface-raised hover:text-heading"
                   >
                     {item.label}
@@ -148,7 +162,6 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                     href={npmUrl}
                     target="_blank"
                     rel="noreferrer"
-                    role="menuitem"
                     class="rounded-lg px-3 py-2 text-body hover:bg-surface-raised hover:text-heading"
                   >
                     npm
@@ -158,7 +171,6 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                   href={repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  role="menuitem"
                   class="rounded-lg bg-action px-3 py-2 font-medium text-action-text hover:bg-action-hover"
                 >
                   GitHub
@@ -169,19 +181,19 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         </div>
       </header>
 
-      <main class="pb-24">
+      <main id="main-content" class="pb-24">
         <slot />
       </main>
 
-      <footer class="border-t border-edge-subtle py-10 text-sm text-dim">
+      <footer class="border-t border-edge-subtle py-10 text-sm text-muted">
         <div class="flex flex-col justify-between gap-4 md:flex-row">
           <p set:html={footerText} />
           <nav aria-label="Footer links" class="flex gap-4">
             {npmUrl && (
-              <a class="hover:text-body" href={npmUrl} target="_blank" rel="noreferrer">npm</a>
+              <a class="hover:text-heading" href={npmUrl} target="_blank" rel="noreferrer">npm</a>
             )}
-            <a class="hover:text-body" href={repoUrl} target="_blank" rel="noreferrer">GitHub</a>
-            <a class="hover:text-body" href="https://opensource.org/license/mit/" target="_blank" rel="noreferrer">License</a>
+            <a class="hover:text-heading" href={repoUrl} target="_blank" rel="noreferrer">GitHub</a>
+            <a class="hover:text-heading" href="https://opensource.org/license/mit/" target="_blank" rel="noreferrer">License</a>
           </nav>
         </div>
       </footer>

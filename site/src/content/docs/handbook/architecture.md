@@ -7,7 +7,7 @@ sidebar:
 
 ## Pipeline flow
 
-Style Dataset Lab has one unified pipeline that runs from canon definition through a frozen dataset, then loops through production briefs, critique, batch work, selection, and re-ingest. The same flow is walked narratively in [End-to-End Production Loop](./production-loop/).
+Style Dataset Lab has one unified pipeline that runs from canon definition through a frozen dataset, then loops through production briefs, critique, batch work, selection, and re-ingest. The same flow is walked narratively in [End-to-End Production Loop](../production-loop/).
 
 ```
  canon → generate → curate → bind → snapshot → split → export → eval

@@ -8,7 +8,7 @@ sidebar:
 
 **Rustline** is a grounded, grimy-cyberpunk concept-design canon — the visual house style for the game **Hesperia** — carried the whole distance through Style Dataset Lab: dense written canon → curated dataset → trained style-LoRA → shipped as a project's production default, then **reused by a downstream project**.
 
-It is the pipeline's **converged, high-yield** production profile. Where [the Tallow Fen](./case-study-tallow-fen/) rejected ~58% of everything on an exploratory creature run, Rustline approved ~96% — because the canon was well-formed *before* generation started.
+It is the pipeline's **converged, high-yield** production profile. Where [the Tallow Fen](../case-study-tallow-fen/) rejected ~58% of everything on an exploratory creature run, Rustline approved ~96% — because the canon was well-formed *before* generation started.
 
 ## The numbers (verified from the repo)
 
@@ -53,6 +53,6 @@ Rustline is not a one-project style. The **Hesperia** project consumes `rustline
 
 ## Related
 
-- [Canon Build — Three Projections](./canon-build/) — how dense canon becomes machine-readable rules
-- [Two-LoRA Stacking Contract](./two-lora-stacking/) — the contract Rustline's shipped style honors
-- [End-to-End Production Loop](./production-loop/) — the full canon → dataset → training → run → re-ingest cycle
+- [Canon Build — Three Projections](../canon-build/) — how dense canon becomes machine-readable rules
+- [Two-LoRA Stacking Contract](../two-lora-stacking/) — the contract Rustline's shipped style honors
+- [End-to-End Production Loop](../production-loop/) — the full canon → dataset → training → run → re-ingest cycle

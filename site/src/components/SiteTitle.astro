@@ -1,0 +1,16 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+
+<div class="sdlab-site-title">
+  <a href={`${base}handbook/`} class="sdlab-brand">
+    <span class="sdlab-badge" aria-hidden="true">SD</span>
+    <span>style-dataset-lab</span>
+  </a>
+  <span class="sdlab-sep" aria-hidden="true">/</span>
+  <a href={base} class="sdlab-home-return">
+    <span aria-hidden="true">←</span> Style Dataset Lab Home
+  </a>
+</div>
