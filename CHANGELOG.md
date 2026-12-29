@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.8.0] - 2026-12-29
+
+### Security & Isolation
+
+- **Loopback SSRF & safe model-loading hardening:** added `assertLoopbackUrl` and `redirect: 'error'` to `lib/comfyui.js`, disabled proxies/redirects on loopback ComfyUI calls in `scripts/qwen_generate.py` and `scripts/colab/lane1_render.py`, and enforced `weights_only=True`, SHA-256 verification, and Hugging Face revision checks in `scripts/colab/checkpoint_eval.py`.
+- **Canonical cross-platform path & split/holdout isolation:** hardened `containPath` (`lib/paths.js`) against symlinks, Windows drive letters, UNC paths, and backslash traversal; made `lib/memory-store.js` holdout guards case-insensitive and fail-closed; enforced strict `val`/`test` separation in `lib/eval-pack.js`; and added normalized-stem `SPLIT_STEM_COLLISION` checks in `lib/split.js`.
+- **Provenance hashing & fail-closed freeze gate:** `lib/verifier.js` now validates actual image byte SHA-256 hashes and PNG provenance chunks, `export.js`/`training-packages.js` emit non-zero `counts.checksums`, and `lib/freeze-gate.js` fails closed on invalid or missing artifacts.
+- **Publish & packaging hardening:** split `.github/workflows/publish.yml` into isolated `verify` and OIDC `publish` jobs (removing tag shell interpolation) and excluded orphan scratch Python scripts (`_batch_cut.py`, `_seam_cutout.py`) from the published npm tarball.
+
+### Fixed & Changed
+
+- **CLI ergonomics & exit-code hygiene:** intercepted `--help` across all 53+ subcommand routes, stripped global flags before dispatch, added `--version`, made `--dry-run` strictly zero-write, fixed silent exit-0 error paths, and removed 5 dead JS exports.
+- **CI & coverage floor:** expanded `ci.yml` to Node 20/22/24 with `npm audit` and provisioned the Python venv before `npm test` (unlocking the 8 previously skipped Node-to-Python integration tests); raised the `c8` line-coverage gate from `87%` to `90%` (`961` JS tests + `137` Python tests passing).
+- **Landing page & handbook:** upgraded `@mcptoolshop/site-theme` to `2.4.0` and applied Stitch UX and WCAG 2.1 AA accessibility improvements across the landing page and handbook.
+
 ## [3.7.1] - 2026-12-08
 
 ### Security
