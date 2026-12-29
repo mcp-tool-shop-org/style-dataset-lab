@@ -18,7 +18,11 @@ import { buildEvalPack, listEvalPacks, loadEvalPack } from '../lib/eval-pack.js'
 
 export async function run(argv = process.argv.slice(2)) {
   const { flags, positionals } = parseArgs(argv, {
-    flags: { project: { type: 'string' } },
+    flags: {
+      project: { type: 'string' },
+      split: { type: 'string' },
+      partitions: { type: 'string' },
+    },
     deprecated: { game: 'project' },
   });
 
@@ -29,7 +33,13 @@ export async function run(argv = process.argv.slice(2)) {
   if (subcommand === 'build') {
     console.log(`\x1b[1msdlab eval-pack build\x1b[0m — ${projectName}\n`);
 
-    const result = await buildEvalPack(projectRoot);
+    const buildOpts = {};
+    if (flags.split) buildOpts.splitId = flags.split;
+    if (flags.partitions) {
+      buildOpts.partitions = flags.partitions.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    const result = await buildEvalPack(projectRoot, buildOpts);
 
     console.log(`  \x1b[32m✓\x1b[0m Eval pack: ${result.evalId}`);
     console.log('');

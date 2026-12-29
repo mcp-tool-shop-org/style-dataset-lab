@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util';
 import { getProjectRoot } from '../lib/paths.js';
 import { runBuild } from '../lib/canon-build/build.js';
 import { inputError } from '../lib/errors.js';
+import { getLogLevel } from '../lib/log.js';
 import { assertKnownOptions } from './_shared-args.js';
 
 export async function run(argv) {
@@ -71,7 +72,7 @@ export async function run(argv) {
     return;
   }
 
-  if (!parsed.values.quiet) {
+  if (!parsed.values.quiet && getLogLevel() !== 'quiet') {
     if (result.dryRun) {
       console.log(`[dry-run] canon build would process ${result.entities_total} entities (${result.entities_cached} cached, ${result.entities_rebuilt} would rebuild) → ${result.rows} dataset rows.`);
       console.log(`[dry-run] output would land at: ${result.output_dir}`);

@@ -34,17 +34,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.approve || (!flags.run && !flags.batch)) {
-    console.log('Usage: sdlab select --run <id> --approve <files>');
-    console.log('       sdlab select --batch <id> --approve <slot:file,...>');
-    console.log('');
-    console.log('Options:');
-    console.log('  --run <id>          Source run');
-    console.log('  --batch <id>        Source batch');
-    console.log('  --approve <list>    Comma-separated files (run) or slot:file pairs (batch)');
-    console.log('  --reason <text>     Why these outputs were chosen');
-    console.log('  --tags <list>       Comma-separated tags');
-    console.log('  --json              Output manifest as JSON');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flags: --approve <list> and either --run <id> or --batch <id>.',
+      'Usage: sdlab select --run <id> --approve <files>  OR  sdlab select --batch <id> --approve <slot:file,...>'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

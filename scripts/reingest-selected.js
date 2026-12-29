@@ -11,6 +11,7 @@
 import { parseArgs, getProjectName } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { reingestSelection } from '../lib/reingest-selected.js';
+import { inputError } from '../lib/errors.js';
 import { info } from '../lib/log.js';
 
 export async function run(argv = process.argv.slice(2)) {
@@ -25,13 +26,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.selection) {
-    console.log('Usage: sdlab reingest selected --selection <id> [--project <name>]');
-    console.log('');
-    console.log('Options:');
-    console.log('  --selection <id>   Selection to re-ingest (required)');
-    console.log('  --dry-run          Preview without writing records');
-    console.log('  --json             Output as JSON');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flag: --selection <id>.',
+      'Usage: sdlab reingest selected --selection <id> [--project <name>] [--dry-run] [--json]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

@@ -13,7 +13,7 @@ import { parseArgs, getProjectName } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { loadCompiledBrief } from '../lib/brief-compiler.js';
 import { renderBriefText, renderBriefMarkdown } from '../lib/brief-render.js';
-import { handleCliError } from '../lib/errors.js';
+import { inputError, handleCliError } from '../lib/errors.js';
 
 export async function run(argv = process.argv.slice(2)) {
   const { flags, positionals } = parseArgs(argv, {
@@ -28,8 +28,11 @@ export async function run(argv = process.argv.slice(2)) {
 
   const briefId = positionals[0];
   if (!briefId) {
-    console.log('Usage: sdlab brief show <brief-id> [--project <name>] [--json] [--md]');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required argument: <brief-id>.',
+      'Usage: sdlab brief show <brief-id> [--project <name>] [--json] [--md]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

@@ -31,8 +31,11 @@ export async function run(argv = process.argv.slice(2)) {
   const batchId = positionals[0] || flags.batch;
 
   if (!batchId) {
-    console.log('Usage: sdlab batch sheet <batch-id> [--project <name>]');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required argument: <batch-id>.',
+      'Usage: sdlab batch sheet <batch-id> [--project <name>]'
+    );
   }
 
   const manifest = loadBatchManifest(projectRoot, batchId);

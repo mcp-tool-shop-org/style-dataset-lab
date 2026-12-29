@@ -20,6 +20,7 @@ import {
   saveRefinedBrief,
   renderRefinedBriefMarkdown,
 } from '../lib/refine-briefs.js';
+import { inputError } from '../lib/errors.js';
 import { info } from '../lib/log.js';
 
 export async function run(argv = process.argv.slice(2)) {
@@ -37,16 +38,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.run || !flags.pick) {
-    console.log('Usage: sdlab refine --run <id> --pick <filename> [--project <name>]');
-    console.log('');
-    console.log('Options:');
-    console.log('  --run <id>             Run to refine from (required)');
-    console.log('  --pick <filename>      Candidate filename to refine from (required)');
-    console.log('  --preserve <notes>     Comma-separated preserve instructions');
-    console.log('  --push <notes>         Comma-separated push instructions');
-    console.log('  --suppress <notes>     Comma-separated suppress instructions');
-    console.log('  --json                 Output raw JSON');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flags: --run <id> and --pick <filename>.',
+      'Usage: sdlab refine --run <id> --pick <filename> [--project <name>] [--preserve <notes>] [--push <notes>] [--suppress <notes>] [--json]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

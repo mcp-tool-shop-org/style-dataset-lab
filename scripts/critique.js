@@ -12,6 +12,7 @@ import { parseArgs, getProjectName, parseNumberFlag } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { critiqueRun, saveCritique, triageCandidates, DEFAULT_DRIFT_THRESHOLD } from '../lib/critique-engine.js';
 import { renderCritiqueMarkdown, renderCritiqueText, renderCritiqueTriage } from '../lib/critique-render.js';
+import { inputError } from '../lib/errors.js';
 import { info } from '../lib/log.js';
 
 export async function run(argv = process.argv.slice(2)) {
@@ -27,14 +28,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.run) {
-    console.log('Usage: sdlab critique --run <id> [--project <name>] [--triage]');
-    console.log('');
-    console.log('Options:');
-    console.log('  --run <id>            Run to critique (required)');
-    console.log('  --triage             Show only candidates needing attention (off-model OR ≥ threshold drift issues)');
-    console.log(`  --drift-threshold <n>  Drift-issue count that flags a candidate under --triage (default ${DEFAULT_DRIFT_THRESHOLD})`);
-    console.log('  --json               Output raw JSON');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flag: --run <id>.',
+      'Usage: sdlab critique --run <id> [--project <name>] [--triage] [--drift-threshold <n>] [--json]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

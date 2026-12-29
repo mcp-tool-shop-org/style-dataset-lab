@@ -13,6 +13,7 @@ import { parseArgs, getProjectName } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { loadCritique } from '../lib/critique-engine.js';
 import { renderCritiqueMarkdown, renderCritiqueText } from '../lib/critique-render.js';
+import { inputError } from '../lib/errors.js';
 
 export async function run(argv = process.argv.slice(2)) {
   const { flags } = parseArgs(argv, {
@@ -26,13 +27,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.run) {
-    console.log('Usage: sdlab critique show --run <id> [--project <name>]');
-    console.log('');
-    console.log('Options:');
-    console.log('  --run <id>        Run ID (required)');
-    console.log('  --json            Output raw JSON');
-    console.log('  --md              Output full Markdown');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flag: --run <id>.',
+      'Usage: sdlab critique show --run <id> [--project <name>] [--json] [--md]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

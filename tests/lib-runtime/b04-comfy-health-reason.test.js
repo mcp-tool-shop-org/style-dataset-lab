@@ -57,7 +57,7 @@ test('comfyHealthDetailed reports reason "timeout" for a hanging server (B04)', 
   const origFetch = globalThis.fetch;
   try {
     globalThis.fetch = makeHangingFetchStub();
-    const result = await withGuard(comfyHealthDetailed('http://hangs.invalid', { timeoutMs: 100 }), 2000);
+    const result = await withGuard(comfyHealthDetailed('http://127.0.0.1:8188', { timeoutMs: 100 }), 2000);
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'timeout');
   } finally {
@@ -81,7 +81,7 @@ test('comfyHealthDetailed reports reason "refused" for a connection-refused erro
   }
 });
 
-test('comfyHealthDetailed reports reason "dns" for an ENOTFOUND error (B04)', async () => {
+test('comfyHealthDetailed reports reason "dns" for an ENOTFOUND error when allowRemote is opted in (B04)', async () => {
   const origFetch = globalThis.fetch;
   try {
     globalThis.fetch = async () => {
@@ -89,7 +89,7 @@ test('comfyHealthDetailed reports reason "dns" for an ENOTFOUND error (B04)', as
       err.cause = { code: 'ENOTFOUND', hostname: 'typo-host.invalid' };
       throw err;
     };
-    const result = await comfyHealthDetailed('http://typo-host.invalid:8188');
+    const result = await comfyHealthDetailed('http://typo-host.invalid:8188', { allowRemote: true });
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'dns');
   } finally {
@@ -125,7 +125,7 @@ test('comfyHealth() itself remains a PLAIN BOOLEAN for every reason — unchange
   const origFetch = globalThis.fetch;
   try {
     globalThis.fetch = makeHangingFetchStub();
-    const timeoutResult = await withGuard(comfyHealth('http://hangs.invalid', { timeoutMs: 100 }), 2000);
+    const timeoutResult = await withGuard(comfyHealth('http://127.0.0.1:8188', { timeoutMs: 100 }), 2000);
     assert.equal(typeof timeoutResult, 'boolean');
     assert.equal(timeoutResult, false);
 

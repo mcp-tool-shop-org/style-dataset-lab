@@ -71,7 +71,7 @@ test('comfyHealth resolves false quickly against a hanging ComfyUI instead of ha
   try {
     globalThis.fetch = makeHangingFetchStub();
     const start = Date.now();
-    const result = await withGuard(comfyHealth('http://hangs.invalid', { timeoutMs: 100 }), 2000, 'comfyHealth');
+    const result = await withGuard(comfyHealth('http://127.0.0.1:8188', { timeoutMs: 100 }), 2000, 'comfyHealth');
     const elapsed = Date.now() - start;
     assert.equal(result, false);
     assert.ok(elapsed < 1500, `expected comfyHealth to settle via its 100ms request timeout, took ${elapsed}ms`);
@@ -86,11 +86,11 @@ test('submitAndWait rejects quickly (not hangs) when the initial submit POST nev
     globalThis.fetch = makeHangingFetchStub();
     await assert.rejects(
       () => withGuard(
-        submitAndWait({ some: 'graph' }, 'http://hangs.invalid', { timeoutMs: 60_000, requestTimeoutMs: 100 }),
+        submitAndWait({ some: 'graph' }, 'http://127.0.0.1:8188', { timeoutMs: 60_000, requestTimeoutMs: 100 }),
         2000,
         'submitAndWait (submit POST)'
       ),
-      /timed out.*http:\/\/hangs\.invalid/i
+      /timed out.*http:\/\/127\.0\.0\.1:8188/i
     );
   } finally {
     globalThis.fetch = origFetch;
@@ -119,7 +119,7 @@ test('submitAndWait absorbs transient per-request timeouts on /history polls via
     };
 
     const result = await withGuard(
-      submitAndWait({}, 'http://hangs.invalid', { timeoutMs: 60_000, requestTimeoutMs: 50 }),
+      submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 60_000, requestTimeoutMs: 50 }),
       8000,
       'submitAndWait (history retry)'
     );
@@ -136,7 +136,7 @@ test('downloadImage rejects quickly (not hangs) against a server that never resp
     globalThis.fetch = makeHangingFetchStub();
     await assert.rejects(
       () => withGuard(
-        downloadImage('a.png', '', 'http://hangs.invalid', 'output', { timeoutMs: 100 }),
+        downloadImage('a.png', '', 'http://127.0.0.1:8188', 'output', { timeoutMs: 100 }),
         2000,
         'downloadImage'
       ),
@@ -156,7 +156,7 @@ test('uploadImage rejects quickly (not hangs) against a server that never respon
     globalThis.fetch = makeHangingFetchStub();
     await assert.rejects(
       () => withGuard(
-        uploadImage(filePath, 'in.png', 'http://hangs.invalid', { timeoutMs: 100 }),
+        uploadImage(filePath, 'in.png', 'http://127.0.0.1:8188', { timeoutMs: 100 }),
         2000,
         'uploadImage'
       ),
@@ -195,7 +195,7 @@ test('submitAndWait tolerates a 200-OK non-JSON history response (proxy error pa
       };
     };
 
-    const result = await submitAndWait({}, 'http://fake', { timeoutMs: 20_000 });
+    const result = await submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 20_000 });
     assert.equal(result.status.completed, true);
     assert.ok(historyCalls >= 2, `expected the bad-JSON poll to be retried, got ${historyCalls} call(s)`);
   } finally {

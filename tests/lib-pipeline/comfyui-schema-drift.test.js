@@ -31,7 +31,7 @@ test('submitAndWait returns entry when status.completed === true', async () => {
       { body: { prompt_id: 'p1' } },                     // POST /prompt
       { body: { p1: { status: { completed: true }, outputs: { 9: { images: [{ filename: 'a.png' }] } } } } },
     ]);
-    const out = await submitAndWait({ some: 'graph' }, 'http://fake', { timeoutMs: 5000 });
+    const out = await submitAndWait({ some: 'graph' }, 'http://127.0.0.1:8188', { timeoutMs: 5000 });
     assert.equal(out.status.completed, true);
   } finally { globalThis.fetch = origFetch; }
 });
@@ -43,7 +43,7 @@ test('submitAndWait accepts status_str === "success" as completion (PB-004 futur
       { body: { prompt_id: 'p2' } },
       { body: { p2: { status: { status_str: 'success' }, outputs: {} } } },
     ]);
-    const out = await submitAndWait({}, 'http://fake', { timeoutMs: 5000 });
+    const out = await submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 5000 });
     assert.equal(out.status.status_str, 'success');
   } finally { globalThis.fetch = origFetch; }
 });
@@ -56,7 +56,7 @@ test('submitAndWait bails on execution_error at top level (PB-004)', async () =>
       { body: { p3: { status: { status_str: 'running' }, execution_error: { node_id: 7, message: 'CUDA OOM' } } } },
     ]);
     await assert.rejects(
-      () => submitAndWait({}, 'http://fake', { timeoutMs: 5000 }),
+      () => submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 5000 }),
       /execution error.*p3/i,
     );
   } finally { globalThis.fetch = origFetch; }
@@ -70,7 +70,7 @@ test('submitAndWait bails on status.execution_error (PB-004)', async () => {
       { body: { p4: { status: { execution_error: { message: 'bad node' } } } } },
     ]);
     await assert.rejects(
-      () => submitAndWait({}, 'http://fake', { timeoutMs: 5000 }),
+      () => submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 5000 }),
       /execution error/i,
     );
   } finally { globalThis.fetch = origFetch; }
@@ -98,7 +98,7 @@ test('submitAndWait bails on unrecognized status shape within UNKNOWN_STATUS_BAI
       };
     };
     await assert.rejects(
-      () => submitAndWait({}, 'http://fake', { timeoutMs: 60_000 }),
+      () => submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 60_000 }),
       /unrecognized status shape.*p5/i,
     );
   } finally { globalThis.fetch = origFetch; }
@@ -112,7 +112,7 @@ test('submitAndWait still surfaces status_str === "error"', async () => {
       { body: { p6: { status: { status_str: 'error', messages: ['kaboom'] } } } },
     ]);
     await assert.rejects(
-      () => submitAndWait({}, 'http://fake', { timeoutMs: 5000 }),
+      () => submitAndWait({}, 'http://127.0.0.1:8188', { timeoutMs: 5000 }),
       /generation failed/i,
     );
   } finally { globalThis.fetch = origFetch; }

@@ -7,9 +7,24 @@
  * Each script exports run(argv) and is lazy-loaded on demand.
  */
 
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { enableDebug, handleCliError, inputError } from '../lib/errors.js';
 import { setLogLevel } from '../lib/log.js';
 import { findClosest } from '../lib/args.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+function getPackageVersion() {
+  try {
+    const pkg = JSON.parse(readFileSync(join(__dirname, '..', 'package.json'), 'utf-8'));
+    return pkg.version || '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
 
 const COMMANDS = {
   'init':                '../scripts/init.js',
@@ -186,15 +201,17 @@ Flags:
   --dry-run            Prepare batch without submitting to ComfyUI
   --json               Output manifest as JSON`,
 
-  'brief compile': `sdlab brief compile --profile <id> --project <name>
+  'brief compile': `sdlab brief compile --workflow <id> [--subject <id>] --project <name> [--dry-run] [--json]
 
 Compile a generation brief from project canon (constitution, lanes,
 workflow profile).
 
 Flags:
-  --profile <id>       Workflow profile id to compile against
+  --workflow <id>      Workflow profile id to compile against (required)
+  --subject <id>       Subject id (required for subject-driven workflows)
   --project <name>     Project to operate on
-  --out <path>         Optional explicit output path`,
+  --dry-run            Compile without saving brief files
+  --json               Output compiled brief as JSON`,
 
   'run generate': `sdlab run generate --brief <id> --project <name> [--dry-run]
 
@@ -262,13 +279,14 @@ Flags:
   --dry-run            Preview without moving files
   --project <name>     Project to operate on`,
 
-  'canon-bind': `sdlab canon-bind --project <name> [--lane <id>]
+  'canon-bind': `sdlab canon-bind --project <name> [--dry-run] [--stats]
 
 Bind approved records to constitution rules.
 
 Flags:
   --project <name>     Project to operate on
-  --lane <id>          Restrict binding to a single lane`,
+  --dry-run            Preview rule bindings without writing records
+  --stats              Print rule binding statistics`,
 
   'snapshot': `sdlab snapshot <create|list|show|diff> [args] --project <name>
 
@@ -392,6 +410,305 @@ Flags:
   --checkpoint <path>         Optional LoRA .safetensors checkpoint(s) for weight-space stable rank
   --corridors <path>          Optional explicit path to corridors.md (defaults to <out>/corridors.md)`,
 
+  'project migrate': `sdlab project migrate --project <name> [--dry-run]
+       sdlab migrate --project <name> [--dry-run]
+
+Normalize legacy curator-divergent record schemas into the standard
+judgment block and fix candidate/approved asset_path links.
+
+Flags:
+  --project <name>     Project to migrate
+  --dry-run            Preview migration changes without writing files`,
+
+  'generate:identity': `sdlab generate:identity <packet-path> --project <name> [--dry-run] [--resume]
+
+Generate named-subject identity images from an identity packet.
+
+Positional:
+  packet-path          Path to the identity packet JSON under the project
+
+Flags:
+  --project <name>     Project to operate on
+  --anchor <path>      Optional reference anchor image path
+  --dry-run            Preview work without contacting ComfyUI or writing files
+  --resume             Skip shots already present on disk`,
+
+  'generate:controlnet': `sdlab generate:controlnet --subject <id> --guide <path> --prompt <text> --project <name> [--dry-run]
+
+Run ControlNet-guided structural generation through ComfyUI.
+
+Flags:
+  --subject <id>       Subject identifier
+  --guide <path>       Guide image path relative to project root
+  --prompt <text>      Prompt text (or use --prompt-file <path>)
+  --project <name>     Project to operate on
+  --dry-run            Preview without contacting ComfyUI or writing files`,
+
+  'generate:ipadapter': `sdlab generate:ipadapter --subject <id> --ref <path> --prompt <text> --project <name> [--dry-run]
+
+Run IP-Adapter reference-guided generation through ComfyUI.
+
+Flags:
+  --subject <id>       Subject identifier
+  --ref <path>         Reference image path relative to project root
+  --prompt <text>      Prompt text
+  --project <name>     Project to operate on
+  --dry-run            Preview without contacting ComfyUI or writing files`,
+
+  'ingest': `sdlab ingest <dir> --project <name> [--wave <path>] [--dry-run] [--json]
+
+Ingest externally-generated images as uncurated candidate records.
+
+Positional:
+  dir                  Directory containing external images to ingest
+
+Flags:
+  --project <name>     Project to operate on
+  --wave <path>        Optional wave metadata file
+  --dry-run            Preview without copying images or writing records
+  --json               Emit report as JSON`,
+
+  'sheet': `sdlab sheet [<dir>] --project <name> [--out <path>]
+
+Render an HTML contact sheet over a directory of candidate images.
+
+Positional:
+  dir                  Directory of images (default: outputs/candidates)
+
+Flags:
+  --project <name>     Project to operate on
+  --out <path>         Output HTML file path`,
+
+  'measure': `sdlab measure <target> --project <name> [--anchors <path>] [--json]
+
+Measure deterministic pixel statistics (palette, texture) on candidate images.
+
+Positional:
+  target               Image file or directory relative to project root
+
+Flags:
+  --project <name>     Project to operate on
+  --anchors <path>     Optional anchor image/directory path
+  --json               Emit measurements as JSON`,
+
+  'compare': `sdlab compare --project <name> [options]
+
+Record a pairwise A-vs-B visual comparison between candidates.
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'painterly': `sdlab painterly --project <name> [--source <dir>] [--dry-run]
+
+Apply post-processing painterly style pass via ComfyUI.
+
+Flags:
+  --project <name>     Project to operate on
+  --source <dir>       Source directory relative to project root
+  --dry-run            Preview without contacting ComfyUI or writing files`,
+
+  'painterly:test': `sdlab painterly:test --project <name> [options]
+
+Calibrate painterly denoise level on sample images via ComfyUI.
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'eligibility': `sdlab eligibility [audit] --project <name>
+
+Audit record training eligibility against project selection rules.
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'card': `sdlab card [generate] --project <name> [--snapshot <id>] [--split <id>]
+
+Generate dataset card (Markdown + JSON) summarizing provenance and splits.
+
+Flags:
+  --project <name>     Project to operate on
+  --snapshot <id>      Snapshot id (defaults to latest)
+  --split <id>         Split id (defaults to latest)`,
+
+  'eval-pack': `sdlab eval-pack <build|list|show> [args] --project <name>
+
+Build and inspect canon-aware evaluation packs (strictly isolated from train split).
+
+Subcommands:
+  build                Build a new eval pack from val/test split records
+  list                 List all eval packs (default)
+  show <eval-id>       Show eval pack details
+
+Flags:
+  --project <name>     Project to operate on
+  --split <id>         Split id to isolate val/test partitions from
+  --partitions <list>  Comma-separated eval partitions (subset of val,test)`,
+
+  'training-profile': `sdlab training-profile <list|show> [id] --project <name>
+
+Inspect training profiles configured for a project.
+
+Subcommands:
+  list                 List all training profiles (default)
+  show <profile-id>    Show training profile details
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'training-manifest': `sdlab training-manifest <create|validate|show|list> [args] --project <name>
+
+Create, validate, and inspect reproducible training manifests.
+
+Subcommands:
+  create               Create a training manifest from an export + profile
+  validate <id>        Validate manifest hashes and export checksums
+  show <id>            Show manifest details
+  list                 List all training manifests
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'training-package': `sdlab training-package <build|show|list> [args] --project <name>
+
+Build and inspect trainer-ready dataset packages.
+
+Subcommands:
+  build                Build a training package from a training manifest
+  show <package-id>    Show training package details
+  list                 List all training packages
+
+Flags:
+  --project <name>     Project to operate on
+  --copy               Copy images instead of symlinking (required on Windows)`,
+
+  'eval-run': `sdlab eval-run <create|score|show|list> [args] --project <name>
+
+Manage and score evaluation runs against eval packs.
+
+Subcommands:
+  create               Create an eval run linked to a manifest and eval pack
+  score <id>           Score model outputs (--outputs <path>)
+  show <id>            Show eval run details
+  list                 List all eval runs
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'implementation-pack': `sdlab implementation-pack <build|show|list> [args] --project <name>
+
+Build and inspect implementation example packs.
+
+Subcommands:
+  build                Build an implementation pack
+  show <pack-id>       Show pack details
+  list                 List all packs
+
+Flags:
+  --project <name>     Project to operate on`,
+
+  'reingest': `sdlab reingest <generated|selected|audit> [args] --project <name>
+
+Re-ingest generated or selected outputs back into project records.
+
+Subcommands:
+  generated            Re-ingest generated outputs (--source <dir> --manifest <id>)
+  selected             Re-ingest selected outputs (--selection <id>)
+  audit                Audit re-ingested record status
+
+Flags:
+  --project <name>     Project to operate on
+  --dry-run            Preview without writing records`,
+
+  'workflow list': `sdlab workflow list --project <name> [--json]
+
+List workflow profiles available in the project.
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output as JSON`,
+
+  'workflow show': `sdlab workflow show <workflow-id> --project <name> [--json]
+
+Show details of a workflow profile.
+
+Positional:
+  workflow-id          Workflow profile identifier
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output as JSON`,
+
+  'brief show': `sdlab brief show <brief-id> --project <name> [--json] [--md]
+
+Show a compiled generation brief.
+
+Positional:
+  brief-id             Compiled brief identifier
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output raw JSON
+  --md                 Output rendered Markdown`,
+
+  'run show': `sdlab run show [<run-id>] --project <name> [--json]
+
+Show details for a run (or list runs when run-id is omitted).
+
+Positional:
+  run-id               Optional run identifier
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output raw JSON`,
+
+  'run list': `sdlab run list --project <name> [--json]
+
+List all runs recorded in the project.
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output raw JSON`,
+
+  'critique show': `sdlab critique show --run <id> --project <name> [--json] [--md]
+
+Display a saved critique report for a run.
+
+Flags:
+  --run <id>           Run ID (required)
+  --project <name>     Project to operate on
+  --json               Output raw JSON
+  --md                 Output full Markdown`,
+
+  'batch show': `sdlab batch show [<batch-id>] --project <name> [--json]
+
+List batches or show details for a specific batch.
+
+Positional:
+  batch-id             Optional batch identifier
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output raw JSON`,
+
+  'selection show': `sdlab selection show [<selection-id>] --project <name> [--json]
+
+List selections or show details for a specific selection.
+
+Positional:
+  selection-id         Optional selection identifier
+
+Flags:
+  --project <name>     Project to operate on
+  --json               Output raw JSON`,
+
+  'canon draft': `sdlab canon draft --project <name> [options]
+
+Draft a new canon entry through the loopback Lane 2 authoring endpoint
+(always written as status="draft" awaiting Director ratification).
+
+Flags:
+  --project <name>     Project to operate on`,
+
   'asset ingest': `sdlab asset ingest <dir> --project <name> [--dry-run] [--json]
 
 Register a provenance-carrying asset export into a project. The export
@@ -416,13 +733,18 @@ Flags:
 Contract reference: docs/asset-lane-design.md`,
 };
 
-// "bind" is a short alias for "canon-bind" — share help.
+// Short aliases share canonical help text.
 HELP_TEXT['bind'] = HELP_TEXT['canon-bind'];
+HELP_TEXT['migrate'] = HELP_TEXT['project migrate'];
 
 function printCommandHelp(key) {
   const text = HELP_TEXT[key];
-  if (!text) return false;
-  console.log(text);
+  if (text) {
+    console.log(text);
+    return true;
+  }
+  // Safety fallback: --help/-h MUST NEVER fall through to executing a live script.
+  console.log(`Usage: sdlab ${key} [options]\n\nRun "sdlab --help" for all commands and global flags.`);
   return true;
 }
 
@@ -522,10 +844,12 @@ function printHelp() {
   console.log('  --project <name>     Project to operate on (no default — fallback to "star-freight" with warning)');
   console.log('  --game <name>        Deprecated alias for --project');
   console.log('  --debug              Show stack traces on error');
-  console.log('  --verbose            Verbose output');
-  console.log('  --quiet              Suppress non-essential output');
+  console.log('  --verbose, -v        Verbose output');
+  console.log('  --quiet, -q          Suppress non-essential output');
+  console.log('  --log-level <level>  Set log level: quiet | normal | verbose | debug');
   console.log('  --dry-run            Preview changes without writing (where supported)');
-  console.log('  --help               Show this help (or per-command help with "sdlab <cmd> --help")');
+  console.log('  --version, -V        Show CLI version');
+  console.log('  --help, -h           Show this help (or per-command help with "sdlab <cmd> --help")');
   console.log('');
   console.log('Examples:');
   console.log('  sdlab init my-project --domain character-design');
@@ -548,6 +872,80 @@ function allKnownCommands() {
 
 function argvHasHelp(argv) {
   return argv.includes('--help') || argv.includes('-h');
+}
+
+const VALID_LOG_LEVELS = new Set(['quiet', 'normal', 'verbose', 'debug']);
+
+function applyLogLevel(rawVal) {
+  const val = String(rawVal || '').trim().toLowerCase();
+  if (!VALID_LOG_LEVELS.has(val)) {
+    throw inputError(
+      'INPUT_INVALID_LOG_LEVEL',
+      `Invalid --log-level value "${rawVal}".`,
+      'Allowed values: quiet, normal, verbose, debug.'
+    );
+  }
+  if (val === 'debug') {
+    enableDebug();
+    setLogLevel('verbose');
+  } else {
+    setLogLevel(val);
+  }
+}
+
+/**
+ * Extract and strip all documented global CLI flags from argv BEFORE command
+ * routing and BEFORE passing remaining args to downstream scripts, so strict
+ * parseArgs() parsers across all scripts never crash on global flags.
+ */
+function extractGlobalFlags(rawArgs) {
+  const cleanArgs = [];
+  let stopParsing = false;
+
+  for (let i = 0; i < rawArgs.length; i++) {
+    const arg = rawArgs[i];
+    if (stopParsing) {
+      cleanArgs.push(arg);
+      continue;
+    }
+    if (arg === '--') {
+      stopParsing = true;
+      cleanArgs.push(arg);
+      continue;
+    }
+    if (arg === '--debug') {
+      enableDebug();
+      continue;
+    }
+    if (arg === '--quiet' || arg === '-q') {
+      setLogLevel('quiet');
+      continue;
+    }
+    if (arg === '--verbose' || arg === '-v') {
+      setLogLevel('verbose');
+      continue;
+    }
+    if (arg.startsWith('--log-level=')) {
+      applyLogLevel(arg.slice('--log-level='.length));
+      continue;
+    }
+    if (arg === '--log-level') {
+      const next = rawArgs[i + 1];
+      if (next === undefined || next.startsWith('-')) {
+        throw inputError(
+          'INPUT_MISSING_VALUE',
+          'Flag --log-level requires a value.',
+          'Allowed values: quiet, normal, verbose, debug.'
+        );
+      }
+      applyLogLevel(next);
+      i++;
+      continue;
+    }
+    cleanArgs.push(arg);
+  }
+
+  return cleanArgs;
 }
 
 // ─── Signal + fatal-error handlers ────────────────────────────────────
@@ -576,15 +974,15 @@ function installProcessHandlers() {
 async function main() {
   installProcessHandlers();
 
-  const args = process.argv.slice(2);
-
-  // Global flags
-  if (args.includes('--debug')) enableDebug();
-  if (args.includes('--verbose')) setLogLevel('verbose');
-  if (args.includes('--quiet')) setLogLevel('quiet');
+  const args = extractGlobalFlags(process.argv.slice(2));
 
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
     printHelp();
+    process.exit(0);
+  }
+
+  if (args[0] === '--version' || args[0] === '-V') {
+    console.log(getPackageVersion());
     process.exit(0);
   }
 
