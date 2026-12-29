@@ -1801,7 +1801,6 @@ def run_plan_run(args: argparse.Namespace) -> int:
 
         checkpoints_total_b = ckpt_count * ckpt_size_b
         full_bundle_bytes = checkpoints_total_b + opt_size_b + samp_size_b + aux_size_b
-        expected_bundle_bytes = full_bundle_bytes
         download_part_count = max(1, math.ceil(full_bundle_bytes / download_chunk_bytes))
         max_download_part_bytes = min(full_bundle_bytes, download_chunk_bytes)
 

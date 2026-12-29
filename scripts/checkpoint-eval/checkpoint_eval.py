@@ -17,19 +17,21 @@ Hard invariants:
 from __future__ import annotations
 
 import argparse
-from collections import OrderedDict
-from datetime import datetime, timezone
 import hashlib
+import hmac
 import json
 import math
 import os
-from pathlib import Path
 import re
 import struct
 import sys
 import time
-from typing import Any, Callable, Sequence
-import zlib
+import warnings
+from collections import OrderedDict
+from collections.abc import Sequence
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
 
 # Hard limit: disable CUDA in every process before any ML library can be imported.
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -1097,7 +1099,87 @@ class FakeEmbedder:
         return [_unit_vec_from_seed_bytes(b"CLIP_TXT:" + t.encode("utf-8"), self.dim) for t in texts]
 
 
-def _build_csd_vit_large(checkpoint_path: str | Path) -> Any:  # pragma: no cover
+HF_COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _verify_file_sha256(path: Path, expected_sha256: str | None) -> str:
+    """Compute file SHA-256 and fail closed if `expected_sha256` is supplied and mismatches."""
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    actual = h.hexdigest().lower()
+    if expected_sha256 is not None:
+        norm = str(expected_sha256).strip().lower().removeprefix("sha256:")
+        if not HEX_SHA256_RE.fullmatch(norm) or not hmac.compare_digest(actual, norm):
+            raise CheckpointEvalRefusal(
+                "CHECKPOINT_SHA_MISMATCH",
+                f"checkpoint {path.name} sha256 ({actual}) does not match expected ({norm})",
+            )
+    return actual
+
+
+def _load_torch_checkpoint_safe(
+    checkpoint_path: str | Path,
+    torch_mod: Any,
+    *,
+    expected_sha256: str | None = None,
+) -> Any:
+    """Load a checkpoint safely on CPU: verify optional SHA-256, prefer safetensors, require `weights_only=True`."""
+    path = Path(checkpoint_path)
+    if not path.is_file():
+        raise CheckpointEvalRefusal("CHECKPOINT_NOT_FOUND", f"checkpoint not found: {path}")
+    if expected_sha256 is not None:
+        _verify_file_sha256(path, expected_sha256)
+    if path.suffix.lower() == ".safetensors":
+        from safetensors.torch import load_file  # type: ignore
+
+        return load_file(str(path), device="cpu")
+    try:
+        return torch_mod.load(str(path), map_location="cpu", weights_only=True)
+    except Exception as exc:
+        raise CheckpointEvalRefusal(
+            "UNSAFE_CHECKPOINT_LOAD",
+            f"refusing unsafe or unreadable checkpoint {path.name} with weights_only=True: {exc}",
+        ) from exc
+
+
+def _resolve_hf_revision(
+    model_id: str,
+    explicit_revision: str | None = None,
+    env_var: str | None = None,
+    *,
+    require_pinned: bool = False,
+) -> str | None:
+    """Validate optional 40-hex commit SHA pin for a Hugging Face model download."""
+    raw = explicit_revision
+    if (raw is None or not str(raw).strip()) and env_var:
+        raw = os.environ.get(env_var)
+    if raw is None or not str(raw).strip():
+        if require_pinned:
+            raise CheckpointEvalRefusal(
+                "UNPINNED_MODEL_REVISION",
+                f"model {model_id!r} requires a pinned 40-hex commit SHA"
+                + (f" via {env_var}" if env_var else ""),
+            )
+        warnings.warn(
+            f"Loading Hugging Face model {model_id!r} without a pinned commit SHA"
+            + (f" (set {env_var} to pin)" if env_var else ""),
+            RuntimeWarning,
+            stacklevel=2,
+        )
+        return None
+    rev = str(raw).strip().lower()
+    if not HF_COMMIT_SHA_RE.fullmatch(rev):
+        raise CheckpointEvalRefusal(
+            "UNPINNED_MODEL_REVISION",
+            f"model {model_id!r} revision {raw!r} is not a 40-hex commit SHA",
+        )
+    return rev
+
+
+def _build_csd_vit_large(checkpoint_path: str | Path, *, expected_sha256: str | None = None) -> Any:  # pragma: no cover
     """Construct CSD_CLIP ViT-L/14 architecture and load `tomg-group-umd/CSD-ViT-L` weights on CPU."""
     import torch
     from torch import nn
@@ -1179,7 +1261,7 @@ def _build_csd_vit_large(checkpoint_path: str | Path) -> Any:  # pragma: no cove
             return F.normalize(style, dim=-1, p=2)
 
     model = CSDViTL()
-    ckpt = torch.load(str(checkpoint_path), map_location="cpu", weights_only=False)
+    ckpt = _load_torch_checkpoint_safe(checkpoint_path, torch, expected_sha256=expected_sha256)
     raw_sd = ckpt.get("model_state_dict", ckpt.get("state_dict", ckpt))
     clean_sd = {k.removeprefix("module."): v for k, v in raw_sd.items()}
     model.load_state_dict(clean_sd, strict=True)
@@ -1192,7 +1274,13 @@ class RealEmbedder:  # pragma: no cover
 
     models_used = MODEL_LICENCE_TABLE
 
-    def __init__(self, device: str = "cpu", batch_size: int = 16) -> None:
+    def __init__(
+        self,
+        device: str = "cpu",
+        batch_size: int = 16,
+        model_revisions: dict[str, str] | None = None,
+        csd_sha256: str | None = None,
+    ) -> None:
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
         import numpy as np  # type: ignore
         from PIL import Image  # type: ignore
@@ -1213,13 +1301,22 @@ class RealEmbedder:  # pragma: no cover
         self.device_mode = device.lower()
         self.batch_size = batch_size
 
+        revs = model_revisions or {}
+
         # 1. CSD-ViT-L
+        csd_rev = _resolve_hf_revision(
+            "tomg-group-umd/CSD-ViT-L",
+            revs.get("tomg-group-umd/CSD-ViT-L", "5bc26a6fb0487f3f00a2a7313135103a005b1b67"),
+            env_var="SDLAB_CSD_REVISION",
+            require_pinned=True,
+        )
         csd_ckpt = hf_hub_download(
             "tomg-group-umd/CSD-ViT-L",
             "pytorch_model.bin",
-            revision="5bc26a6fb0487f3f00a2a7313135103a005b1b67",
+            revision=csd_rev,
         )
-        self.csd_model = _build_csd_vit_large(csd_ckpt)
+        expected_csd_sha = csd_sha256 or os.environ.get("SDLAB_CSD_SHA256") or None
+        self.csd_model = _build_csd_vit_large(csd_ckpt, expected_sha256=expected_csd_sha)
         self.csd_preprocess = transforms.Compose(
             [
                 transforms.Resize(size=224, interpolation=transforms.InterpolationMode.BICUBIC),
@@ -1230,18 +1327,31 @@ class RealEmbedder:  # pragma: no cover
         )
 
         # 2. Content-only CLIP-T (openai/clip-vit-base-patch32)
-        self.clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").to("cpu").eval()
-        self.clip_proc = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+        clip_rev = _resolve_hf_revision(
+            "openai/clip-vit-base-patch32",
+            revs.get("openai/clip-vit-base-patch32"),
+            env_var="SDLAB_CLIP_REVISION",
+        )
+        clip_kwargs = {"revision": clip_rev} if clip_rev else {}
+        self.clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32", **clip_kwargs).to("cpu").eval()
+        self.clip_proc = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32", **clip_kwargs)
 
         # 3. DINOv2 (facebook/dinov2-base)
-        self.dino_model = AutoModel.from_pretrained("facebook/dinov2-base").to("cpu").eval()
-        self.dino_proc = AutoImageProcessor.from_pretrained("facebook/dinov2-base")
+        dino_rev = _resolve_hf_revision(
+            "facebook/dinov2-base",
+            revs.get("facebook/dinov2-base"),
+            env_var="SDLAB_DINO_REVISION",
+        )
+        dino_kwargs = {"revision": dino_rev} if dino_rev else {}
+        self.dino_model = AutoModel.from_pretrained("facebook/dinov2-base", **dino_kwargs).to("cpu").eval()
+        self.dino_proc = AutoImageProcessor.from_pretrained("facebook/dinov2-base", **dino_kwargs)
 
         # 4. DreamSim (open_clip_vitb32, v0.2.1)
         orig_load = torch.load
 
         def _cpu_load(*args: Any, **kwargs: Any) -> Any:
             kwargs.setdefault("map_location", "cpu")
+            kwargs["weights_only"] = True
             return orig_load(*args, **kwargs)
 
         torch.load = _cpu_load

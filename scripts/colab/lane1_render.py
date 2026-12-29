@@ -24,6 +24,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
@@ -252,13 +253,38 @@ def normalize_sha256(val: str | None) -> str | None:
     return f"sha256:{s}"
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse all 3xx redirects so loopback requests can never be steered off-host."""
+
+    def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> Any:
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"LANE1_REDIRECT_REFUSED: redirect to {newurl!r} disallowed on loopback request",
+            headers,
+            fp,
+        )
+
+
+_LOOPBACK_OPENER = urllib.request.build_opener(
+    urllib.request.ProxyHandler({}),
+    _NoRedirectHandler(),
+)
+
+
 def assert_loopback_url(comfy_url: str) -> tuple[str, int]:
     parsed = urllib.parse.urlparse(comfy_url)
     host = (parsed.hostname or "").lower()
     port = parsed.port or 8188
-    if host not in LOOPBACK_HOSTS:
+    if parsed.scheme not in ("http", "https") or host not in LOOPBACK_HOSTS:
         raise ValueError(f"LANE1_NON_LOOPBACK_BIND: ComfyUI URL {comfy_url!r} is not loopback-only (127.0.0.1)")
     return host, port
+
+
+def open_loopback(req_or_url: str | urllib.request.Request, *, timeout: float) -> Any:
+    url = req_or_url.full_url if isinstance(req_or_url, urllib.request.Request) else str(req_or_url)
+    assert_loopback_url(url)
+    return _LOOPBACK_OPENER.open(req_or_url, timeout=timeout)
 
 
 def parse_proc_net_tcp_records(text: str, ipv6: bool = False) -> list[dict[str, str]]:
@@ -995,7 +1021,7 @@ def write_window_json(
 def download_comfy_image(comfy_url: str, filename: str, subfolder: str = "", img_type: str = "output") -> bytes:
     qs = urllib.parse.urlencode({"filename": filename, "subfolder": subfolder, "type": img_type})
     url = f"{comfy_url.rstrip('/')}/view?{qs}"
-    with urllib.request.urlopen(url, timeout=30) as resp:
+    with open_loopback(url, timeout=30) as resp:
         return resp.read()
 
 
@@ -1906,7 +1932,7 @@ def read_peak_vram_mib(
         if system_stats_fetcher is not None:
             stats = system_stats_fetcher(comfy_url)
         else:
-            with urllib.request.urlopen(f"{comfy_url.rstrip('/')}/system_stats", timeout=10) as resp:
+            with open_loopback(f"{comfy_url.rstrip('/')}/system_stats", timeout=10) as resp:
                 stats = json.loads(resp.read().decode("utf-8"))
     except Exception:  # noqa: BLE001
         stats = {}
@@ -1982,7 +2008,7 @@ def _interrupt_comfy(comfy_url: str) -> None:
     """Best effort: ask ComfyUI to stop the prompt that is running, so a timed-out job does not hold the GPU."""
     try:
         req = urllib.request.Request(f"{comfy_url.rstrip('/')}/interrupt", data=b"{}", method="POST")
-        urllib.request.urlopen(req, timeout=10).close()
+        open_loopback(req, timeout=10).close()
     except Exception:  # noqa: BLE001
         pass
 
@@ -2063,7 +2089,7 @@ def run_queue(
     if system_stats_fetcher is not None:
         sys_stats = system_stats_fetcher(comfy_url)
     else:
-        with urllib.request.urlopen(f"{comfy_url.rstrip('/')}/system_stats", timeout=15) as resp:
+        with open_loopback(f"{comfy_url.rstrip('/')}/system_stats", timeout=15) as resp:
             sys_stats = json.loads(resp.read().decode("utf-8"))
     print(f"COMFY_SYSTEM_STATS {json.dumps(sys_stats)}", flush=True)
 

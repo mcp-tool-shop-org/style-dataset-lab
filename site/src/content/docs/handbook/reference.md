@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Style Dataset Lab v3.3.0 ships the `sdlab` CLI, its shared library modules, and pipeline scripts. All commands accept `--project <name>` to target a project under `projects/`. The default is `star-freight`.
+Style Dataset Lab ships the `sdlab` CLI, its shared library modules, and pipeline scripts. All commands accept `--project <name>` to target a project under `projects/`; omitting it falls back to the first project found (e.g. `star-freight`) with a warning.
 
 > **Legacy flag.** The `--game <name>` flag is a deprecated alias for `--project <name>`. It still works with a warning and will be removed in v4.
 

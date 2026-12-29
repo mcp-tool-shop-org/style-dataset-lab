@@ -7,7 +7,7 @@ sidebar:
 
 ## Threat model
 
-Style Dataset Lab is a **local-only** tool. It runs on your machine, talks to a local ComfyUI server, and never makes outbound network requests.
+Style Dataset Lab is a **local-only** tool by default. It runs on your machine, talks to a local ComfyUI server over loopback (with proxies and 3xx redirects disabled in `scripts/qwen_generate.py` and `scripts/colab/lane1_render.py`), and never makes telemetry requests. Two opt-in lanes download remote assets only when explicitly invoked: `scripts/colab/` (experimental Google Colab launch kits; see [Colab Lanes](../colab-lanes/)) and `scripts/checkpoint-eval/` (CPU/Intel OpenVINO model downloads when not using `--fake-embedder`; PyTorch loads enforce `weights_only=True` and optional SHA-256 verification).
 
 ### Attack surface
 

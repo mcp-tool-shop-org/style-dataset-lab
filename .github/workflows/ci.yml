@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
     paths:
       - 'bin/**'
       - 'lib/**'
@@ -41,7 +42,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [20, 22, 24]
     env:
       # 'true' on the one leg whose coverage and test results go to Codecov,
       # on a pull request or a push to the default branch.
@@ -59,6 +60,40 @@ jobs:
         if: matrix.node-version == 22
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
       - run: npm ci --ignore-scripts
+      - name: Audit root dependencies (Node 22 only)
+        if: matrix.node-version == 22
+        run: npm audit --audit-level=high
+      - name: Audit site dependencies (Node 22 only)
+        if: matrix.node-version == 22
+        run: npm audit --audit-level=high --prefix site
+      - name: Set up pinned Python venv (Node 22 only)
+        if: matrix.node-version == 22
+        # uv is installed by hash: only PyPI's uv 0.13.5 manylinux x86_64 wheel (the
+        # runner's platform) is accepted, into a throwaway venv (the runner's system
+        # Python is externally managed). Both the uv binary and the CI venv go on
+        # GITHUB_PATH (and SDLAB_PYTHON on GITHUB_ENV) so Node integration tests for
+        # measure_image.py and qwen_generate.py execute instead of skipping.
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-bootstrap"
+          printf 'uv==0.13.5 --hash=sha256:fa8d26e08e34c29c0c4e820cf3181757086d547240b4f4d31ff1d8bd810ca946\n' > "$RUNNER_TEMP/uv-bootstrap.txt"
+          "$RUNNER_TEMP/uv-bootstrap/bin/python" -m pip install --quiet --require-hashes --only-binary :all: --no-deps -r "$RUNNER_TEMP/uv-bootstrap.txt"
+          mkdir -p "$RUNNER_TEMP/uv-bin"
+          ln -sf "$RUNNER_TEMP/uv-bootstrap/bin/uv" "$RUNNER_TEMP/uv-bin/uv"
+          echo "$RUNNER_TEMP/uv-bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/uv-bin:$HOME/.local/bin:$PATH"
+          uv --version
+          uv python install 3.14.9 3.12.15
+          PY_TARGET=3.14.9
+          uv venv .venv-ci --python "${PY_TARGET}"
+          uv pip install --python .venv-ci/bin/python \
+            pytest==9.2.0 \
+            pytest-cov==7.1.0 \
+            pillow==13.0.0 \
+            numpy==2.5.4 \
+            scipy==1.18.1
+          .venv-ci/bin/python --version
+          echo "$(pwd)/.venv-ci/bin" >> "$GITHUB_PATH"
+          echo "SDLAB_PYTHON=$(pwd)/.venv-ci/bin/python" >> "$GITHUB_ENV"
       - name: Smoke test — help
         run: node bin/sdlab.js --help
       - name: Smoke test — doctor
@@ -85,25 +120,8 @@ jobs:
       - name: Python tests and coverage (Node 22 only)
         id: pytest
         if: matrix.node-version == 22
-        # uv is installed by hash: only PyPI's uv 0.13.5 manylinux x86_64 wheel (the
-        # runner's platform) is accepted, into a throwaway venv (the runner's system
-        # Python is externally managed). Only the uv binary goes on PATH, and later
-        # steps find it through GITHUB_PATH.
         run: |
-          python3 -m venv "$RUNNER_TEMP/uv-bootstrap"
-          printf 'uv==0.13.5 --hash=sha256:fa8d26e08e34c29c0c4e820cf3181757086d547240b4f4d31ff1d8bd810ca946\n' > "$RUNNER_TEMP/uv-bootstrap.txt"
-          "$RUNNER_TEMP/uv-bootstrap/bin/python" -m pip install --quiet --require-hashes --only-binary :all: --no-deps -r "$RUNNER_TEMP/uv-bootstrap.txt"
-          mkdir -p "$RUNNER_TEMP/uv-bin"
-          ln -sf "$RUNNER_TEMP/uv-bootstrap/bin/uv" "$RUNNER_TEMP/uv-bin/uv"
-          echo "$RUNNER_TEMP/uv-bin" >> "$GITHUB_PATH"
-          export PATH="$RUNNER_TEMP/uv-bin:$HOME/.local/bin:$PATH"
-          uv --version
-          uv python install 3.14.9 3.12.15
-          PY_TARGET=3.14.9
-          uv venv .venv-ci --python "${PY_TARGET}"
-          uv pip install --python .venv-ci/bin/python pytest pytest-cov
-          .venv-ci/bin/python --version
-          SDLAB_PYTHON="$(pwd)/.venv-ci/bin/python" .venv-ci/bin/python -m pytest tests/colab tests/checkpoint_eval \
+          .venv-ci/bin/python -m pytest tests/colab tests/checkpoint_eval \
             --cov=scripts/colab \
             --cov=scripts/checkpoint-eval \
             --cov-report=term-missing \
