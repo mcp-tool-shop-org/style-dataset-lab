@@ -20,6 +20,8 @@ import json
 import math
 import os
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from decimal import Decimal
@@ -29,6 +31,40 @@ from PIL import Image
 
 COMFY = "http://127.0.0.1:8188"
 COMFY_OUT = Path(r"E:/AI-Models/ComfyUI_windows_portable/ComfyUI/output")
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1", "[::1]"})
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse all 3xx redirects so loopback requests can never be steered off-host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"redirect to {newurl!r} refused on loopback request",
+            headers,
+            fp,
+        )
+
+
+_LOOPBACK_OPENER = urllib.request.build_opener(
+    urllib.request.ProxyHandler({}),
+    _NoRedirectHandler(),
+)
+
+
+def _assert_loopback_url(url: str) -> str:
+    parsed = urllib.parse.urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or host not in LOOPBACK_HOSTS:
+        raise ValueError(f"NON_LOOPBACK_URL: refusing non-loopback endpoint {url!r}")
+    return url
+
+
+def _open_loopback(req_or_url, *, timeout: float):
+    url = req_or_url.full_url if isinstance(req_or_url, urllib.request.Request) else str(req_or_url)
+    _assert_loopback_url(url)
+    return _LOOPBACK_OPENER.open(req_or_url, timeout=timeout)
 
 # Qwen-Image native components (on rig). NON-ANIME base — never an anime checkpoint.
 QWEN_UNET = "qwen_image_fp8_e4m3fn.safetensors"
@@ -309,8 +345,11 @@ def qwen_graph(pos: str, neg: str, seed: int, w: int, h: int, steps: int, cfg: f
 
 
 def _post(path: str, payload: dict):
-    return json.loads(urllib.request.urlopen(urllib.request.Request(
-        f"{COMFY}{path}", json.dumps(payload).encode(), {"Content-Type": "application/json"}), timeout=90).read())
+    req = urllib.request.Request(
+        f"{COMFY}{path}", json.dumps(payload).encode(), {"Content-Type": "application/json"}
+    )
+    with _open_loopback(req, timeout=90) as resp:
+        return json.loads(resp.read())
 
 
 def generate(pos: str, neg: str, seed: int, dst: Path, **kw) -> Path:
@@ -319,7 +358,8 @@ def generate(pos: str, neg: str, seed: int, dst: Path, **kw) -> Path:
                    shift=kw.get("shift", 3.1))
     pid = _post("/prompt", {"prompt": g, "client_id": uuid.uuid4().hex})["prompt_id"]
     for _ in range(1200):
-        hist = json.loads(urllib.request.urlopen(f"{COMFY}/history/{pid}", timeout=30).read())
+        with _open_loopback(f"{COMFY}/history/{pid}", timeout=30) as resp:
+            hist = json.loads(resp.read())
         if pid in hist and hist[pid].get("outputs"):
             img = hist[pid]["outputs"]["9"]["images"][0]
             src = COMFY_OUT / img["subfolder"] / img["filename"]

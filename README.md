@@ -306,19 +306,19 @@ ComfyUI isn't running. Start ComfyUI (`python main.py --listen 127.0.0.1 --port 
 Your workflow profile names a model file that isn't in ComfyUI's `models/checkpoints/` or `models/loras/` folder. Open `projects/<project>/workflows/profiles/<profile>.json`, locate the `checkpoint` or `lora` field, and either download the referenced weight or swap it for one you already have. Re-run `sdlab project doctor --project <project>` to confirm the fix.
 
 **`sdlab project doctor` errors**
-Doctor returns structured error codes. Common ones:
-- `E_PROJECT_NOT_FOUND` — the project directory doesn't exist under `projects/`. Check spelling.
-- `E_CONFIG_INVALID` — one of the five JSON config files failed schema validation. The `hint` field names the bad file and field.
-- `E_RECORD_DRIFT` — a record's config fingerprint no longer matches its source. Re-curate or re-bind as the hint suggests.
+Doctor prints `✗` lines (each with a `Hint:` giving the next action) and exits with a structured error code. Common codes:
+- `INPUT_UNKNOWN_PROJECT` — the project directory doesn't exist under `projects/`. Check spelling or run `sdlab init <name>`.
+- `INPUT_UNSAFE_PROJECT_NAME` — the project name contains path traversal segments (`..`, `/`, or `\`).
+- `PROJECT_UNHEALTHY` — one or more config, schema, or record checks failed; inspect the `✗` lines above it.
 
 **`No --project specified, falling back to <name>`**
 A soft warning. Pass `--project <name>` explicitly to select the right project and silence the warning.
 
 **Painterly / VRAM out-of-memory issues**
-See `docs/internal/HANDOFF.md` for the painterly denoise tuning notes. In short: lower the denoise strength, reduce batch size, or switch to a smaller checkpoint in your workflow profile.
+Lower the denoise strength, reduce batch size, or switch to a smaller checkpoint in your workflow profile.
 
 **Reporting bugs**
-File an issue at https://github.com/mcp-tool-shop-org/style-dataset-lab/issues with your sdlab version (`sdlab --version`), Node version (`node -v`), the full command, and the structured error output. A bug-report template prefills the fields.
+File an issue at https://github.com/mcp-tool-shop-org/style-dataset-lab/issues with your `@mcptoolshop/style-dataset-lab` version (`npm ls -g @mcptoolshop/style-dataset-lab` or `package.json`), Node version (`node -v`), the full command, and the structured error output. A bug-report template prefills the fields.
 
 ## Security
 

@@ -46,6 +46,8 @@
     "scripts/",
     "!scripts/bulk-curate-*.js",
     "!scripts/curate-wave*.js",
+    "!scripts/_batch_cut.py",
+    "!scripts/_seam_cutout.py",
     "!scripts/**/__pycache__/**",
     "templates/",
     "README.md",

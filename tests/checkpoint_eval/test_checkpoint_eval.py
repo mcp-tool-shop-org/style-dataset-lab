@@ -1377,4 +1377,83 @@ def test_wilcoxon_normal_approx_p_less_with_ties_kills_m3() -> None:
     assert math.isclose(res["p_two_sided"], expected_p_two, abs_tol=1e-8)
 
 
+def test_safe_checkpoint_load_and_sha256_verification(tmp_path: Path) -> None:
+    import hashlib
+    import types
+
+    ckpt_path = tmp_path / "model.bin"
+    payload = b"synthetic-weights-bytes"
+    ckpt_path.write_bytes(payload)
+    good_sha = hashlib.sha256(payload).hexdigest()
+
+    # Exact SHA-256 passes (with or without sha256: prefix)
+    assert ce._verify_file_sha256(ckpt_path, good_sha) == good_sha
+    assert ce._verify_file_sha256(ckpt_path, f"sha256:{good_sha}") == good_sha
+
+    # Hash mismatch and malformed hash fail closed
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_mismatch:
+        ce._verify_file_sha256(ckpt_path, "0" * 64)
+    assert exc_mismatch.value.code == "CHECKPOINT_SHA_MISMATCH"
+
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_malformed:
+        ce._verify_file_sha256(ckpt_path, "not-a-sha")
+    assert exc_malformed.value.code == "CHECKPOINT_SHA_MISMATCH"
+
+    # Missing file refuses before torch.load is called
+    calls: list[dict[str, Any]] = []
+
+    def fake_torch_load(path: str, **kwargs: Any) -> dict[str, Any]:
+        calls.append({"path": path, **kwargs})
+        return {"state_dict": {"w": [1.0]}}
+
+    fake_torch = types.SimpleNamespace(load=fake_torch_load)
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_missing:
+        ce._load_torch_checkpoint_safe(tmp_path / "missing.bin", fake_torch)
+    assert exc_missing.value.code == "CHECKPOINT_NOT_FOUND"
+    assert calls == []
+
+    # Safe load forces weights_only=True and map_location="cpu"
+    loaded = ce._load_torch_checkpoint_safe(ckpt_path, fake_torch, expected_sha256=good_sha)
+    assert loaded == {"state_dict": {"w": [1.0]}}
+    assert calls == [{"path": str(ckpt_path), "map_location": "cpu", "weights_only": True}]
+
+    # Mismatched SHA refuses before torch.load runs
+    calls.clear()
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_bad_sha:
+        ce._load_torch_checkpoint_safe(ckpt_path, fake_torch, expected_sha256="f" * 64)
+    assert exc_bad_sha.value.code == "CHECKPOINT_SHA_MISMATCH"
+    assert calls == []
+
+    # Unpickling / weights_only refusal wraps cleanly as UNSAFE_CHECKPOINT_LOAD
+    def exploding_load(path: str, **kwargs: Any) -> Any:
+        assert kwargs.get("weights_only") is True
+        raise RuntimeError("WeightsUnpickler error: unsupported global")
+
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_unsafe:
+        ce._load_torch_checkpoint_safe(ckpt_path, types.SimpleNamespace(load=exploding_load))
+    assert exc_unsafe.value.code == "UNSAFE_CHECKPOINT_LOAD"
+
+
+def test_resolve_hf_revision_validates_commit_sha(monkeypatch: pytest.MonkeyPatch) -> None:
+    valid_sha = "a" * 40
+    assert ce._resolve_hf_revision("org/model", valid_sha) == valid_sha
+
+    monkeypatch.setenv("SDLAB_TEST_REV", valid_sha.upper())
+    assert ce._resolve_hf_revision("org/model", env_var="SDLAB_TEST_REV") == valid_sha
+
+    # Invalid revision fails closed
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_bad:
+        ce._resolve_hf_revision("org/model", "main")
+    assert exc_bad.value.code == "UNPINNED_MODEL_REVISION"
+
+    # Missing revision warns when optional, refuses when required
+    monkeypatch.delenv("SDLAB_TEST_REV", raising=False)
+    with pytest.warns(RuntimeWarning, match="without a pinned commit SHA"):
+        assert ce._resolve_hf_revision("org/model", env_var="SDLAB_TEST_REV") is None
+
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_req:
+        ce._resolve_hf_revision("org/model", env_var="SDLAB_TEST_REV", require_pinned=True)
+    assert exc_req.value.code == "UNPINNED_MODEL_REVISION"
+
+
 

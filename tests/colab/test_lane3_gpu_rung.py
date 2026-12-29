@@ -11,14 +11,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import http.server
-import threading
 import importlib
 import json
 import os
 import shutil
 import subprocess
-import time
 import sys
 import tarfile
 from collections import namedtuple
@@ -566,46 +563,6 @@ def _write_synthetic_dataset(root: Path, n: int = 4) -> tuple[Path, Path, str]:
         newline="\n",
     )
     return ds_dir, manifest, hashlib.sha256(manifest.read_bytes()).hexdigest()
-
-
-def _real_run_env(tmp_path: Path) -> tuple[Path, dict[str, str]]:
-    state_dir, env, _ = _rung_env(tmp_path)
-    # Real-run path uses --dataset-manifest directly and keeps committed rung pins intact.
-    env.pop("SDLAB_TEST_RUNG_DATASET_MANIFEST", None)
-    env.pop("EXPECTED_RUNG_DATASET_SHA", None)
-    return state_dir, env
-
-
-def _launch_real(
-    tmp_path: Path,
-    env: dict[str, str],
-    ds_dir: Path,
-    *extra: str,
-    out: str = "out_real",
-    timeout_s: int = 240,
-    omit_download_timeout: bool = False,
-) -> tuple[subprocess.CompletedProcess[str], Path]:
-    out_dir = tmp_path / out
-    extra_list = list(extra)
-    if (
-        not omit_download_timeout
-        and "--download-timeout-s" not in extra_list
-        and "--download-floor-mb-s" not in extra_list
-        and "COLAB_DOWNLOAD_TIMEOUT_S" not in env
-    ):
-        extra_list += ["--download-timeout-s", "420"]
-    args = [
-        _bash(), fc._to_posix(LAUNCHER), "--train", "--card", "A100", "--shape", "high-mem",
-        "--session", "sdlab-l3-real-run", "--out-dir", fc._to_posix(out_dir),
-        "--dataset-dir", fc._to_posix(ds_dir), "--model", "Qwen/Qwen-Image",
-        "--model-revision", REVISION, "--host-ram-required-gib", "96.5",
-        "--download-max-seconds", "60", "--wall-s", "2900", "--cap", "6", "--max-rate", "9.5",
-        *extra_list,
-    ]
-    res = subprocess.run(
-        args, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout_s, check=False
-    )
-    return res, out_dir
 
 
 def test_real_run_job_check_unit_and_placeholder_guards(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

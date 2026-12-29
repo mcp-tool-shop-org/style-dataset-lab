@@ -22,7 +22,7 @@ What you expected to happen.
 
 ## Environment
 
-- `sdlab --version`:
+- `sdlab` version (from `package.json` or `npm ls -g @mcptoolshop/style-dataset-lab`):
 - `node --version`:
 - ComfyUI version (if relevant):
 - OS:

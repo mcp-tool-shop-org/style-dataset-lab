@@ -1897,3 +1897,69 @@ def test_colab_runtime_cuda_probe_hf_429_retry_and_render_heartbeat(
     stripped_credit_png = l1.write_png_text_chunks(stamped, {"sdlab:credit": None})
     with pytest.raises(ValueError, match="PNG_STAMP_MISSING"):
         l1.verify_png_provenance(stripped_credit_png, base_stamp)
+
+
+def test_loopback_opener_blocks_non_loopback_proxy_and_redirect(monkeypatch: pytest.MonkeyPatch) -> None:
+    import http.server
+    import importlib.util
+    import threading
+    import urllib.error
+    import urllib.request
+
+    # Reject non-loopback host and non-http(s) schemes in lane1_render
+    for bad_url in (
+        "http://example.com:8188/system_stats",
+        "http://127.0.0.1@example.com:8188/system_stats",
+        "file:///etc/passwd",
+        "ftp://127.0.0.1:8188/x",
+    ):
+        with pytest.raises(ValueError, match="LANE1_NON_LOOPBACK_BIND"):
+            l1.open_loopback(bad_url, timeout=5)
+
+    # Opener disables proxies even when HTTP_PROXY is set in the environment
+    monkeypatch.setenv("HTTP_PROXY", "http://192.0.2.1:9")
+    monkeypatch.setenv("http_proxy", "http://192.0.2.1:9")
+    assert all(not isinstance(h, urllib.request.ProxyHandler) for h in l1._LOOPBACK_OPENER.handlers)
+
+    # Local server returning 302 redirect to an external host must be refused
+    class RedirectHandler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            self.send_response(302)
+            self.send_header("Location", "http://example.com/exfil")
+            self.end_headers()
+
+        def log_message(self, _fmt: str, *_args: object) -> None:
+            return
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), RedirectHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        # Even with HTTP_PROXY set to an unreachable host, loopback request bypasses proxy and refuses 302
+        with pytest.raises(urllib.error.HTTPError, match="LANE1_REDIRECT_REFUSED"):
+            l1.open_loopback(f"http://127.0.0.1:{port}/redirect", timeout=5)
+
+        # Verify qwen_generate.py enforces the exact same loopback, no-proxy, no-redirect invariants
+        qg_path = REPO_ROOT / "scripts" / "qwen_generate.py"
+        spec = importlib.util.spec_from_file_location("qwen_generate_sec_test", qg_path)
+        assert spec is not None and spec.loader is not None
+        qg = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(qg)
+        except ModuleNotFoundError:
+            # PIL may be absent in minimal venvs; assert static opener & handler contract instead
+            src = qg_path.read_text(encoding="utf-8")
+            assert "ProxyHandler({})" in src
+            assert "_NoRedirectHandler" in src
+            assert "NON_LOOPBACK_URL" in src
+        else:
+            for bad_url in ("http://example.com:8188/prompt", "file:///etc/passwd"):
+                with pytest.raises(ValueError, match="NON_LOOPBACK_URL"):
+                    qg._open_loopback(bad_url, timeout=5)
+            assert all(not isinstance(h, urllib.request.ProxyHandler) for h in qg._LOOPBACK_OPENER.handlers)
+            with pytest.raises(urllib.error.HTTPError, match="refused on loopback request"):
+                qg._open_loopback(f"http://127.0.0.1:{port}/redirect", timeout=5)
+    finally:
+        server.shutdown()
+        server.server_close()
