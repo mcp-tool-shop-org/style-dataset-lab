@@ -22,10 +22,11 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createSnapshot } from '../../lib/snapshot.js';
-import { createSplit, normalizeIdStem, GUESSED_FAMILY_MEANINGFUL_SHARE } from '../../lib/split.js';
+import { createSplit, normalizeIdStem, normalizeSubjectName, GUESSED_FAMILY_MEANINGFUL_SHARE } from '../../lib/split.js';
 import { generateCard } from '../../lib/card.js';
 import { createTmpProject, makeRecord } from './fixtures/make-project.js';
 
@@ -57,6 +58,23 @@ test('SDL-C2: normalizeIdStem is case-insensitive', () => {
 
 test('SDL-C2: normalizeIdStem leaves ids with no version marker unchanged (lowercased)', () => {
   assert.equal(normalizeIdStem('Renna_Vasik'), 'renna_vasik');
+});
+
+test('SDL-C2: normalizeIdStem strips hyphenated version, seed, and view suffixes cleanly', () => {
+  assert.equal(normalizeIdStem('crane-tower-v1'), 'crane_tower');
+  assert.equal(normalizeIdStem('crane-tower-v2'), 'crane_tower');
+  assert.equal(normalizeIdStem('crane_tower_v1'), 'crane_tower');
+  assert.equal(normalizeIdStem('hero_seed42'), 'hero');
+  assert.equal(normalizeIdStem('hero-seed-99'), 'hero');
+  assert.equal(normalizeIdStem('hero_front_v1'), 'hero');
+  assert.equal(normalizeIdStem('hero-back-view2-seed100'), 'hero');
+  assert.equal(normalizeIdStem('hero_3q_pose1'), 'hero');
+});
+
+test('SDL-C2: normalizeSubjectName normalizes case, whitespace, and punctuation', () => {
+  assert.equal(normalizeSubjectName('Renna Vasik'), 'renna_vasik');
+  assert.equal(normalizeSubjectName('  renna-vasik! '), 'renna_vasik');
+  assert.equal(normalizeSubjectName('RENNA__VASIK'), 'renna_vasik');
 });
 
 // ─── End-to-end: the two example ids must land in the same partition ────
@@ -166,18 +184,9 @@ test('SDL-C2: a small, non-meaningful guessed share does not trip meaningful_gue
   }
 });
 
-// ─── SDL-C2b: independent cross-check catches what leakage_check cannot ──
+// ─── SDL-C2b: independent cross-check fails CLOSED on stem collisions ──
 
-test('SDL-C2b: stem-collision cross-check fires when leakage_check cannot — RED branch driven explicitly', async () => {
-  // Two records share a canonical id stem ("crane_tower") but carry
-  // DIFFERENT authored identity.subject_name values (a realistic metadata
-  // inconsistency) — so the real assignment treats them as two distinct,
-  // internally-consistent SINGLETON families. leakage_check can never fire
-  // on a singleton family (it never spans a partition by definition).
-  //
-  // Pigeonhole: exactly 3 singleton families + near-even ratios force an
-  // exact 1/1/1 split — the two target families are GUARANTEED to land in
-  // different partitions, for every seed, no probability involved.
+test('SDL-C2b: stem-collision cross-check throws SPLIT_STEM_COLLISION (fail closed) and writes no split directory', async () => {
   const records = [
     makeRecord({ id: 'crane_tower_v1', identity: { subject_name: 'tower_alpha' } }),
     makeRecord({ id: 'crane_towerv2', identity: { subject_name: 'tower_beta' } }),
@@ -186,34 +195,35 @@ test('SDL-C2b: stem-collision cross-check fires when leakage_check cannot — RE
   const proj = createTmpProject({ records });
   try {
     const snap = await createSnapshot(proj.projectRoot, PROFILE);
+    await assert.rejects(
+      () => createSplit(proj.projectRoot, snap.snapshotId, {
+        train_ratio: 0.34, val_ratio: 0.33, test_ratio: 0.33, seed: 3,
+      }),
+      (err) => err.code === 'SPLIT_STEM_COLLISION' && /crane_tower/.test(err.message),
+    );
+    assert.equal(existsSync(join(proj.projectRoot, 'splits')), false, 'failed split must not write splits/ dir');
+  } finally {
+    proj.cleanup();
+  }
+});
+
+test('SDL-C2b: subject names differing only in case, whitespace, or punctuation merge into one family', async () => {
+  const records = [
+    makeRecord({ id: 'renna_01', identity: { subject_name: 'Renna Vasik' } }),
+    makeRecord({ id: 'renna_02', identity: { subject_name: 'renna-vasik!' } }),
+    makeRecord({ id: 'filler_alpha', identity: { subject_name: 'filler_alpha' } }),
+    makeRecord({ id: 'filler_beta', identity: { subject_name: 'filler_beta' } }),
+  ];
+  const proj = createTmpProject({ records });
+  try {
+    const snap = await createSnapshot(proj.projectRoot, PROFILE);
     const r = await createSplit(proj.projectRoot, snap.snapshotId, {
-      train_ratio: 0.34, val_ratio: 0.33, test_ratio: 0.33, seed: 3,
+      train_ratio: 0.34, val_ratio: 0.33, test_ratio: 0.33, seed: 1,
     });
-
-    // Confirm the pigeonhole actually landed as designed.
-    assert.equal(r.train, 1);
-    assert.equal(r.val, 1);
-    assert.equal(r.test, 1);
-
     const audit = JSON.parse(await readFile(
       join(proj.projectRoot, 'splits', r.splitId, 'audit.json'), 'utf-8'));
-
-    // The ORIGINAL check is blind here: each family is an internally
-    // consistent singleton, so it never spans a partition.
-    assert.equal(audit.leakage_check.passed, true,
-      'leakage_check cannot see this — both families are singletons by construction');
-    assert.equal(audit.leakage_check.issues.length, 0);
-
-    // The independent cross-check catches it — this is the RED branch:
-    // must NOT just assert the pass case like the prior-art leakage test.
-    assert.equal(audit.stem_collision_check.passed, false,
-      'stem_collision_check must fire where leakage_check cannot');
-    assert.equal(audit.stem_collision_check.issues.length, 1);
-    const issue = audit.stem_collision_check.issues[0];
-    assert.equal(issue.canonical_stem, 'crane_tower');
-    assert.deepEqual(issue.record_ids, ['crane_tower_v1', 'crane_towerv2']);
-    assert.equal(issue.spans_partitions.length, 2);
-    assert.deepEqual(issue.assigned_families, ['tower_alpha', 'tower_beta']);
+    assert.equal(audit.family_count, 3);
+    assert.equal(audit.stem_collision_check.passed, true);
   } finally {
     proj.cleanup();
   }
@@ -244,9 +254,9 @@ test('SDL-C2b: stem_collision_check passes clean (empty issues) on a leakage-fre
 
 test('SDL-C2b: dataset card cannot print "None (verified)" when stem_collision_check has findings', async () => {
   const records = [
-    makeRecord({ id: 'crane_tower_v1', identity: { subject_name: 'tower_alpha' } }),
-    makeRecord({ id: 'crane_towerv2', identity: { subject_name: 'tower_beta' } }),
-    makeRecord({ id: 'filler_1', identity: { subject_name: 'filler_1' } }),
+    makeRecord({ id: 'alpha_v1', identity: { subject_name: 'alpha' } }),
+    makeRecord({ id: 'beta_v1', identity: { subject_name: 'beta' } }),
+    makeRecord({ id: 'gamma_v1', identity: { subject_name: 'gamma' } }),
   ];
   const proj = createTmpProject({ records });
   try {
@@ -254,6 +264,15 @@ test('SDL-C2b: dataset card cannot print "None (verified)" when stem_collision_c
     const r = await createSplit(proj.projectRoot, snap.snapshotId, {
       train_ratio: 0.34, val_ratio: 0.33, test_ratio: 0.33, seed: 3,
     });
+    // Simulate a legacy on-disk audit.json that recorded a stem collision
+    const auditPath = join(proj.projectRoot, 'splits', r.splitId, 'audit.json');
+    const audit = JSON.parse(await readFile(auditPath, 'utf-8'));
+    audit.stem_collision_check = {
+      passed: false,
+      issues: [{ canonical_stem: 'crane_tower', record_ids: ['crane_tower_v1', 'crane_towerv2'], spans_partitions: ['train', 'val'] }],
+    };
+    await writeFile(auditPath, JSON.stringify(audit, null, 2) + '\n');
+
     const { markdown, json } = await generateCard(proj.projectRoot, snap.snapshotId, r.splitId);
     assert.equal(json.split.leakage_free, false);
     assert.ok(!markdown.includes('None (verified)'), 'card must not claim verified leakage-free status');

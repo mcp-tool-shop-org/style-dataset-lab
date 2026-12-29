@@ -11,7 +11,7 @@
 import { parseArgs, getProjectName } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { getWorkflowProfile } from '../lib/workflow-profiles.js';
-import { handleCliError } from '../lib/errors.js';
+import { inputError, handleCliError } from '../lib/errors.js';
 
 export async function run(argv = process.argv.slice(2)) {
   const { flags, positionals } = parseArgs(argv, {
@@ -25,8 +25,11 @@ export async function run(argv = process.argv.slice(2)) {
 
   const workflowId = positionals[0];
   if (!workflowId) {
-    console.log('Usage: sdlab workflow show <workflow-id> [--project <name>]');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required argument: <workflow-id>.',
+      'Usage: sdlab workflow show <workflow-id> [--project <name>] [--json]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);

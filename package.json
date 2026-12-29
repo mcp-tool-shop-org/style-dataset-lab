@@ -19,7 +19,7 @@
   },
   "c8": {
     "check-coverage": true,
-    "lines": 87,
+    "lines": 90,
     "include": [
       "lib/**/*.js"
     ],

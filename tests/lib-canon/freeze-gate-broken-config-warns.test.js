@@ -47,61 +47,57 @@ async function scaffoldWithBrokenConfig(configContents) {
   return { tmp, projectRoot };
 }
 
-// --- Malformed JSON ---
+// --- Malformed JSON: fail CLOSED ---
 
-test('loadAllCanonEntries: invalid JSON in config.json warns loudly and degrades to []', async () => {
+test('loadAllCanonEntries: invalid JSON in config.json fails CLOSED with FREEZE_CONFIG_INVALID', async () => {
   const { tmp, projectRoot } = await scaffoldWithBrokenConfig('{ this is not valid json');
   try {
-    const { result, err } = await captureStderr(() => loadAllCanonEntries(projectRoot));
-    assert.deepEqual(result, [], 'still degrades to no-gate (intentional, unchanged)');
-    assert.ok(err.length >= 1, 'must print at least one warning to stderr');
-    const joined = err.join('\n');
-    assert.match(joined, /canon-build\/config\.json/, 'names the config file');
-    assert.match(joined, /invalid|not valid JSON/i, 'surfaces the underlying error');
+    await assert.rejects(
+      () => loadAllCanonEntries(projectRoot),
+      (err) => err.code === 'FREEZE_CONFIG_INVALID' && /canon-build\/config\.json/.test(err.message),
+    );
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
 });
 
-// --- Structurally invalid config (valid JSON, missing required fields) ---
+// --- Structurally invalid config (valid JSON, missing required fields): fail CLOSED ---
 
-test('loadAllCanonEntries: structurally invalid config (missing entity_dirs) warns loudly', async () => {
+test('loadAllCanonEntries: structurally invalid config (missing entity_dirs) fails CLOSED', async () => {
   const { tmp, projectRoot } = await scaffoldWithBrokenConfig(
     JSON.stringify({ project_id: 'test' }), // missing canon_root, schema_dir, entity_dirs, schema_to_lane
   );
   try {
-    const { result, err } = await captureStderr(() => loadAllCanonEntries(projectRoot));
-    assert.deepEqual(result, []);
-    assert.ok(err.length >= 1, 'must warn even though config.json IS valid JSON');
-    assert.match(err.join('\n'), /canon-build\/config\.json/);
-  } finally {
-    await rm(tmp, { recursive: true, force: true });
-  }
-});
-
-// --- The warning propagates through the higher-level gate helpers too ---
-
-test('resolveEntryBySubject: broken config warns AND returns null (silent-but-now-audible degrade)', async () => {
-  const { tmp, projectRoot } = await scaffoldWithBrokenConfig('{ broken');
-  try {
-    const { result, err } = await captureStderr(() => resolveEntryBySubject(projectRoot, 'anyone'));
-    assert.equal(result, null);
-    assert.ok(err.length >= 1, 'resolveEntryBySubject must surface the warning via loadAllCanonEntries');
-  } finally {
-    await rm(tmp, { recursive: true, force: true });
-  }
-});
-
-test('assertNotFrozenBySubject: broken config warns AND does not block the write (unchanged degrade-open)', async () => {
-  const { tmp, projectRoot } = await scaffoldWithBrokenConfig('{ broken');
-  try {
-    const { result, err } = await captureStderr(() =>
-      assertNotFrozenBySubject(projectRoot, 'anyone', { action: 'generate' }),
+    await assert.rejects(
+      () => loadAllCanonEntries(projectRoot),
+      (err) => err.code === 'FREEZE_CONFIG_INVALID' && /canon-build\/config\.json/.test(err.message),
     );
-    // No throw — assertNotFrozenBySubject resolves to undefined when it does
-    // not block. The important assertion is that it did NOT reject.
-    assert.equal(result, undefined);
-    assert.ok(err.length >= 1, 'the caller must see the warning even though the write proceeds');
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
+  }
+});
+
+// --- Fail-closed propagates through the higher-level gate helpers too ---
+
+test('resolveEntryBySubject: broken config fails CLOSED instead of returning null', async () => {
+  const { tmp, projectRoot } = await scaffoldWithBrokenConfig('{ broken');
+  try {
+    await assert.rejects(
+      () => resolveEntryBySubject(projectRoot, 'anyone'),
+      (err) => err.code === 'FREEZE_CONFIG_INVALID',
+    );
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test('assertNotFrozenBySubject: broken config fails CLOSED and blocks the write', async () => {
+  const { tmp, projectRoot } = await scaffoldWithBrokenConfig('{ broken');
+  try {
+    await assert.rejects(
+      () => assertNotFrozenBySubject(projectRoot, 'anyone', { action: 'generate' }),
+      (err) => err.code === 'FREEZE_CONFIG_INVALID',
+    );
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }

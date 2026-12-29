@@ -15,11 +15,14 @@ import { compileBatch } from '../lib/batch-compiler.js';
 import { getBatchMode } from '../lib/batch-modes.js';
 import {
   createBatchDir,
+  generateBatchId,
+  getBatchesDir,
   openBatchDirForResume,
   executeBatchRuns,
   saveBatchManifest,
 } from '../lib/batch-runs.js';
 import { renderSheetHTML, saveSheet } from '../lib/batch-sheet-render.js';
+import { inputError } from '../lib/errors.js';
 import { info, result } from '../lib/log.js';
 import { join } from 'node:path';
 import { writeFile } from 'node:fs/promises';
@@ -40,18 +43,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.mode && !flags.resume) {
-    console.log('Usage: sdlab batch generate --mode <id> [--subject <id>] [--theme <label>] [--project <name>]');
-    console.log('       sdlab batch generate --resume <batch_id> [--project <name>]');
-    console.log('');
-    console.log('Options:');
-    console.log('  --mode <id>        Batch mode (required unless --resume is given)');
-    console.log('  --subject <id>     Subject for subject-driven modes');
-    console.log('  --theme <label>    Theme label for environment modes');
-    console.log('  --asset <id>       Training asset reference');
-    console.log('  --resume <id>      Resume an existing batch — re-runs only failed/missing slots');
-    console.log('  --dry-run          Prepare batch without submitting to ComfyUI');
-    console.log('  --json             Output manifest as JSON');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flag: --mode <id> (or --resume <batch_id>).',
+      'Usage: sdlab batch generate --mode <id> [--subject <id>] [--theme <label>] [--project <name>] [--dry-run] [--json]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);
@@ -111,11 +107,17 @@ export async function run(argv = process.argv.slice(2)) {
     assetRef,
   });
 
-  // 2. Create or reuse batch directory
+  // 2. Create or reuse batch directory (skipped on dryRun so preview writes nothing)
   if (!resumeId) {
-    const created = await createBatchDir(projectRoot);
-    batchId = created.batchId;
-    batchDir = created.batchDir;
+    if (dryRun) {
+      const batchesDir = getBatchesDir(projectRoot);
+      batchId = generateBatchId(batchesDir);
+      batchDir = join(batchesDir, batchId);
+    } else {
+      const created = await createBatchDir(projectRoot);
+      batchId = created.batchId;
+      batchDir = created.batchDir;
+    }
   }
   info('batch-generate', `Batch: ${batchId}`);
 
@@ -167,36 +169,36 @@ export async function run(argv = process.argv.slice(2)) {
   if (assetRef) manifest.asset_ref = assetRef;
   if (resumeId) manifest.resumed_from = resumeId;
 
-  // 5. Render sheet
-  const sheetHtml = renderSheetHTML({ manifest, mode, projectRoot, batchDir });
-  const sheetPath = await saveSheet(batchDir, 'primary-sheet.html', sheetHtml);
-  manifest.sheet_paths.push('sheets/primary-sheet.html');
+  // 5–6. Render sheet + save manifest + summary (skipped on dryRun)
+  if (!dryRun) {
+    const sheetHtml = renderSheetHTML({ manifest, mode, projectRoot, batchDir });
+    await saveSheet(batchDir, 'primary-sheet.html', sheetHtml);
+    manifest.sheet_paths.push('sheets/primary-sheet.html');
 
-  // 6. Save manifest + summary
-  await saveBatchManifest(batchDir, manifest);
+    await saveBatchManifest(batchDir, manifest);
 
-  // Write summary.md
-  const summaryLines = [
-    `# Batch: ${batchId}`,
-    '',
-    `**Mode:** ${mode.label} (${mode.mode_id})`,
-    `**Type:** ${mode.batch_type}`,
-    `**Project:** ${projectName}`,
-  ];
-  if (manifest.subject_id) summaryLines.push(`**Subject:** ${manifest.subject_id}`);
-  if (manifest.theme) summaryLines.push(`**Theme:** ${manifest.theme}`);
-  summaryLines.push(`**Created:** ${manifest.created_at}`);
-  if (dryRun) summaryLines.push('**⚠ DRY RUN**');
-  summaryLines.push('');
-  summaryLines.push('## Slots');
-  summaryLines.push('');
-  summaryLines.push('| Slot | Run | Output |');
-  summaryLines.push('|------|-----|--------|');
-  for (const r of results) {
-    summaryLines.push(`| ${r.label} | ${r.run_id} | ${r.selected_output || '—'} |`);
+    // Write summary.md
+    const summaryLines = [
+      `# Batch: ${batchId}`,
+      '',
+      `**Mode:** ${mode.label} (${mode.mode_id})`,
+      `**Type:** ${mode.batch_type}`,
+      `**Project:** ${projectName}`,
+    ];
+    if (manifest.subject_id) summaryLines.push(`**Subject:** ${manifest.subject_id}`);
+    if (manifest.theme) summaryLines.push(`**Theme:** ${manifest.theme}`);
+    summaryLines.push(`**Created:** ${manifest.created_at}`);
+    summaryLines.push('');
+    summaryLines.push('## Slots');
+    summaryLines.push('');
+    summaryLines.push('| Slot | Run | Output |');
+    summaryLines.push('|------|-----|--------|');
+    for (const r of results) {
+      summaryLines.push(`| ${r.label} | ${r.run_id} | ${r.selected_output || '—'} |`);
+    }
+    summaryLines.push('');
+    await writeFile(join(batchDir, 'summary.md'), summaryLines.join('\n'));
   }
-  summaryLines.push('');
-  await writeFile(join(batchDir, 'summary.md'), summaryLines.join('\n'));
 
   // 7. Output
   console.log('');
@@ -211,9 +213,13 @@ export async function run(argv = process.argv.slice(2)) {
       console.log(`  ${status} ${r.label.padEnd(24)} → ${r.run_id}  ${r.selected_output || '(dry run)'}`);
     }
     console.log('');
-    // Primary artifact paths — always print (survives --quiet) so pipelines
-    // can parse the output location.
-    result(`Sheet: batches/${batchId}/sheets/primary-sheet.html`);
-    result(`Manifest: batches/${batchId}/manifest.json`);
+    if (dryRun) {
+      info('Dry run complete — no directories or manifests written.');
+    } else {
+      // Primary artifact paths — always print (survives --quiet) so pipelines
+      // can parse the output location.
+      result(`Sheet: batches/${batchId}/sheets/primary-sheet.html`);
+      result(`Manifest: batches/${batchId}/manifest.json`);
+    }
   }
 }

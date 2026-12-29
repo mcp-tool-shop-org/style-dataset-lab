@@ -14,6 +14,7 @@ import { getProjectRoot, getRunsDir } from '../lib/paths.js';
 import { loadCompiledBrief } from '../lib/brief-compiler.js';
 import { executeRun } from '../lib/adapters/comfyui-runner.js';
 import { saveRunSummary, renderRunText } from '../lib/run-summary.js';
+import { inputError } from '../lib/errors.js';
 import { info } from '../lib/log.js';
 import { join } from 'node:path';
 
@@ -31,15 +32,11 @@ export async function run(argv = process.argv.slice(2)) {
   });
 
   if (!flags.brief) {
-    console.log('Usage: sdlab run generate --brief <id> [--project <name>]');
-    console.log('');
-    console.log('Options:');
-    console.log('  --brief <id>      Compiled brief ID (required)');
-    console.log('  --seed <n>        Override base seed');
-    console.log('  --dry-run         Prepare run dir without submitting to ComfyUI');
-    console.log('  --hash-models     Content-hash the model/LoRA files into the run manifest (best-effort, cached)');
-    console.log('  --json            Output manifest as JSON');
-    return;
+    throw inputError(
+      'INPUT_MISSING_ARGS',
+      'Missing required flag: --brief <id>.',
+      'Usage: sdlab run generate --brief <id> [--project <name>] [--seed <n>] [--dry-run] [--hash-models] [--json]'
+    );
   }
 
   const projectName = flags.project || getProjectName(argv);
@@ -64,9 +61,12 @@ export async function run(argv = process.argv.slice(2)) {
     hashModels: flags['hash-models'] || false,
   });
 
-  // Save summary
-  const runDir = join(getRunsDir(projectRoot), manifest.run_id);
-  await saveRunSummary(runDir, manifest);
+  // Save summary (skipped on --dry-run so preview writes nothing to disk)
+  const dryRun = flags['dry-run'] || false;
+  if (!dryRun) {
+    const runDir = join(getRunsDir(projectRoot), manifest.run_id);
+    await saveRunSummary(runDir, manifest);
+  }
 
   console.log('');
   if (flags.json) {
@@ -74,6 +74,10 @@ export async function run(argv = process.argv.slice(2)) {
   } else {
     console.log(renderRunText(manifest));
     console.log('');
-    info(`Run saved to: runs/${manifest.run_id}/`);
+    if (dryRun) {
+      info(`Dry run complete — no files written (planned run: runs/${manifest.run_id}/)`);
+    } else {
+      info(`Run saved to: runs/${manifest.run_id}/`);
+    }
   }
 }
