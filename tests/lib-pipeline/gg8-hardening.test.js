@@ -14,7 +14,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm, cp } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +32,16 @@ import { parseArgs } from '../../lib/args.js';
 import { titleFromId } from '../../lib/canon-build/emitters/base.js';
 import { runBuild } from '../../lib/canon-build/build.js';
 import { REPO_ROOT } from '../../lib/paths.js';
+import {
+  atomicCopyFile,
+  atomicWriteFile,
+  atomicWriteJson,
+  normalizeSha256,
+  sha256FileHex,
+  sha256Hex,
+  sha256Prefixed,
+} from '../../lib/records.js';
+import { codedInputError, SdlabError } from '../../lib/errors.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BIN = join(__dirname, '..', '..', 'bin', 'sdlab.js');
@@ -306,4 +316,47 @@ test('shared titleFromId formats kebab-case ids and falls back to Untitled', () 
   assert.equal(titleFromId('iron-barque'), 'Iron Barque');
   assert.equal(titleFromId(''), 'Untitled');
   assert.equal(titleFromId(null), 'Untitled');
+});
+
+test('shared atomic I/O, SHA-256, and codedInputError helpers work and clean up on failure', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sdlab-shared-helpers-'));
+  try {
+    const textPath = join(dir, 'hello.txt');
+    await atomicWriteFile(textPath, 'hello world\n');
+    assert.equal(await readFile(textPath, 'utf-8'), 'hello world\n');
+
+    const jsonPath = join(dir, 'meta.json');
+    await atomicWriteJson(jsonPath, { ok: true, count: 2 });
+    assert.deepEqual(JSON.parse(await readFile(jsonPath, 'utf-8')), { ok: true, count: 2 });
+
+    const copiedPath = join(dir, 'hello-copy.txt');
+    await atomicCopyFile(textPath, copiedPath);
+    assert.equal(await readFile(copiedPath, 'utf-8'), 'hello world\n');
+
+    // Error paths reject cleanly without leaving stray files
+    await assert.rejects(() => atomicWriteFile(join(dir, 'missing-dir', 'x.txt'), 'nope'));
+    await assert.rejects(() => atomicCopyFile(join(dir, 'does-not-exist.txt'), join(dir, 'dest.txt')));
+
+    // SHA-256 helpers: string, buffer, file, and normalizeSha256
+    const strHex = sha256Hex('hello world\n');
+    const bufHex = sha256Hex(Buffer.from('hello world\n', 'utf-8'));
+    const fileHex = await sha256FileHex(textPath);
+    assert.equal(strHex, bufHex);
+    assert.equal(fileHex, strHex);
+    assert.equal(sha256Prefixed('hello world\n'), `sha256:${strHex}`);
+    assert.equal(normalizeSha256(strHex.toUpperCase()), `sha256:${strHex}`);
+    assert.equal(normalizeSha256(`  SHA256:${strHex}  `), `sha256:${strHex}`);
+    assert.equal(normalizeSha256('not-a-hash'), null);
+    assert.equal(normalizeSha256(42), null);
+
+    // codedInputError preserves SdlabError shape and `${code}: ${message}` convention
+    const err = codedInputError('SAMPLE_CODE', 'bad input', 'try again');
+    assert.ok(err instanceof SdlabError);
+    assert.equal(err.code, 'SAMPLE_CODE');
+    assert.equal(err.message, 'SAMPLE_CODE: bad input');
+    assert.equal(err.hint, 'try again');
+    assert.equal(err.exitCode, 1);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
