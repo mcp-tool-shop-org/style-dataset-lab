@@ -6,7 +6,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { relative, isAbsolute, resolve } from 'node:path';
+import { relative, isAbsolute, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import fc from 'fast-check';
 
@@ -150,6 +150,9 @@ test('fuzz: resolveSafeProjectPath strictly contains resolved paths inside baseR
       'C:\\Windows\\System32',
       'runs/run_1/manifest.json',
       './ok/file.txt',
+      '.. ',
+      '. ',
+      '...',
       ''
     )
   );
@@ -159,7 +162,10 @@ test('fuzz: resolveSafeProjectPath strictly contains resolved paths inside baseR
       try {
         const resolved = resolveSafeProjectPath(baseRoot, userPath);
         const rel = relative(baseRoot, resolved);
-        assert.ok(!rel.startsWith('..'), `Path escaped baseRoot: ${userPath} -> ${resolved}`);
+        assert.ok(
+          rel !== '..' && !rel.startsWith(`..${sep}`) && !rel.startsWith('../'),
+          `Path escaped baseRoot: ${userPath} -> ${resolved}`
+        );
         assert.ok(!isAbsolute(rel) || rel === '', `Relative escape: ${rel}`);
       } catch (err) {
         assert.ok(
@@ -170,6 +176,17 @@ test('fuzz: resolveSafeProjectPath strictly contains resolved paths inside baseR
     }),
     { numRuns: 200 }
   );
+});
+
+test('resolveSafeProjectPath rejects Windows-ambiguous trailing-space/dot traversal segments', () => {
+  const baseRoot = resolve(tmpdir(), 'sdlab-fuzz-project-root');
+  for (const ambiguous of ['.. ', '. ', '...', '.. .', 'a/.. /b', '..\\ ']) {
+    assert.throws(
+      () => resolveSafeProjectPath(baseRoot, ambiguous),
+      (err) => err?.code === 'INPUT_PATH_TRAVERSAL',
+      `Expected INPUT_PATH_TRAVERSAL for ${JSON.stringify(ambiguous)}`
+    );
+  }
 });
 
 test('fuzz: parsePngMeta, decodePng, and readPngTextChunks reject arbitrary bytes structurally', () => {
