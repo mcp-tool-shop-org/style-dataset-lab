@@ -1,31 +1,23 @@
 # style-dataset-lab: how it works
 
-Mapped at 2027-01-02 from commit c0c2369 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 340750f by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly JSON data (1793 files); code in JavaScript (256), Python (47), shell (8), Astro (5), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
+13 parts, mostly JSON data (1793 files); code in JavaScript (257), Python (47), shell (8), Astro (5), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
 
-## What changed since 2026-12-05 (4b53b12)
+## What changed since 2027-01-02 (c0c2369)
 
-- CI's push trigger now also names `main`.
-- CI now also runs tests/fuzz/ and tests/lib-dataset/holdout-and-eval-isolation.test.js.
-- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
-- And 2 more changes to doors.
-- bin/sdlab.js is now also read by tests/cli-scripts/cli-hardening.test.js, tests/cli-scripts/wave-g27-log-flags.test.js and tests/lib-pipeline/gg8-hardening.test.js.
-- package.json is now also read by bin/sdlab.js.
-- scripts/checkpoint-eval/ is now read by CONTRIBUTING.md.
-- And 1 more new writer or reader of a place.
-- In bin/sdlab.js, `main` gained a step, `inputError`, before `enableDebug`.
-- In bin/sdlab.js, `main` gained a step, `enableDebug`, before `setLogLevel`.
-- In bin/sdlab.js, `main` gained a step, `setLogLevel`, before `inputError`.
-- And 7 more changes to the order of work.
-- 13 files added and 109 changed content, across 7 parts.
+- CI now also runs tests/canon-star-freight/sf-build.test.js, tests/canon-star-freight/sf-drift.test.js, tests/canon-star-freight/sf-schemas.test.js and 82 more.
+- CI no longer runs tests/canon-star-freight/, tests/cli-scripts/, tests/fuzz/ and 5 more.
+- Publish now also runs tests/canon-star-freight/sf-build.test.js, tests/canon-star-freight/sf-drift.test.js, tests/canon-star-freight/sf-schemas.test.js and 82 more.
+- And 1 more change to a door.
+- 1 file added and 7 changed content, across 2 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 16 paths; or by hand. Runs bin/sdlab.js, scripts/colab/preflight_resolve.sh, tests/checkpoint_eval/ and 125 more.
-2. **Publish.** When a release is published; or by hand. Runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 80 more.
+1. **CI.** On a pull request; on a push to main touching 16 paths; or by hand. Runs bin/sdlab.js, scripts/colab/preflight_resolve.sh, tests/canon-star-freight/sf-build.test.js and 125 more.
+2. **Publish.** When a release is published; or by hand. Runs bin/sdlab.js, tests/canon-star-freight/sf-build.test.js, tests/canon-star-freight/sf-drift.test.js and 107 more.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 1 * * 5`), Friday at 01:23 UTC; or by hand. Runs no file this map can see.
 5. **sdlab** (a command people run). Runs bin/sdlab.js.
@@ -38,6 +30,45 @@ Mapped at 2027-01-02 from commit c0c2369 by Atlas 1.28.0.
    3. Or, when `next === undefined || next.startsWith('-')`, `main` does `inputError` (lib) instead.
    4. Or, for an entry of `namespaces` where `command === head && args[1] && table[args[1]]`, `main` does `log.js` (lib, 3 steps) instead.
    5. `main` returns early 2 more ways.
+   6. Inside tests/lib-asset/asset-style-provenance.test.js, `shapeViolations` does, in order: `writeDegenerateAsset` and `validateManifestShape` (lib).
+   7. **`validateManifestShape`** (lib) runs, in order: `test` and `has`.
+   8. Inside tests/lib-dataset/eval-runs.test.js, `buildEvalRunFixture` does, in order: `makeRecord`, `createTmpProject` and `buildEvalPack` (lib).
+   9. **`buildEvalPack`** (lib) runs, in order: `loadProjectConfig`, `split.js` (3 steps), `detectLane`, `detectGroup`, `claimIdDir` and `computeConfigFingerprint`.
+   10. Inside tests/lib-dataset/split.test.js, `snapshotAndSplit` does, in order: `createSnapshot` (lib) and `createSplit`.
+   11. **`createSnapshot`** (lib) runs, in order: `loadProjectConfig`, `evaluateEligibility`, `detectLane`, `detectGroup`, `warn` and `inputError`.
+   12. **`createSplit`** (lib) runs, in order:
+      1. `loadProjectConfig`
+      2. `loadSnapshot`
+      3. `loadSnapshotIncluded`
+      4. `loadRecord`
+      5. `warn`
+      6. `detectLane`
+      7. `detectLane`
+      8. `claimIdDir`
+   13. Inside tests/lib-dataset/training-manifest-checksums-binding.test.js, `buildFullChain` does, in order: `makeRecord`, `createTmpProject`, `createSnapshot` (lib), `createSplit`, `buildExport` and `createTrainingManifest`.
+   14. **`createSnapshot`** (lib) runs, in order: `loadProjectConfig`, `evaluateEligibility`, `detectLane`, `detectGroup`, `warn` and `inputError`.
+   15. **`createSplit`** (lib) runs, in order:
+      1. `loadProjectConfig`
+      2. `loadSnapshot`
+      3. `loadSnapshotIncluded`
+      4. `loadRecord`
+      5. `warn`
+      6. `detectLane`
+      7. `detectLane`
+      8. `claimIdDir`
+   16. **`buildExport`** (lib) runs, in order: `loadProjectConfig`, `loadExportProfile`, `loadSnapshot`, `loadSplit`, `snapshot.js` (3 steps), `loadRecord` and `detectLane`.
+   17. **`createTrainingManifest`** (lib) runs, in order: `loadTrainingProfile`, `loadExport`, `listEvalPacks` and `claimIdFile`.
+   18. Inside tests/lib-pipeline/provenance-chain.test.js, `makeValidProvenanceProject` does, in order: `buildPinning` (lib) and `reingestSelection`.
+   19. **`buildPinning`** (lib) runs, in order: `assertClearedPinningLicences`, `warn` and `isClearedLicenceEntry`.
+   20. **`reingestSelection`** (lib) runs, in order:
+      1. `loadSelection`
+      2. `getSelectionsDir`
+      3. `getRunsDir`
+      4. `getBatchesDir`
+      5. `buildGeneratedProvenance`
+      6. `atomicWriteFile`
+      7. `hashImageFile`
+      8. `buildBaseRecord`
 2. That reaches lib (81 files).
 3. It uploads coverage to Codecov.
 
@@ -47,7 +78,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish** runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 80 more, reaches lib and scripts, and publishes to npm on a release event.
+**Publish** runs bin/sdlab.js, tests/canon-star-freight/sf-build.test.js, tests/canon-star-freight/sf-drift.test.js and 107 more, reaches lib and scripts, and publishes to npm on a release event.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
@@ -84,7 +115,7 @@ Every code part is touched by at least one test.
 
 bin is touched by tests only through a spawn: a test runs its files as a child process.
 
-2 test files run in no workflow: projects/ai-eye-test/compositor/test_compositor.py and projects/ai-eye-test/compositor/test_phase2.py.
+3 test files run in no workflow: projects/ai-eye-test/compositor/test_compositor.py, projects/ai-eye-test/compositor/test_phase2.py and tests/wave-g37-perf.test.js.
 
 ## Written but never read
 
@@ -134,11 +165,12 @@ Read those in order to follow one pull request end to end.
 - 4 imports could not be resolved: `lib/training-adapters.js` imports a path built at run time; `projects/salt-road/inputs/prompts/wave-runner.py` imports a path built at run time; `tests/cli-scripts/project-root-traversal.test.js` imports a path built at run time; and 1 more.
 - 45 writes and 71 reads use paths built at run time and are not named here.
 - 3 writes go to places this repository does not track, so they are not listed as generated.
-- 148 writes and 323 reads go to a path their caller passes, not to this repository.
+- 148 writes and 324 reads go to a path their caller passes, not to this repository.
 - 12 writes and 3 reads go to the directory the command is run in or a path their caller passes, not to this repository.
 - 7 reads go to the directory the command is run in, not to this repository.
 - 1 write and 2 reads go to a temporary directory, not to this repository.
 - 12 commands are built at run time and not followed, 9 of them in tests.
+- 1 test file under `tests/` is not run by CI and Publish on Linux, where the shell expands `**` as one directory level.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

@@ -75,109 +75,228 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 13,
+      "added": 1,
       "assigned": 0,
-      "changed": 109,
+      "changed": 7,
       "moved": 0,
-      "parts": 7,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI's push trigger now also names `main`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs tests/fuzz/ and tests/lib-dataset/holdout-and-eval-isolation.test.js.",
+        "sentence": "CI now also runs tests/canon-star-freight/sf-build.test.js, tests/canon-star-freight/sf-drift.test.js, tests/canon-star-freight/sf-schemas.test.js and 82 more.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "tests/fuzz/",
-          "tests/lib-dataset/holdout-and-eval-isolation.test.js"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
-        "subjects": [
-          ".github/workflows/pages.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "bin/sdlab.js is now also read by tests/cli-scripts/cli-hardening.test.js, tests/cli-scripts/wave-g27-log-flags.test.js and tests/lib-pipeline/gg8-hardening.test.js.",
-        "subjects": [
-          "bin/sdlab.js",
+          "tests/canon-star-freight/sf-build.test.js",
+          "tests/canon-star-freight/sf-drift.test.js",
+          "tests/canon-star-freight/sf-schemas.test.js",
+          "tests/cli-scripts/args.test.js",
+          "tests/cli-scripts/bulk-curate-removed.test.js",
+          "tests/cli-scripts/canon-cwd-independence.test.js",
+          "tests/cli-scripts/checkpoint-eval.test.js",
           "tests/cli-scripts/cli-hardening.test.js",
+          "tests/cli-scripts/critique-triage.test.js",
+          "tests/cli-scripts/critique-unreviewed-honesty.test.js",
+          "tests/cli-scripts/deprecation.test.js",
+          "tests/cli-scripts/dispatcher-help.test.js",
+          "tests/cli-scripts/doctor-hints.test.js",
+          "tests/cli-scripts/doctor.test.js",
+          "tests/cli-scripts/dry-run-no-side-effects.test.js",
+          "tests/cli-scripts/errors.test.js",
+          "tests/cli-scripts/h4-equals-form-args.test.js",
+          "tests/cli-scripts/h5-resume.test.js",
+          "tests/cli-scripts/init-generate-path.test.js",
+          "tests/cli-scripts/init-gitignore.test.js",
+          "tests/cli-scripts/levenshtein.test.js",
+          "tests/cli-scripts/log.test.js",
+          "tests/cli-scripts/m4-handle-cli-error.test.js",
+          "tests/cli-scripts/namespace-suggester.test.js",
+          "tests/cli-scripts/paths.test.js",
+          "tests/cli-scripts/project-root-traversal.test.js",
+          "tests/cli-scripts/qwen-generate-partial-failure.test.js",
+          "tests/cli-scripts/qwen-python-parity.test.js",
           "tests/cli-scripts/wave-g27-log-flags.test.js",
-          "tests/lib-pipeline/gg8-hardening.test.js"
+          "tests/fuzz/fuzz.test.js",
+          "tests/lib-canon-build/build.test.js",
+          "tests/lib-canon-build/emitters.test.js",
+          "tests/lib-canon-build/freeze-drift.test.js",
+          "tests/lib-canon-build/loaders.test.js",
+          "tests/lib-canon/brief-subject-required.test.js",
+          "tests/lib-canon/build-duplicate-id.test.js",
+          "tests/lib-canon/build-row-resolved-id.test.js",
+          "tests/lib-canon/build-staging-cleanup.test.js",
+          "tests/lib-canon/captions-subject-natural-language.test.js",
+          "tests/lib-canon/eligibility-pass-count-guard.test.js",
+          "tests/lib-canon/freeze-gate-broken-config-warns.test.js",
+          "tests/lib-canon/freeze-stamp-invalid-status.test.js",
+          "tests/lib-canon/training-package-caption-batch.test.js",
+          "tests/lib-freeze/freeze-events.test.js",
+          "tests/lib-freeze/freeze-gate.test.js",
+          "tests/lib-freeze/freeze-stamp.test.js",
+          "tests/lib-pipeline/ai-toolkit-adapter.test.js",
+          "tests/lib-pipeline/batch-compiler.test.js",
+          "tests/lib-pipeline/batch-resume.test.js",
+          "tests/lib-pipeline/brief-compiler.test.js",
+          "tests/lib-pipeline/brief-selections-diffusers-coverage.test.js",
+          "tests/lib-pipeline/captions.test.js",
+          "tests/lib-pipeline/comfyui-output.test.js",
+          "tests/lib-pipeline/comfyui-schema-drift.test.js",
+          "tests/lib-pipeline/comfyui-workflows.test.js",
+          "tests/lib-pipeline/flux-profiles.test.js",
+          "tests/lib-pipeline/flux-workflow-profiles.test.js",
+          "tests/lib-pipeline/gg8-hardening.test.js",
+          "tests/lib-pipeline/lane1-render.test.js",
+          "tests/lib-pipeline/lane2-canon-memory.test.js",
+          "tests/lib-pipeline/lane3-train-guards.test.js",
+          "tests/lib-pipeline/provenance-chain.test.js",
+          "tests/lib-pipeline/provenance-integrity-hardening.test.js",
+          "tests/lib-pipeline/refine-briefs.test.js",
+          "tests/lib-pipeline/rows.test.js",
+          "tests/lib-pipeline/run-manifest.test.js",
+          "tests/lib-pipeline/runtime-runs-atomic.test.js",
+          "tests/lib-pipeline/training-adapters.test.js",
+          "tests/lib-pipeline/training-profiles.test.js",
+          "tests/lib-pipeline/verifier.test.js",
+          "tests/lib-runtime/args-project-flag.test.js",
+          "tests/lib-runtime/b01-checkpoint-and-listruns.test.js",
+          "tests/lib-runtime/b02-b05-config-loaders.test.js",
+          "tests/lib-runtime/b03-reingest-provenance-checkpoint.test.js",
+          "tests/lib-runtime/b04-comfy-health-reason.test.js",
+          "tests/lib-runtime/b06-json-parse-guards.test.js",
+          "tests/lib-runtime/b07-pinning-hash-warn.test.js",
+          "tests/lib-runtime/b08-lineage-incomplete.test.js",
+          "tests/lib-runtime/b10-run-summary-defaults.test.js",
+          "tests/lib-runtime/comfyui-loopback-security.test.js",
+          "tests/lib-runtime/comfyui-resilience.test.js",
+          "tests/lib-runtime/id-traversal.test.js",
+          "tests/lib-runtime/package-vs-workspace-root.test.js",
+          "tests/lib-runtime/paths-workspace-root.test.js",
+          "tests/lib-runtime/run-manifest-model-identity.test.js"
         ]
       },
       {
-        "kind": "landing",
-        "sentence": "package.json is now also read by bin/sdlab.js.",
+        "kind": "door",
+        "sentence": "CI no longer runs tests/canon-star-freight/, tests/cli-scripts/, tests/fuzz/ and 5 more.",
         "subjects": [
-          "package.json",
-          "bin/sdlab.js"
+          ".github/workflows/ci.yml",
+          "tests/canon-star-freight/",
+          "tests/cli-scripts/",
+          "tests/fuzz/",
+          "tests/lib-canon-build/",
+          "tests/lib-canon/",
+          "tests/lib-freeze/",
+          "tests/lib-pipeline/",
+          "tests/lib-runtime/"
         ]
       },
       {
-        "kind": "landing",
-        "sentence": "scripts/checkpoint-eval/ is now read by CONTRIBUTING.md.",
+        "kind": "door",
+        "sentence": "Publish now also runs tests/canon-star-freight/sf-build.test.js, tests/canon-star-freight/sf-drift.test.js, tests/canon-star-freight/sf-schemas.test.js and 82 more.",
         "subjects": [
-          "scripts/checkpoint-eval/",
-          "CONTRIBUTING.md"
+          ".github/workflows/publish.yml",
+          "tests/canon-star-freight/sf-build.test.js",
+          "tests/canon-star-freight/sf-drift.test.js",
+          "tests/canon-star-freight/sf-schemas.test.js",
+          "tests/cli-scripts/args.test.js",
+          "tests/cli-scripts/bulk-curate-removed.test.js",
+          "tests/cli-scripts/canon-cwd-independence.test.js",
+          "tests/cli-scripts/checkpoint-eval.test.js",
+          "tests/cli-scripts/cli-hardening.test.js",
+          "tests/cli-scripts/critique-triage.test.js",
+          "tests/cli-scripts/critique-unreviewed-honesty.test.js",
+          "tests/cli-scripts/deprecation.test.js",
+          "tests/cli-scripts/dispatcher-help.test.js",
+          "tests/cli-scripts/doctor-hints.test.js",
+          "tests/cli-scripts/doctor.test.js",
+          "tests/cli-scripts/dry-run-no-side-effects.test.js",
+          "tests/cli-scripts/errors.test.js",
+          "tests/cli-scripts/h4-equals-form-args.test.js",
+          "tests/cli-scripts/h5-resume.test.js",
+          "tests/cli-scripts/init-generate-path.test.js",
+          "tests/cli-scripts/init-gitignore.test.js",
+          "tests/cli-scripts/levenshtein.test.js",
+          "tests/cli-scripts/log.test.js",
+          "tests/cli-scripts/m4-handle-cli-error.test.js",
+          "tests/cli-scripts/namespace-suggester.test.js",
+          "tests/cli-scripts/paths.test.js",
+          "tests/cli-scripts/project-root-traversal.test.js",
+          "tests/cli-scripts/qwen-generate-partial-failure.test.js",
+          "tests/cli-scripts/qwen-python-parity.test.js",
+          "tests/cli-scripts/wave-g27-log-flags.test.js",
+          "tests/fuzz/fuzz.test.js",
+          "tests/lib-canon-build/build.test.js",
+          "tests/lib-canon-build/emitters.test.js",
+          "tests/lib-canon-build/freeze-drift.test.js",
+          "tests/lib-canon-build/loaders.test.js",
+          "tests/lib-canon/brief-subject-required.test.js",
+          "tests/lib-canon/build-duplicate-id.test.js",
+          "tests/lib-canon/build-row-resolved-id.test.js",
+          "tests/lib-canon/build-staging-cleanup.test.js",
+          "tests/lib-canon/captions-subject-natural-language.test.js",
+          "tests/lib-canon/eligibility-pass-count-guard.test.js",
+          "tests/lib-canon/freeze-gate-broken-config-warns.test.js",
+          "tests/lib-canon/freeze-stamp-invalid-status.test.js",
+          "tests/lib-canon/training-package-caption-batch.test.js",
+          "tests/lib-freeze/freeze-events.test.js",
+          "tests/lib-freeze/freeze-gate.test.js",
+          "tests/lib-freeze/freeze-stamp.test.js",
+          "tests/lib-pipeline/ai-toolkit-adapter.test.js",
+          "tests/lib-pipeline/batch-compiler.test.js",
+          "tests/lib-pipeline/batch-resume.test.js",
+          "tests/lib-pipeline/brief-compiler.test.js",
+          "tests/lib-pipeline/brief-selections-diffusers-coverage.test.js",
+          "tests/lib-pipeline/captions.test.js",
+          "tests/lib-pipeline/comfyui-output.test.js",
+          "tests/lib-pipeline/comfyui-schema-drift.test.js",
+          "tests/lib-pipeline/comfyui-workflows.test.js",
+          "tests/lib-pipeline/flux-profiles.test.js",
+          "tests/lib-pipeline/flux-workflow-profiles.test.js",
+          "tests/lib-pipeline/gg8-hardening.test.js",
+          "tests/lib-pipeline/lane1-render.test.js",
+          "tests/lib-pipeline/lane2-canon-memory.test.js",
+          "tests/lib-pipeline/lane3-train-guards.test.js",
+          "tests/lib-pipeline/provenance-chain.test.js",
+          "tests/lib-pipeline/provenance-integrity-hardening.test.js",
+          "tests/lib-pipeline/refine-briefs.test.js",
+          "tests/lib-pipeline/rows.test.js",
+          "tests/lib-pipeline/run-manifest.test.js",
+          "tests/lib-pipeline/runtime-runs-atomic.test.js",
+          "tests/lib-pipeline/training-adapters.test.js",
+          "tests/lib-pipeline/training-profiles.test.js",
+          "tests/lib-pipeline/verifier.test.js",
+          "tests/lib-runtime/args-project-flag.test.js",
+          "tests/lib-runtime/b01-checkpoint-and-listruns.test.js",
+          "tests/lib-runtime/b02-b05-config-loaders.test.js",
+          "tests/lib-runtime/b03-reingest-provenance-checkpoint.test.js",
+          "tests/lib-runtime/b04-comfy-health-reason.test.js",
+          "tests/lib-runtime/b06-json-parse-guards.test.js",
+          "tests/lib-runtime/b07-pinning-hash-warn.test.js",
+          "tests/lib-runtime/b08-lineage-incomplete.test.js",
+          "tests/lib-runtime/b10-run-summary-defaults.test.js",
+          "tests/lib-runtime/comfyui-loopback-security.test.js",
+          "tests/lib-runtime/comfyui-resilience.test.js",
+          "tests/lib-runtime/id-traversal.test.js",
+          "tests/lib-runtime/package-vs-workspace-root.test.js",
+          "tests/lib-runtime/paths-workspace-root.test.js",
+          "tests/lib-runtime/run-manifest-model-identity.test.js"
         ]
       },
       {
-        "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
-        "subjects": []
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In bin/sdlab.js, `main` gained a step, `inputError`, before `enableDebug`.",
-        "subjects": [
-          "bin/sdlab.js"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In bin/sdlab.js, `main` gained a step, `enableDebug`, before `setLogLevel`.",
-        "subjects": [
-          "bin/sdlab.js"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In bin/sdlab.js, `main` gained a step, `setLogLevel`, before `inputError`.",
-        "subjects": [
-          "bin/sdlab.js"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "And 7 more changes to the order of work.",
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "13 files added and 109 changed content, across 7 parts.",
+        "sentence": "1 file added and 7 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4b53b1286825ca65ce4ad405150eb6fe3be79ced",
-      "generatedAt": "2026-12-05T18:23:41.800Z"
+      "commit": "c0c23692fdebae70122342c3e3f07523deef6919",
+      "generatedAt": "2027-01-02T13:54:45.893Z"
     },
     "unchanged": false
   },
@@ -264,9 +383,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "c0c23692fdebae70122342c3e3f07523deef6919",
+  "commit": "340750f4c7d9d8ad0dc50d4100eecec1e77c9b20",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly JSON data (1793 files); code in JavaScript (256), Python (47), shell (8), Astro (5), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.",
+  "derived": "13 parts, mostly JSON data (1793 files); code in JavaScript (257), Python (47), shell (8), Astro (5), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.",
   "doors": [
     {
       "checks": [],
@@ -302,19 +421,57 @@
       "runs": [
         "bin/sdlab.js",
         "scripts/colab/preflight_resolve.sh",
+        "tests/canon-star-freight/sf-build.test.js",
+        "tests/canon-star-freight/sf-drift.test.js",
+        "tests/canon-star-freight/sf-schemas.test.js",
         "tests/checkpoint_eval/",
+        "tests/cli-scripts/args.test.js",
+        "tests/cli-scripts/bulk-curate-removed.test.js",
+        "tests/cli-scripts/canon-cwd-independence.test.js",
+        "tests/cli-scripts/checkpoint-eval.test.js",
+        "tests/cli-scripts/cli-hardening.test.js",
+        "tests/cli-scripts/critique-triage.test.js",
+        "tests/cli-scripts/critique-unreviewed-honesty.test.js",
+        "tests/cli-scripts/deprecation.test.js",
+        "tests/cli-scripts/dispatcher-help.test.js",
+        "tests/cli-scripts/doctor-hints.test.js",
+        "tests/cli-scripts/doctor.test.js",
+        "tests/cli-scripts/dry-run-no-side-effects.test.js",
+        "tests/cli-scripts/errors.test.js",
+        "tests/cli-scripts/h4-equals-form-args.test.js",
+        "tests/cli-scripts/h5-resume.test.js",
+        "tests/cli-scripts/init-generate-path.test.js",
+        "tests/cli-scripts/init-gitignore.test.js",
+        "tests/cli-scripts/levenshtein.test.js",
+        "tests/cli-scripts/log.test.js",
+        "tests/cli-scripts/m4-handle-cli-error.test.js",
+        "tests/cli-scripts/namespace-suggester.test.js",
+        "tests/cli-scripts/paths.test.js",
+        "tests/cli-scripts/project-root-traversal.test.js",
+        "tests/cli-scripts/qwen-generate-partial-failure.test.js",
+        "tests/cli-scripts/qwen-python-parity.test.js",
+        "tests/cli-scripts/wave-g27-log-flags.test.js",
         "tests/colab/",
-        "tests/canon-star-freight/",
-        "tests/cli-scripts/",
-        "tests/fuzz/",
+        "tests/fuzz/fuzz.test.js",
         "tests/lib-asset/asset-ingest.test.js",
         "tests/lib-asset/asset-masks.test.js",
         "tests/lib-asset/asset-source.test.js",
         "tests/lib-asset/asset-style-provenance.test.js",
         "tests/lib-asset/npy-meta.test.js",
         "tests/lib-asset/png-meta.test.js",
-        "tests/lib-canon-build/",
-        "tests/lib-canon/",
+        "tests/lib-canon-build/build.test.js",
+        "tests/lib-canon-build/emitters.test.js",
+        "tests/lib-canon-build/freeze-drift.test.js",
+        "tests/lib-canon-build/loaders.test.js",
+        "tests/lib-canon/brief-subject-required.test.js",
+        "tests/lib-canon/build-duplicate-id.test.js",
+        "tests/lib-canon/build-row-resolved-id.test.js",
+        "tests/lib-canon/build-staging-cleanup.test.js",
+        "tests/lib-canon/captions-subject-natural-language.test.js",
+        "tests/lib-canon/eligibility-pass-count-guard.test.js",
+        "tests/lib-canon/freeze-gate-broken-config-warns.test.js",
+        "tests/lib-canon/freeze-stamp-invalid-status.test.js",
+        "tests/lib-canon/training-package-caption-batch.test.js",
         "tests/lib-dataset/atomic-id-claim.test.js",
         "tests/lib-dataset/candidate-sheet.test.js",
         "tests/lib-dataset/eligibility-categorization.test.js",
@@ -333,11 +490,50 @@
         "tests/lib-dataset/subject-family-resolution.test.js",
         "tests/lib-dataset/training-manifest-checksums-binding.test.js",
         "tests/lib-dataset/training-package-safety.test.js",
-        "tests/lib-freeze/",
-        "tests/lib-pipeline/",
-        "tests/lib-runtime/"
+        "tests/lib-freeze/freeze-events.test.js",
+        "tests/lib-freeze/freeze-gate.test.js",
+        "tests/lib-freeze/freeze-stamp.test.js",
+        "tests/lib-pipeline/ai-toolkit-adapter.test.js",
+        "tests/lib-pipeline/batch-compiler.test.js",
+        "tests/lib-pipeline/batch-resume.test.js",
+        "tests/lib-pipeline/brief-compiler.test.js",
+        "tests/lib-pipeline/brief-selections-diffusers-coverage.test.js",
+        "tests/lib-pipeline/captions.test.js",
+        "tests/lib-pipeline/comfyui-output.test.js",
+        "tests/lib-pipeline/comfyui-schema-drift.test.js",
+        "tests/lib-pipeline/comfyui-workflows.test.js",
+        "tests/lib-pipeline/flux-profiles.test.js",
+        "tests/lib-pipeline/flux-workflow-profiles.test.js",
+        "tests/lib-pipeline/gg8-hardening.test.js",
+        "tests/lib-pipeline/lane1-render.test.js",
+        "tests/lib-pipeline/lane2-canon-memory.test.js",
+        "tests/lib-pipeline/lane3-train-guards.test.js",
+        "tests/lib-pipeline/provenance-chain.test.js",
+        "tests/lib-pipeline/provenance-integrity-hardening.test.js",
+        "tests/lib-pipeline/refine-briefs.test.js",
+        "tests/lib-pipeline/rows.test.js",
+        "tests/lib-pipeline/run-manifest.test.js",
+        "tests/lib-pipeline/runtime-runs-atomic.test.js",
+        "tests/lib-pipeline/training-adapters.test.js",
+        "tests/lib-pipeline/training-profiles.test.js",
+        "tests/lib-pipeline/verifier.test.js",
+        "tests/lib-runtime/args-project-flag.test.js",
+        "tests/lib-runtime/b01-checkpoint-and-listruns.test.js",
+        "tests/lib-runtime/b02-b05-config-loaders.test.js",
+        "tests/lib-runtime/b03-reingest-provenance-checkpoint.test.js",
+        "tests/lib-runtime/b04-comfy-health-reason.test.js",
+        "tests/lib-runtime/b06-json-parse-guards.test.js",
+        "tests/lib-runtime/b07-pinning-hash-warn.test.js",
+        "tests/lib-runtime/b08-lineage-incomplete.test.js",
+        "tests/lib-runtime/b10-run-summary-defaults.test.js",
+        "tests/lib-runtime/comfyui-loopback-security.test.js",
+        "tests/lib-runtime/comfyui-resilience.test.js",
+        "tests/lib-runtime/id-traversal.test.js",
+        "tests/lib-runtime/package-vs-workspace-root.test.js",
+        "tests/lib-runtime/paths-workspace-root.test.js",
+        "tests/lib-runtime/run-manifest-model-identity.test.js"
       ],
-      "runsCount": 36,
+      "runsCount": 113,
       "runsMore": 125,
       "sends": [
         "uploads coverage to Codecov"
@@ -382,17 +578,55 @@
       ],
       "runs": [
         "bin/sdlab.js",
-        "tests/canon-star-freight/",
-        "tests/cli-scripts/",
-        "tests/fuzz/",
+        "tests/canon-star-freight/sf-build.test.js",
+        "tests/canon-star-freight/sf-drift.test.js",
+        "tests/canon-star-freight/sf-schemas.test.js",
+        "tests/cli-scripts/args.test.js",
+        "tests/cli-scripts/bulk-curate-removed.test.js",
+        "tests/cli-scripts/canon-cwd-independence.test.js",
+        "tests/cli-scripts/checkpoint-eval.test.js",
+        "tests/cli-scripts/cli-hardening.test.js",
+        "tests/cli-scripts/critique-triage.test.js",
+        "tests/cli-scripts/critique-unreviewed-honesty.test.js",
+        "tests/cli-scripts/deprecation.test.js",
+        "tests/cli-scripts/dispatcher-help.test.js",
+        "tests/cli-scripts/doctor-hints.test.js",
+        "tests/cli-scripts/doctor.test.js",
+        "tests/cli-scripts/dry-run-no-side-effects.test.js",
+        "tests/cli-scripts/errors.test.js",
+        "tests/cli-scripts/h4-equals-form-args.test.js",
+        "tests/cli-scripts/h5-resume.test.js",
+        "tests/cli-scripts/init-generate-path.test.js",
+        "tests/cli-scripts/init-gitignore.test.js",
+        "tests/cli-scripts/levenshtein.test.js",
+        "tests/cli-scripts/log.test.js",
+        "tests/cli-scripts/m4-handle-cli-error.test.js",
+        "tests/cli-scripts/namespace-suggester.test.js",
+        "tests/cli-scripts/paths.test.js",
+        "tests/cli-scripts/project-root-traversal.test.js",
+        "tests/cli-scripts/qwen-generate-partial-failure.test.js",
+        "tests/cli-scripts/qwen-python-parity.test.js",
+        "tests/cli-scripts/wave-g27-log-flags.test.js",
+        "tests/fuzz/fuzz.test.js",
         "tests/lib-asset/asset-ingest.test.js",
         "tests/lib-asset/asset-masks.test.js",
         "tests/lib-asset/asset-source.test.js",
         "tests/lib-asset/asset-style-provenance.test.js",
         "tests/lib-asset/npy-meta.test.js",
         "tests/lib-asset/png-meta.test.js",
-        "tests/lib-canon-build/",
-        "tests/lib-canon/",
+        "tests/lib-canon-build/build.test.js",
+        "tests/lib-canon-build/emitters.test.js",
+        "tests/lib-canon-build/freeze-drift.test.js",
+        "tests/lib-canon-build/loaders.test.js",
+        "tests/lib-canon/brief-subject-required.test.js",
+        "tests/lib-canon/build-duplicate-id.test.js",
+        "tests/lib-canon/build-row-resolved-id.test.js",
+        "tests/lib-canon/build-staging-cleanup.test.js",
+        "tests/lib-canon/captions-subject-natural-language.test.js",
+        "tests/lib-canon/eligibility-pass-count-guard.test.js",
+        "tests/lib-canon/freeze-gate-broken-config-warns.test.js",
+        "tests/lib-canon/freeze-stamp-invalid-status.test.js",
+        "tests/lib-canon/training-package-caption-batch.test.js",
         "tests/lib-dataset/atomic-id-claim.test.js",
         "tests/lib-dataset/candidate-sheet.test.js",
         "tests/lib-dataset/eligibility-categorization.test.js",
@@ -411,12 +645,51 @@
         "tests/lib-dataset/subject-family-resolution.test.js",
         "tests/lib-dataset/training-manifest-checksums-binding.test.js",
         "tests/lib-dataset/training-package-safety.test.js",
-        "tests/lib-freeze/",
-        "tests/lib-pipeline/",
-        "tests/lib-runtime/"
+        "tests/lib-freeze/freeze-events.test.js",
+        "tests/lib-freeze/freeze-gate.test.js",
+        "tests/lib-freeze/freeze-stamp.test.js",
+        "tests/lib-pipeline/ai-toolkit-adapter.test.js",
+        "tests/lib-pipeline/batch-compiler.test.js",
+        "tests/lib-pipeline/batch-resume.test.js",
+        "tests/lib-pipeline/brief-compiler.test.js",
+        "tests/lib-pipeline/brief-selections-diffusers-coverage.test.js",
+        "tests/lib-pipeline/captions.test.js",
+        "tests/lib-pipeline/comfyui-output.test.js",
+        "tests/lib-pipeline/comfyui-schema-drift.test.js",
+        "tests/lib-pipeline/comfyui-workflows.test.js",
+        "tests/lib-pipeline/flux-profiles.test.js",
+        "tests/lib-pipeline/flux-workflow-profiles.test.js",
+        "tests/lib-pipeline/gg8-hardening.test.js",
+        "tests/lib-pipeline/lane1-render.test.js",
+        "tests/lib-pipeline/lane2-canon-memory.test.js",
+        "tests/lib-pipeline/lane3-train-guards.test.js",
+        "tests/lib-pipeline/provenance-chain.test.js",
+        "tests/lib-pipeline/provenance-integrity-hardening.test.js",
+        "tests/lib-pipeline/refine-briefs.test.js",
+        "tests/lib-pipeline/rows.test.js",
+        "tests/lib-pipeline/run-manifest.test.js",
+        "tests/lib-pipeline/runtime-runs-atomic.test.js",
+        "tests/lib-pipeline/training-adapters.test.js",
+        "tests/lib-pipeline/training-profiles.test.js",
+        "tests/lib-pipeline/verifier.test.js",
+        "tests/lib-runtime/args-project-flag.test.js",
+        "tests/lib-runtime/b01-checkpoint-and-listruns.test.js",
+        "tests/lib-runtime/b02-b05-config-loaders.test.js",
+        "tests/lib-runtime/b03-reingest-provenance-checkpoint.test.js",
+        "tests/lib-runtime/b04-comfy-health-reason.test.js",
+        "tests/lib-runtime/b06-json-parse-guards.test.js",
+        "tests/lib-runtime/b07-pinning-hash-warn.test.js",
+        "tests/lib-runtime/b08-lineage-incomplete.test.js",
+        "tests/lib-runtime/b10-run-summary-defaults.test.js",
+        "tests/lib-runtime/comfyui-loopback-security.test.js",
+        "tests/lib-runtime/comfyui-resilience.test.js",
+        "tests/lib-runtime/id-traversal.test.js",
+        "tests/lib-runtime/package-vs-workspace-root.test.js",
+        "tests/lib-runtime/paths-workspace-root.test.js",
+        "tests/lib-runtime/run-manifest-model-identity.test.js"
       ],
-      "runsCount": 33,
-      "runsMore": 80,
+      "runsCount": 110,
+      "runsMore": 107,
       "sends": [
         "publishes to npm on a release event"
       ],
@@ -631,16 +904,17 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T13:54:45.893Z",
+  "generatedAt": "2027-01-02T15:41:55.951Z",
   "limits": [
     "4 imports could not be resolved: `lib/training-adapters.js` imports a path built at run time; `projects/salt-road/inputs/prompts/wave-runner.py` imports a path built at run time; `tests/cli-scripts/project-root-traversal.test.js` imports a path built at run time; and 1 more.",
     "45 writes and 71 reads use paths built at run time and are not named here.",
     "3 writes go to places this repository does not track, so they are not listed as generated.",
-    "148 writes and 323 reads go to a path their caller passes, not to this repository.",
+    "148 writes and 324 reads go to a path their caller passes, not to this repository.",
     "12 writes and 3 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "7 reads go to the directory the command is run in, not to this repository.",
     "1 write and 2 reads go to a temporary directory, not to this repository.",
     "12 commands are built at run time and not followed, 9 of them in tests.",
+    "1 test file under `tests/` is not run by CI and Publish on Linux, where the shell expands `**` as one directory level.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -768,6 +1042,591 @@
           "phrase": "`setLogLevel`"
         }
       ]
+    },
+    {
+      "entry": "shapeViolations",
+      "file": "tests/lib-asset/asset-style-provenance.test.js",
+      "inner": [
+        {
+          "file": "lib/asset-source.js",
+          "name": "validateManifestShape",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`validateManifestShape`",
+          "steps": [
+            {
+              "name": "test",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`test`"
+            },
+            {
+              "name": "has",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`has`"
+            }
+          ]
+        }
+      ],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`shapeViolations`",
+      "steps": [
+        {
+          "name": "writeDegenerateAsset",
+          "part": "tests",
+          "partLabel": "tests",
+          "phrase": "`writeDegenerateAsset`"
+        },
+        {
+          "name": "validateManifestShape",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`validateManifestShape`"
+        }
+      ]
+    },
+    {
+      "entry": "buildEvalRunFixture",
+      "file": "tests/lib-dataset/eval-runs.test.js",
+      "inner": [
+        {
+          "file": "lib/eval-pack.js",
+          "name": "buildEvalPack",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`buildEvalPack`",
+          "steps": [
+            {
+              "name": "loadProjectConfig",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadProjectConfig`"
+            },
+            {
+              "count": 3,
+              "name": null,
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`split.js`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "detectGroup",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectGroup`"
+            },
+            {
+              "name": "claimIdDir",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`claimIdDir`"
+            },
+            {
+              "name": "computeConfigFingerprint",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`computeConfigFingerprint`"
+            }
+          ]
+        }
+      ],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`buildEvalRunFixture`",
+      "steps": [
+        {
+          "name": "makeRecord",
+          "part": "tests",
+          "partLabel": "tests",
+          "phrase": "`makeRecord`"
+        },
+        {
+          "name": "createTmpProject",
+          "part": "tests",
+          "partLabel": "tests",
+          "phrase": "`createTmpProject`"
+        },
+        {
+          "name": "buildEvalPack",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`buildEvalPack`"
+        }
+      ]
+    },
+    {
+      "entry": "snapshotAndSplit",
+      "file": "tests/lib-dataset/split.test.js",
+      "inner": [
+        {
+          "file": "lib/snapshot.js",
+          "name": "createSnapshot",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSnapshot`",
+          "steps": [
+            {
+              "name": "loadProjectConfig",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadProjectConfig`"
+            },
+            {
+              "name": "evaluateEligibility",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`evaluateEligibility`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "detectGroup",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectGroup`"
+            },
+            {
+              "name": "warn",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`warn`"
+            },
+            {
+              "name": "inputError",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`inputError`"
+            }
+          ]
+        },
+        {
+          "file": "lib/split.js",
+          "name": "createSplit",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSplit`",
+          "steps": [
+            {
+              "name": "loadProjectConfig",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadProjectConfig`"
+            },
+            {
+              "name": "loadSnapshot",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSnapshot`"
+            },
+            {
+              "name": "loadSnapshotIncluded",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSnapshotIncluded`"
+            },
+            {
+              "name": "loadRecord",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadRecord`"
+            },
+            {
+              "name": "warn",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`warn`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "claimIdDir",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`claimIdDir`"
+            }
+          ]
+        }
+      ],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`snapshotAndSplit`",
+      "steps": [
+        {
+          "name": "createSnapshot",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSnapshot`"
+        },
+        {
+          "name": "createSplit",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSplit`"
+        }
+      ]
+    },
+    {
+      "entry": "buildFullChain",
+      "file": "tests/lib-dataset/training-manifest-checksums-binding.test.js",
+      "inner": [
+        {
+          "file": "lib/snapshot.js",
+          "name": "createSnapshot",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSnapshot`",
+          "steps": [
+            {
+              "name": "loadProjectConfig",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadProjectConfig`"
+            },
+            {
+              "name": "evaluateEligibility",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`evaluateEligibility`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "detectGroup",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectGroup`"
+            },
+            {
+              "name": "warn",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`warn`"
+            },
+            {
+              "name": "inputError",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`inputError`"
+            }
+          ]
+        },
+        {
+          "file": "lib/split.js",
+          "name": "createSplit",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSplit`",
+          "steps": [
+            {
+              "name": "loadProjectConfig",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadProjectConfig`"
+            },
+            {
+              "name": "loadSnapshot",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSnapshot`"
+            },
+            {
+              "name": "loadSnapshotIncluded",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSnapshotIncluded`"
+            },
+            {
+              "name": "loadRecord",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadRecord`"
+            },
+            {
+              "name": "warn",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`warn`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            },
+            {
+              "name": "claimIdDir",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`claimIdDir`"
+            }
+          ]
+        },
+        {
+          "file": "lib/export.js",
+          "name": "buildExport",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`buildExport`",
+          "steps": [
+            {
+              "name": "loadProjectConfig",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadProjectConfig`"
+            },
+            {
+              "name": "loadExportProfile",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadExportProfile`"
+            },
+            {
+              "name": "loadSnapshot",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSnapshot`"
+            },
+            {
+              "name": "loadSplit",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSplit`"
+            },
+            {
+              "count": 3,
+              "name": null,
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`snapshot.js`"
+            },
+            {
+              "name": "loadRecord",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadRecord`"
+            },
+            {
+              "name": "detectLane",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`detectLane`"
+            }
+          ]
+        },
+        {
+          "file": "lib/training-manifests.js",
+          "name": "createTrainingManifest",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createTrainingManifest`",
+          "steps": [
+            {
+              "name": "loadTrainingProfile",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadTrainingProfile`"
+            },
+            {
+              "name": "loadExport",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadExport`"
+            },
+            {
+              "name": "listEvalPacks",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`listEvalPacks`"
+            },
+            {
+              "name": "claimIdFile",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`claimIdFile`"
+            }
+          ]
+        }
+      ],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`buildFullChain`",
+      "steps": [
+        {
+          "name": "makeRecord",
+          "part": "tests",
+          "partLabel": "tests",
+          "phrase": "`makeRecord`"
+        },
+        {
+          "name": "createTmpProject",
+          "part": "tests",
+          "partLabel": "tests",
+          "phrase": "`createTmpProject`"
+        },
+        {
+          "name": "createSnapshot",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSnapshot`"
+        },
+        {
+          "name": "createSplit",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createSplit`"
+        },
+        {
+          "name": "buildExport",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`buildExport`"
+        },
+        {
+          "name": "createTrainingManifest",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`createTrainingManifest`"
+        }
+      ]
+    },
+    {
+      "entry": "makeValidProvenanceProject",
+      "file": "tests/lib-pipeline/provenance-chain.test.js",
+      "inner": [
+        {
+          "file": "lib/run-manifest.js",
+          "name": "buildPinning",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`buildPinning`",
+          "steps": [
+            {
+              "name": "assertClearedPinningLicences",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`assertClearedPinningLicences`"
+            },
+            {
+              "name": "warn",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`warn`"
+            },
+            {
+              "name": "isClearedLicenceEntry",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`isClearedLicenceEntry`"
+            }
+          ]
+        },
+        {
+          "file": "lib/reingest-selected.js",
+          "name": "reingestSelection",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`reingestSelection`",
+          "steps": [
+            {
+              "name": "loadSelection",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`loadSelection`"
+            },
+            {
+              "name": "getSelectionsDir",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`getSelectionsDir`"
+            },
+            {
+              "name": "getRunsDir",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`getRunsDir`"
+            },
+            {
+              "name": "getBatchesDir",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`getBatchesDir`"
+            },
+            {
+              "name": "buildGeneratedProvenance",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`buildGeneratedProvenance`"
+            },
+            {
+              "name": "atomicWriteFile",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`atomicWriteFile`"
+            },
+            {
+              "name": "hashImageFile",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`hashImageFile`"
+            },
+            {
+              "name": "buildBaseRecord",
+              "part": "lib",
+              "partLabel": "lib",
+              "phrase": "`buildBaseRecord`"
+            }
+          ]
+        }
+      ],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`makeValidProvenanceProject`",
+      "steps": [
+        {
+          "name": "buildPinning",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`buildPinning`"
+        },
+        {
+          "name": "reingestSelection",
+          "part": "lib",
+          "partLabel": "lib",
+          "phrase": "`reingestSelection`"
+        }
+      ]
     }
   ],
   "spawnTested": [
@@ -781,10 +1640,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 137,
+  "testFiles": 138,
   "testedBy": {
     "bin": 14,
-    "lib": 106,
+    "lib": 107,
     "scripts": 32
   },
   "testedCodeParts": 3,
@@ -854,7 +1713,7 @@
   "untested": [],
   "untestedNote": [
     "bin is touched by tests only through a spawn: a test runs its files as a child process.",
-    "2 test files run in no workflow: projects/ai-eye-test/compositor/test_compositor.py and projects/ai-eye-test/compositor/test_phase2.py."
+    "3 test files run in no workflow: projects/ai-eye-test/compositor/test_compositor.py, projects/ai-eye-test/compositor/test_phase2.py and tests/wave-g37-perf.test.js."
   ],
   "written": 13
 }
