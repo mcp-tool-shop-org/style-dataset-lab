@@ -11,10 +11,11 @@
 
 import { writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { getProjectName } from "../lib/args.js";
+import { parseArgs, getProjectName } from "../lib/args.js";
 import { getProjectRoot } from "../lib/paths.js";
 import { submitAndWait, downloadImage, uploadImage } from "../lib/comfyui.js";
 import { handleCliError } from "../lib/errors.js";
+import { setLogLevel } from "../lib/log.js";
 
 const PAINTERLY_PROMPT = [
   "oil painting, visible brushstrokes, painterly concept art,",
@@ -72,6 +73,18 @@ function buildWorkflow(imagePath, denoise, loraWeight, seed) {
 }
 
 export async function run(argv = process.argv.slice(2)) {
+  const { flags } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   const projectName = getProjectName(argv);
   const GAME_ROOT = getProjectRoot(projectName);
   const COMFY_URL = process.env.COMFY_URL || "http://127.0.0.1:8188";

@@ -32,6 +32,11 @@ Flags:
   --checkpoint <path>         Optional LoRA .safetensors checkpoint(s) for weight-space stable rank
   --corridors <path>          Optional explicit path to corridors.md (defaults to <out>/corridors.md)
   --corridors-sha <hex>       Required external full SHA-256 hex of corridors file when scoring run B
+  --csd-revision <sha40>      Optional 40-hex HF commit SHA pin for tomg-group-umd/CSD-ViT-L
+  --csd-sha256 <sha64>        Optional 64-hex SHA-256 digest for CSD-ViT-L pytorch_model.bin
+  --clip-revision <sha40>     Optional 40-hex HF commit SHA pin for openai/clip-vit-base-patch32
+  --dino-revision <sha40>     Optional 40-hex HF commit SHA pin for facebook/dinov2-base
+  --require-pinned-models     Fail closed unless every HF model revision is pinned to a 40-hex commit SHA
   --fake-embedder             Use deterministic synthetic embedder (for synthetic fixture tests)`;
 
 export async function run(argv = process.argv.slice(2)) {

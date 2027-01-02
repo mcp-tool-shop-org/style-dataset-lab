@@ -13,9 +13,10 @@
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { getProjectName } from '../lib/args.js';
+import { parseArgs, getProjectName } from '../lib/args.js';
 import { REPO_ROOT, getProjectRoot, getRuntimeDir } from '../lib/paths.js';
 import { runtimeError, handleCliError } from '../lib/errors.js';
+import { info, setLogLevel } from '../lib/log.js';
 
 const REQUIRED_CONFIG_FILES = [
   'project.json',
@@ -51,7 +52,7 @@ const REQUIRED_DIRS = [
   'inbox/generated',
 ];
 
-function pass(msg) { console.log(`  \x1b[32m✓\x1b[0m ${msg}`); }
+function pass(msg) { info(`  \x1b[32m✓\x1b[0m ${msg}`); }
 // M1: fail() carried no hint — every OTHER command in this CLI prints a
 // "Hint:" line (lib/errors.js handleCliError) when one is available, but
 // doctor's ~40 failure sites just dropped it on the floor. Doctor is the
@@ -62,7 +63,7 @@ function fail(msg, hint) {
   console.log(`  \x1b[31m✗\x1b[0m ${msg}`);
   if (hint) console.log(`    \x1b[33mHint:\x1b[0m ${hint}`);
 }
-function warn(msg) { console.log(`  \x1b[33m⚠\x1b[0m ${msg}`); }
+function warn(msg) { info(`  \x1b[33m⚠\x1b[0m ${msg}`); }
 
 function tryParseJson(filePath) {
   try {
@@ -73,6 +74,18 @@ function tryParseJson(filePath) {
 }
 
 export async function run(argv = process.argv.slice(2)) {
+  const { flags } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   const projectName = getProjectName(argv);
   // SDL-C3-completion: resolve through the hardened getProjectRoot() instead of
   // a raw join(REPO_ROOT, 'projects', projectName) — the raw join let a
@@ -92,8 +105,8 @@ export async function run(argv = process.argv.slice(2)) {
   // exactly what `npm run verify` and the CI smoke-test step call).
   const projectDir = getProjectRoot(projectName);
 
-  console.log(`\x1b[1msdlab project doctor\x1b[0m — ${projectName}`);
-  console.log(`  Path: ${projectDir}\n`);
+  info(`\x1b[1msdlab project doctor\x1b[0m — ${projectName}`);
+  info(`  Path: ${projectDir}\n`);
 
   let passes = 0;
   let failures = 0;

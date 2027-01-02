@@ -22,6 +22,7 @@ export async function run(argv = process.argv.slice(2)) {
       project: { type: 'string' },
       split: { type: 'string' },
       partitions: { type: 'string' },
+      'allow-unsplit': { type: 'boolean' },
     },
     deprecated: { game: 'project' },
   });
@@ -33,7 +34,7 @@ export async function run(argv = process.argv.slice(2)) {
   if (subcommand === 'build') {
     console.log(`\x1b[1msdlab eval-pack build\x1b[0m — ${projectName}\n`);
 
-    const buildOpts = {};
+    const buildOpts = { requireSplit: !flags['allow-unsplit'] };
     if (flags.split) buildOpts.splitId = flags.split;
     if (flags.partitions) {
       buildOpts.partitions = flags.partitions.split(',').map(s => s.trim()).filter(Boolean);

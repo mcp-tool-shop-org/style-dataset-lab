@@ -14,7 +14,8 @@ import { join, basename } from 'node:path';
 import { existsSync } from 'node:fs';
 import { REPO_ROOT, getPackageRoot } from '../lib/paths.js';
 import { inputError, handleCliError } from '../lib/errors.js';
-import { takeFlagValue } from '../lib/args.js';
+import { parseArgs } from '../lib/args.js';
+import { info, setLogLevel } from '../lib/log.js';
 
 // Two DIFFERENT roots — see getPackageRoot() in lib/paths.js.
 // `templates/` ships inside the npm tarball, so it is package-relative;
@@ -68,18 +69,19 @@ async function listDomains() {
 }
 
 export async function run(argv = process.argv.slice(2)) {
-  const projectName = argv.find(a => !a.startsWith('--'));
+  const { flags, positionals } = parseArgs(argv, {
+    flags: {
+      domain: { type: 'string', default: 'generic' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    positionals: ['project'],
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
 
-  // Parse --domain. H4: previously a hand-rolled `argv.indexOf('--domain')`
-  // that only recognized the space-separated form — `sdlab init foo
-  // --domain=game-art` silently fell through to the 'generic' default
-  // because no argv token was EXACTLY "--domain". takeFlagValue() (already
-  // hardened for both `--flag value` and `--flag=value`) closes that gap.
-  let domain = 'generic';
-  const domainValue = takeFlagValue(argv, 'domain');
-  if (domainValue !== undefined) {
-    domain = domainValue;
-  }
+  const projectName = positionals[0];
+  const domain = flags.domain ?? 'generic';
 
   if (!projectName) {
     const domains = await listDomains();
@@ -131,17 +133,17 @@ export async function run(argv = process.argv.slice(2)) {
     }
   }
 
-  console.log(`\x1b[1msdlab init\x1b[0m`);
-  console.log(`  Project: ${projectName}`);
-  console.log(`  Domain:  ${domain}`);
-  console.log(`  Path:    ${projectDir}`);
-  console.log('');
+  info(`\x1b[1msdlab init\x1b[0m`);
+  info(`  Project: ${projectName}`);
+  info(`  Domain:  ${domain}`);
+  info(`  Path:    ${projectDir}`);
+  info('');
 
   // Create directory structure
   for (const dir of PROJECT_DIRS) {
     await mkdir(join(projectDir, dir), { recursive: true });
   }
-  console.log(`  \x1b[32m✓\x1b[0m Created ${PROJECT_DIRS.length} directories`);
+  info(`  \x1b[32m✓\x1b[0m Created ${PROJECT_DIRS.length} directories`);
 
   // SDL-M6: the generate → curate → reingest loop fills inbox/generated/ and
   // the outputs/ subtrees with PNGs (see lib/reingest-selected.js), but this

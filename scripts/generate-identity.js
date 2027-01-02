@@ -25,10 +25,11 @@
 
 import { writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { getProjectName, parseNumberFlag, takeFlagValue } from "../lib/args.js";
+import { parseArgs, getProjectName, parseNumberFlag } from "../lib/args.js";
 import { getProjectRoot, resolveSafeProjectPath } from "../lib/paths.js";
 import { readJsonFile, loadProjectMeta, resolveGpuModel } from "../lib/config.js";
 import { inputError, runtimeError, handleCliError } from "../lib/errors.js";
+import { setLogLevel } from "../lib/log.js";
 import { comfyHealth, submitAndWait, downloadImage } from "../lib/comfyui.js";
 import { assertNotFrozenBySubject } from "../lib/freeze-gate.js";
 import { isResumable, logResumedSkip } from "./_resume.js";
@@ -381,57 +382,57 @@ function buildRecord(pack, subject, shot, seed, seedIndex, imgData, destPath, el
 // ── Main ──
 
 export async function run(argv = process.argv.slice(2)) {
+  const { flags, positionals } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      subject: { type: 'string' },
+      seeds: { type: 'string' },
+      phase: { type: 'string' },
+      anchor: { type: 'string' },
+      denoise: { type: 'string' },
+      reason: { type: 'string' },
+      'dry-run': { type: 'boolean' },
+      resume: { type: 'boolean' },
+      'i-know': { type: 'boolean' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+    positionals: ['packet'],
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   const projectName = getProjectName(argv);
   const GAME_ROOT = getProjectRoot(projectName);
   const COMFY_URL = process.env.COMFY_URL || "http://127.0.0.1:8188";
   const gpuModel = resolveGpuModel(loadProjectMeta(GAME_ROOT)?.defaults);
 
-  // Collect positionals, skipping values that belong to known flags
-  const knownFlagsWithValue = new Set(['--subject', '--seeds', '--phase', '--anchor', '--denoise', '--project', '--game', '--reason']);
-  const positionals = [];
-  for (let k = 0; k < argv.length; k++) {
-    const a = argv[k];
-    if (a.startsWith('--')) {
-      if (!a.includes('=') && knownFlagsWithValue.has(a)) k++;
-      continue;
-    }
-    positionals.push(a);
-  }
   const packPath = positionals[0];
-  const dryRun = argv.includes("--dry-run");
-  const resume = argv.includes("--resume");
-
-  // H4: takeFlagValue() (lib/args.js) recognizes BOTH `--flag value` and
-  // `--flag=value`. The previous `argv.includes('--x') ?
-  // argv[argv.indexOf('--x')+1] : default` pattern checked argv for a token
-  // EXACTLY EQUAL to "--x" — false for the single token "--phase=follow_on",
-  // so the equals form silently fell back to the default. For --phase that
-  // meant `--phase=follow_on` ran the discovery (txt2img) workflow instead
-  // of follow_on (img2img) — silently, on an hours-long GPU job. Same gap
-  // closed here for --seeds / --anchor / --denoise / --subject / --reason.
-  const subjectFilter = takeFlagValue(argv, 'subject') ?? null;
+  const dryRun = flags['dry-run'] === true;
+  const resume = flags.resume === true;
+  const subjectFilter = flags.subject ?? null;
 
   // Freeze gate (advisory): when --subject is given, refuse if that subject's
   // canon entry is frozen. No-op when --subject is absent (pack-driven) or
   // when the project has no canon-build config.
   if (subjectFilter) {
-    const bypassReason = takeFlagValue(argv, 'reason') ?? null;
+    const bypassReason = flags.reason ?? null;
     await assertNotFrozenBySubject(GAME_ROOT, subjectFilter, {
       action: 'generate:identity',
-      allowSoftAdvisoryBypass: argv.includes('--i-know'),
+      allowSoftAdvisoryBypass: flags['i-know'] === true,
       bypassReason,
       by: 'mike',
     });
   }
-  const seedsRaw = takeFlagValue(argv, 'seeds');
-  const seedCount = seedsRaw !== undefined
-    ? parseNumberFlag('seeds', seedsRaw, { int: true, min: 1 })
+  const seedCount = flags.seeds !== undefined
+    ? parseNumberFlag('seeds', flags.seeds, { int: true, min: 1 })
     : 3;
-  const phase = takeFlagValue(argv, 'phase') ?? "discovery";
-  const anchorPath = takeFlagValue(argv, 'anchor') ?? null;
-  const denoiseRaw = takeFlagValue(argv, 'denoise');
-  const denoise = denoiseRaw !== undefined
-    ? parseNumberFlag('denoise', denoiseRaw, { min: 0, max: 1 })
+  const phase = flags.phase ?? "discovery";
+  const anchorPath = flags.anchor ?? null;
+  const denoise = flags.denoise !== undefined
+    ? parseNumberFlag('denoise', flags.denoise, { min: 0, max: 1 })
     : 0.38;
 
   if (!packPath) {

@@ -18,10 +18,11 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
-import { getProjectName } from '../lib/args.js';
+import { parseArgs, getProjectName } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { loadConstitution, loadLanes, loadRubric, loadTerminology, detectLane, detectGroup } from '../lib/config.js';
 import { inputError, handleCliError } from '../lib/errors.js';
+import { setLogLevel } from '../lib/log.js';
 
 /**
  * Build rationale string from rule's template, interpolating variables.
@@ -154,12 +155,27 @@ function generateAssertions(record, constitutionRules, lanesConfig, rubricConfig
 // ─── Main ────────────────────────────────────────────────────────────
 
 export async function run(argv = process.argv.slice(2)) {
+  const { flags } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      'dry-run': { type: 'boolean' },
+      stats: { type: 'boolean' },
+      force: { type: 'boolean' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   const projectName = getProjectName(argv);
   const PROJECT_ROOT = getProjectRoot(projectName);
   const RECORDS_DIR = join(PROJECT_ROOT, 'records');
-  const DRY_RUN = argv.includes('--dry-run');
-  const STATS_ONLY = argv.includes('--stats');
-  const FORCE = argv.includes('--force');
+  const DRY_RUN = flags['dry-run'] === true;
+  const STATS_ONLY = flags.stats === true;
+  const FORCE = flags.force === true;
 
   // Load project config — fail loudly if missing
   if (!existsSync(join(PROJECT_ROOT, 'constitution.json'))) {

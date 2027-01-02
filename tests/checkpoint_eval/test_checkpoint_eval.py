@@ -1456,4 +1456,116 @@ def test_resolve_hf_revision_validates_commit_sha(monkeypatch: pytest.MonkeyPatc
     assert exc_req.value.code == "UNPINNED_MODEL_REVISION"
 
 
+def test_resolve_model_provenance_and_cli_pinning_flags(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("SDLAB_CSD_REVISION", raising=False)
+    monkeypatch.delenv("SDLAB_CLIP_REVISION", raising=False)
+    monkeypatch.delenv("SDLAB_DINO_REVISION", raising=False)
+    monkeypatch.delenv("SDLAB_CSD_SHA256", raising=False)
+
+    csd_sha = "1" * 40
+    clip_sha = "2" * 40
+    dino_sha = "3" * 40
+    weight_sha = "a" * 64
+
+    # Optional mode warns on unpinned CLIP/DINO and records unpinned provenance
+    with pytest.warns(RuntimeWarning, match="without a pinned commit SHA"):
+        prov_opt = ce.resolve_model_provenance(require_pinned_models=False)
+    assert prov_opt["require_pinned_models"] is False
+    assert prov_opt["models"]["tomg-group-umd/CSD-ViT-L"]["revision"] == ce.DEFAULT_CSD_REVISION
+    assert prov_opt["models"]["openai/clip-vit-base-patch32"]["pinned"] is False
+    assert prov_opt["models"]["facebook/dinov2-base"]["pinned"] is False
+
+    # Strict mode refuses unless CLIP and DINO are pinned
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_unpinned:
+        ce.resolve_model_provenance(require_pinned_models=True)
+    assert exc_unpinned.value.code == "UNPINNED_MODEL_REVISION"
+
+    # Malformed csd_sha256 fails closed
+    with pytest.raises(ce.CheckpointEvalRefusal) as exc_bad_sha:
+        ce.resolve_model_provenance(
+            {
+                "tomg-group-umd/CSD-ViT-L": csd_sha,
+                "openai/clip-vit-base-patch32": clip_sha,
+                "facebook/dinov2-base": dino_sha,
+            },
+            csd_sha256="not-a-valid-hex",
+            require_pinned_models=True,
+        )
+    assert exc_bad_sha.value.code == "CHECKPOINT_SHA_MISMATCH"
+
+    # Fully pinned resolution succeeds
+    prov_pinned = ce.resolve_model_provenance(
+        {
+            "tomg-group-umd/CSD-ViT-L": csd_sha,
+            "openai/clip-vit-base-patch32": clip_sha,
+            "facebook/dinov2-base": dino_sha,
+        },
+        csd_sha256=f"sha256:{weight_sha}",
+        require_pinned_models=True,
+    )
+    assert prov_pinned["require_pinned_models"] is True
+    assert prov_pinned["models"]["tomg-group-umd/CSD-ViT-L"]["revision"] == csd_sha
+    assert prov_pinned["models"]["tomg-group-umd/CSD-ViT-L"]["expected_sha256"] == weight_sha
+    assert prov_pinned["models"]["openai/clip-vit-base-patch32"]["revision"] == clip_sha
+    assert prov_pinned["models"]["facebook/dinov2-base"]["revision"] == dino_sha
+
+    # End-to-end CLI with --require-pinned-models fails closed when pins are absent
+    fx = _make_synthetic_fixture_tree(tmp_path)
+    rc_fail = ce.main(
+        [
+            "--training-dir",
+            str(fx["train_dir"]),
+            "--run",
+            f"A={fx['run_a']}",
+            "--steps",
+            "0,250,500",
+            "--prompts",
+            str(fx["cfg_a"]),
+            "--out",
+            str(tmp_path / "out_unpinned"),
+            "--require-pinned-models",
+            "--fake-embedder",
+        ]
+    )
+    assert rc_fail == 2
+
+    # End-to-end CLI with all pins emits model_provenance into summary.json
+    out_pinned = tmp_path / "out_pinned"
+    rc_ok = ce.main(
+        [
+            "--training-dir",
+            str(fx["train_dir"]),
+            "--run",
+            f"A={fx['run_a']}",
+            "--steps",
+            "0,250,500",
+            "--prompts",
+            str(fx["cfg_a"]),
+            "--out",
+            str(out_pinned),
+            "--csd-revision",
+            csd_sha,
+            "--csd-sha256",
+            weight_sha,
+            "--clip-revision",
+            clip_sha,
+            "--dino-revision",
+            dino_sha,
+            "--require-pinned-models",
+            "--fake-embedder",
+        ]
+    )
+    assert rc_ok == 0
+    summary = json.loads((out_pinned / "summary.json").read_text(encoding="utf-8"))
+    mp = summary["model_provenance"]
+    assert mp["require_pinned_models"] is True
+    assert mp["models"]["tomg-group-umd/CSD-ViT-L"]["revision"] == csd_sha
+    assert mp["models"]["tomg-group-umd/CSD-ViT-L"]["expected_sha256"] == weight_sha
+    assert mp["models"]["openai/clip-vit-base-patch32"]["revision"] == clip_sha
+    assert mp["models"]["facebook/dinov2-base"]["revision"] == dino_sha
+
+
+
 
