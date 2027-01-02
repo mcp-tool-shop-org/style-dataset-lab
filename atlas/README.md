@@ -1,41 +1,43 @@
 # style-dataset-lab: how it works
 
-Mapped at 2026-12-05 from commit 4b53b12 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit c0c2369 by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly JSON data (1793 files); code in JavaScript (248), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 4 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
+13 parts, mostly JSON data (1793 files); code in JavaScript (256), Python (47), shell (8), Astro (5), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
 
-## What changed since 2026-11-27 (c520196)
+## What changed since 2026-12-05 (4b53b12)
 
-Nothing structural changed since 2026-11-27; 3 files changed content.
+- CI's push trigger now also names `main`.
+- CI now also runs tests/fuzz/ and tests/lib-dataset/holdout-and-eval-isolation.test.js.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- And 2 more changes to doors.
+- bin/sdlab.js is now also read by tests/cli-scripts/cli-hardening.test.js, tests/cli-scripts/wave-g27-log-flags.test.js and tests/lib-pipeline/gg8-hardening.test.js.
+- package.json is now also read by bin/sdlab.js.
+- scripts/checkpoint-eval/ is now read by CONTRIBUTING.md.
+- And 1 more new writer or reader of a place.
+- In bin/sdlab.js, `main` gained a step, `inputError`, before `enableDebug`.
+- In bin/sdlab.js, `main` gained a step, `enableDebug`, before `setLogLevel`.
+- In bin/sdlab.js, `main` gained a step, `setLogLevel`, before `inputError`.
+- And 7 more changes to the order of work.
+- 13 files added and 109 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 16 paths; or by hand. Runs bin/sdlab.js, scripts/colab/preflight_resolve.sh, tests/checkpoint_eval/ and 117 more.
-2. **Publish.** When a release is published; or by hand. Runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 74 more.
-3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **sdlab** (a command people run). Runs bin/sdlab.js.
+1. **CI.** On a pull request; on a push to main touching 16 paths; or by hand. Runs bin/sdlab.js, scripts/colab/preflight_resolve.sh, tests/checkpoint_eval/ and 125 more.
+2. **Publish.** When a release is published; or by hand. Runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 80 more.
+3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 1 * * 5`), Friday at 01:23 UTC; or by hand. Runs no file this map can see.
+5. **sdlab** (a command people run). Runs bin/sdlab.js.
 
 ## What happens through CI
 
-1. The workflow runs bin/sdlab.js in bin, scripts/colab/preflight_resolve.sh in scripts, and 118 files in tests.
-   1. Inside bin/sdlab.js, `main` does, in order: `enableDebug` (lib) and `setLogLevel`.
-   2. Or, for an entry of `namespaces` where `command === head`, `main` does `findClosest` (lib) and `inputError` instead.
-   3. Or, when `command === 'critique'`, `main` does `run` (scripts) instead.
-   4. Or, when `command === 'refine'`, `main` does `run` (scripts) instead.
+1. The workflow runs bin/sdlab.js in bin, scripts/colab/preflight_resolve.sh in scripts, and 126 files in tests.
+   1. Inside bin/sdlab.js, `main` does, in order: `enableDebug` (lib), `setLogLevel`, `enableDebug` and `setLogLevel`.
+   2. Or, when `!VALID_LOG_LEVELS.has(val)`, `main` does `inputError` (lib) instead.
+   3. Or, when `next === undefined || next.startsWith('-')`, `main` does `inputError` (lib) instead.
+   4. Or, for an entry of `namespaces` where `command === head && args[1] && table[args[1]]`, `main` does `log.js` (lib, 3 steps) instead.
    5. `main` returns early 2 more ways.
-   6. **`run`** (scripts) runs, in order:
-      1. `parseArgs` (lib)
-      2. `getProjectName`
-      3. `getProjectRoot`
-      4. `critiqueRun`
-      5. `renderCritiqueMarkdown`
-      6. `saveCritique`
-      7. `renderCritiqueText`
-      8. `info`
-   7. **`run`** (scripts) runs, in order: `parseArgs` (lib), `getProjectName`, `getProjectRoot`, `loadCritique`, `getRunsDir`, `refine-briefs.js` (3 steps) and `info`.
-   8. **`run`** (scripts) runs, in order: `parseArgs` (lib), `getProjectName`, `getProjectRoot`, `selections.js` (3 steps) and `info`.
 2. That reaches lib (81 files).
 3. It uploads coverage to Codecov.
 
@@ -45,9 +47,11 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish** runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 74 more, reaches lib and scripts, and publishes to npm.
+**Publish** runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 80 more, reaches lib and scripts, and publishes to npm on a release event.
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **sdlab** (a command people run) runs bin/sdlab.js and reaches lib and scripts.
 
@@ -62,8 +66,10 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
+- **lib/asset-ingest.js** and **lib/asset-source.js** changed together in 4 of 6 commits, inside the lib part.
+- **lib/export.js** and **lib/training-packages.js** changed together in 4 of 6 commits, inside the lib part.
+- **scripts/colab/lane3_rung.py** and **tests/colab/test_lane3_gpu_rung.py** changed together in 8 of 16 commits, and the tests part imports the scripts part.
 - **tests/colab/test_launch_guards.py** and **tests/colab/test_launch_lane1_stub.py** changed together in 7 of 14 commits.
-- **scripts/colab/lane3_rung.py** and **scripts/colab/remote_runner.py** changed together in 4 of 8 commits.
 - **tests/colab/test_gpu_rate_gate.py** and **tests/colab/test_host_ram_guard.py** changed together in 4 of 8 commits.
 
 1 file changed together with its own test, as expected.
@@ -115,7 +121,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, site/ and workflows/. The data in runtime/, schemas/ and templates/ is written by no code this map names; 43 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root, site/ and workflows/. The data in runtime/, schemas/ and templates/ is written by no code this map names; 45 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -125,10 +131,10 @@ Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 5 imports could not be resolved: `bin/sdlab.js` imports a path built at run time; `lib/training-adapters.js` imports a path built at run time; `projects/salt-road/inputs/prompts/wave-runner.py` imports a path built at run time; and 2 more.
-- 43 writes and 73 reads use paths built at run time and are not named here.
+- 4 imports could not be resolved: `lib/training-adapters.js` imports a path built at run time; `projects/salt-road/inputs/prompts/wave-runner.py` imports a path built at run time; `tests/cli-scripts/project-root-traversal.test.js` imports a path built at run time; and 1 more.
+- 45 writes and 71 reads use paths built at run time and are not named here.
 - 3 writes go to places this repository does not track, so they are not listed as generated.
-- 161 writes and 315 reads go to a path their caller passes, not to this repository.
+- 148 writes and 323 reads go to a path their caller passes, not to this repository.
 - 12 writes and 3 reads go to the directory the command is run in or a path their caller passes, not to this repository.
 - 7 reads go to the directory the command is run in, not to this repository.
 - 1 write and 2 reads go to a temporary directory, not to this repository.

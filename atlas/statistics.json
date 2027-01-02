@@ -33,7 +33,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -65,12 +65,12 @@
           "tests"
         ]
       },
-      "cohesion": null,
+      "cohesion": 1,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "lib",
-      "qualifyingSourceCommits": 19,
+      "qualifyingSourceCommits": 23,
       "rebaseline": null
     },
     {
@@ -142,10 +142,11 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [],
-        "importsOnly": [
-          "bin",
+        "importsAndCoChanges": [
           "tests"
+        ],
+        "importsOnly": [
+          "bin"
         ]
       },
       "cohesion": 0,
@@ -153,7 +154,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 24,
+      "qualifyingSourceCommits": 26,
       "rebaseline": null
     },
     {
@@ -169,7 +170,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -190,18 +191,20 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "scripts"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 47,
+      "qualifyingSourceCommits": 52,
       "rebaseline": null
     },
     {
@@ -230,29 +233,54 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 19,
-        "lines": 362,
-        "path": ".github/workflows/ci.yml"
+        "commits": 1,
+        "lines": 2,
+        "path": ".github/ISSUE_TEMPLATE/bug_report.md"
       },
       {
         "commits": 2,
-        "lines": 4,
-        "path": ".github/workflows/pages.yml"
-      },
-      {
-        "commits": 4,
-        "lines": 12,
-        "path": ".github/workflows/publish.yml"
-      },
-      {
-        "commits": 12,
-        "lines": 64,
-        "path": ".gitignore"
+        "lines": 39,
+        "path": ".github/dependabot.yml"
       },
       {
         "commits": 24,
-        "lines": 332,
+        "lines": 470,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 4,
+        "lines": 36,
+        "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 6,
+        "lines": 77,
+        "path": ".github/workflows/publish.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 11,
+        "lines": 66,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "AGENTS.md"
+      },
+      {
+        "commits": 26,
+        "lines": 355,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 7,
@@ -280,8 +308,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 9,
-        "lines": 133,
+        "commits": 12,
+        "lines": 147,
         "path": "README.md"
       },
       {
@@ -300,8 +328,18 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 31,
-        "lines": 786,
+        "commits": 1,
+        "lines": 11,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "SHIP_GATE.md"
+      },
+      {
+        "commits": 32,
+        "lines": 794,
         "path": "atlas/README.md"
       },
       {
@@ -310,23 +348,23 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 31,
-        "lines": 2558,
+        "commits": 32,
+        "lines": 2576,
         "path": "atlas/page.json"
       },
       {
-        "commits": 31,
-        "lines": 61935,
+        "commits": 32,
+        "lines": 61983,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 31,
-        "lines": 46770,
+        "commits": 32,
+        "lines": 47194,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 6,
-        "lines": 125,
+        "commits": 7,
+        "lines": 557,
         "path": "bin/sdlab.js"
       },
       {
@@ -385,13 +423,13 @@
         "path": "lib/adapters/ai-toolkit.js"
       },
       {
-        "commits": 2,
-        "lines": 143,
+        "commits": 3,
+        "lines": 163,
         "path": "lib/adapters/comfyui-runner.js"
       },
       {
-        "commits": 4,
-        "lines": 244,
+        "commits": 2,
+        "lines": 105,
         "path": "lib/adapters/comfyui-workflows.js"
       },
       {
@@ -405,13 +443,13 @@
         "path": "lib/adapters/generic-image-caption.js"
       },
       {
-        "commits": 1,
-        "lines": 17,
+        "commits": 3,
+        "lines": 48,
         "path": "lib/args.js"
       },
       {
-        "commits": 4,
-        "lines": 599,
+        "commits": 5,
+        "lines": 622,
         "path": "lib/asset-ingest.js"
       },
       {
@@ -420,18 +458,18 @@
         "path": "lib/asset-masks.js"
       },
       {
-        "commits": 4,
-        "lines": 1274,
+        "commits": 5,
+        "lines": 1294,
         "path": "lib/asset-source.js"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 2,
+        "lines": 89,
         "path": "lib/batch-modes.js"
       },
       {
-        "commits": 1,
-        "lines": 30,
+        "commits": 3,
+        "lines": 102,
         "path": "lib/batch-runs.js"
       },
       {
@@ -440,8 +478,8 @@
         "path": "lib/batch-sheet-render.js"
       },
       {
-        "commits": 1,
-        "lines": 19,
+        "commits": 2,
+        "lines": 49,
         "path": "lib/brief-compiler.js"
       },
       {
@@ -450,18 +488,63 @@
         "path": "lib/candidate-sheet.js"
       },
       {
-        "commits": 1,
-        "lines": 350,
+        "commits": 3,
+        "lines": 447,
         "path": "lib/canon-author.js"
       },
       {
-        "commits": 2,
-        "lines": 239,
+        "commits": 4,
+        "lines": 268,
         "path": "lib/canon-build/build.js"
       },
       {
         "commits": 1,
-        "lines": 205,
+        "lines": 8,
+        "path": "lib/canon-build/emitters/base.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/character.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/deity.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/faction.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/location.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/monster.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/relic.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/ship.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "lib/canon-build/emitters/species.js"
+      },
+      {
+        "commits": 2,
+        "lines": 211,
         "path": "lib/canon-review-gate.js"
       },
       {
@@ -480,13 +563,13 @@
         "path": "lib/colab-launcher-guards.js"
       },
       {
-        "commits": 2,
-        "lines": 136,
+        "commits": 4,
+        "lines": 294,
         "path": "lib/comfyui.js"
       },
       {
-        "commits": 2,
-        "lines": 147,
+        "commits": 1,
+        "lines": 128,
         "path": "lib/config.js"
       },
       {
@@ -506,7 +589,12 @@
       },
       {
         "commits": 1,
-        "lines": 28,
+        "lines": 8,
+        "path": "lib/errors.js"
+      },
+      {
+        "commits": 2,
+        "lines": 140,
         "path": "lib/eval-pack.js"
       },
       {
@@ -515,13 +603,13 @@
         "path": "lib/eval-runs.js"
       },
       {
-        "commits": 3,
-        "lines": 158,
+        "commits": 6,
+        "lines": 233,
         "path": "lib/export.js"
       },
       {
-        "commits": 3,
-        "lines": 88,
+        "commits": 4,
+        "lines": 107,
         "path": "lib/freeze-gate.js"
       },
       {
@@ -540,8 +628,8 @@
         "path": "lib/implementation-packs.js"
       },
       {
-        "commits": 1,
-        "lines": 396,
+        "commits": 2,
+        "lines": 439,
         "path": "lib/ingest.js"
       },
       {
@@ -550,18 +638,18 @@
         "path": "lib/judgment-provenance.js"
       },
       {
-        "commits": 2,
-        "lines": 670,
+        "commits": 4,
+        "lines": 707,
         "path": "lib/lane1-render.js"
       },
       {
-        "commits": 1,
-        "lines": 422,
+        "commits": 2,
+        "lines": 451,
         "path": "lib/measure.js"
       },
       {
-        "commits": 1,
-        "lines": 663,
+        "commits": 4,
+        "lines": 913,
         "path": "lib/memory-store.js"
       },
       {
@@ -570,33 +658,33 @@
         "path": "lib/model-licences.js"
       },
       {
-        "commits": 2,
-        "lines": 130,
+        "commits": 3,
+        "lines": 135,
         "path": "lib/npy-meta.js"
       },
       {
-        "commits": 2,
-        "lines": 205,
+        "commits": 4,
+        "lines": 397,
         "path": "lib/paths.js"
       },
       {
-        "commits": 2,
-        "lines": 512,
+        "commits": 3,
+        "lines": 532,
         "path": "lib/png-meta.js"
       },
       {
-        "commits": 1,
-        "lines": 62,
+        "commits": 3,
+        "lines": 156,
         "path": "lib/records.js"
       },
       {
-        "commits": 3,
-        "lines": 130,
+        "commits": 5,
+        "lines": 158,
         "path": "lib/reingest-selected.js"
       },
       {
-        "commits": 1,
-        "lines": 30,
+        "commits": 2,
+        "lines": 33,
         "path": "lib/reingest.js"
       },
       {
@@ -610,8 +698,8 @@
         "path": "lib/run-summary.js"
       },
       {
-        "commits": 2,
-        "lines": 49,
+        "commits": 3,
+        "lines": 73,
         "path": "lib/runtime-runs.js"
       },
       {
@@ -620,48 +708,48 @@
         "path": "lib/snapshot.js"
       },
       {
-        "commits": 2,
-        "lines": 412,
+        "commits": 3,
+        "lines": 525,
         "path": "lib/split.js"
       },
       {
-        "commits": 2,
-        "lines": 220,
+        "commits": 3,
+        "lines": 235,
         "path": "lib/train-runs.js"
       },
       {
-        "commits": 1,
-        "lines": 135,
+        "commits": 2,
+        "lines": 157,
         "path": "lib/training-manifests.js"
       },
       {
-        "commits": 3,
-        "lines": 162,
+        "commits": 6,
+        "lines": 222,
         "path": "lib/training-packages.js"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 4,
+        "lines": 198,
         "path": "lib/verifier.js"
       },
       {
-        "commits": 2,
-        "lines": 384,
+        "commits": 4,
+        "lines": 455,
         "path": "lib/verify-chain.js"
       },
       {
-        "commits": 1,
-        "lines": 27,
+        "commits": 2,
+        "lines": 45,
         "path": "lib/workflow-profiles.js"
       },
       {
-        "commits": 12,
-        "lines": 666,
+        "commits": 16,
+        "lines": 723,
         "path": "package-lock.json"
       },
       {
-        "commits": 9,
-        "lines": 27,
+        "commits": 14,
+        "lines": 38,
         "path": "package.json"
       },
       {
@@ -3160,8 +3248,8 @@
         "path": "projects/portlight-ships/workflows/profiles/vehicle-silhouette-pack.json"
       },
       {
-        "commits": 5,
-        "lines": 411,
+        "commits": 3,
+        "lines": 261,
         "path": "projects/rustline/CHANGELOG.md"
       },
       {
@@ -3170,13 +3258,13 @@
         "path": "projects/rustline/HANDOFF.md"
       },
       {
-        "commits": 8,
-        "lines": 916,
+        "commits": 1,
+        "lines": 272,
         "path": "projects/rustline/canon/rustline-canon.md"
       },
       {
-        "commits": 6,
-        "lines": 686,
+        "commits": 2,
+        "lines": 254,
         "path": "projects/rustline/canon/rustline-hesperia-reconciliation.md"
       },
       {
@@ -3195,33 +3283,33 @@
         "path": "projects/rustline/inputs/prompts/_seamtest_gutterjack_angles.json"
       },
       {
-        "commits": 3,
-        "lines": 90,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/rustline/inputs/prompts/rustline-wave1.json"
       },
       {
-        "commits": 3,
-        "lines": 81,
+        "commits": 1,
+        "lines": 27,
         "path": "projects/rustline/inputs/prompts/rustline-wave2.json"
       },
       {
-        "commits": 3,
-        "lines": 60,
+        "commits": 1,
+        "lines": 20,
         "path": "projects/rustline/inputs/prompts/rustline-wave3.json"
       },
       {
-        "commits": 3,
-        "lines": 57,
+        "commits": 1,
+        "lines": 19,
         "path": "projects/rustline/inputs/prompts/rustline-wave4.json"
       },
       {
-        "commits": 3,
-        "lines": 57,
+        "commits": 1,
+        "lines": 19,
         "path": "projects/rustline/inputs/prompts/rustline-wave5.json"
       },
       {
-        "commits": 3,
-        "lines": 54,
+        "commits": 1,
+        "lines": 18,
         "path": "projects/rustline/inputs/prompts/rustline-wave6.json"
       },
       {
@@ -3465,8 +3553,8 @@
         "path": "projects/rustline/outputs/wave6/generation.json"
       },
       {
-        "commits": 4,
-        "lines": 84,
+        "commits": 1,
+        "lines": 26,
         "path": "projects/rustline/project.json"
       },
       {
@@ -3485,908 +3573,908 @@
         "path": "projects/rustline/records/gen2-cyclops-design-convergence.md"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/inpaint_gristle_gristle_v0_ip4101.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/inpaint_gristle_gristle_v1_ip4100.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/inpaint_gristle_gristle_v2_ip4100.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/phaseB_gristle_08.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/phaseB_gristle_09.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/phaseB_gristle_10.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/phaseB_gristle_11.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/phaseB_gristle_12.json"
       },
       {
-        "commits": 3,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "projects/rustline/records/phaseB_gristle_13.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_06.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_ironclad_07.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_neon_env_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_neon_env_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_neon_env_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_neon_env_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/phaseB_neon_env_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dockrat_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dockrat_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dockrat_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dockrat_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dockrat_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dockrat_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dustwhisper_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dustwhisper_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dustwhisper_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dustwhisper_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dustwhisper_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_dustwhisper_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gristle_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gristle_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gristle_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gristle_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gristle_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gristle_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gutterjack_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gutterjack_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gutterjack_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gutterjack_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gutterjack_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_gutterjack_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hearthframe_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hearthframe_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hearthframe_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hearthframe_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hearthframe_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hearthframe_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_human_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_human_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_human_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_human_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_human_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hushwire_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hushwire_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hushwire_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hushwire_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hushwire_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_hushwire_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_ironclad_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_ironclad_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_ironclad_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_ironclad_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_ironclad_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_ironclad_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustblood_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustblood_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustblood_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustblood_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustblood_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustblood_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustgrave_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustgrave_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustgrave_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustgrave_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustgrave_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_rustgrave_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_scrap_saint_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_scrap_saint_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_scrap_saint_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_scrap_saint_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_scrap_saint_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_scrap_saint_05.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_overlord_00.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_overlord_01.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_overlord_02.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_overlord_03.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/v3_welded_overlord_04.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_dustwhisper_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_dustwhisper_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_gutterjack_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_gutterjack_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_hushwire_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_hushwire_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave1_ironclad_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave1_ironclad_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_neutral_barrel_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_neutral_barrel_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_neutral_bench_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_neutral_bench_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_neutral_door_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_neutral_door_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_rustblood_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_rustblood_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_rustgrave_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_rustgrave_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_scrap_saint_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_scrap_saint_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave1_scrap_saint_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_dustwhisper_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_dustwhisper_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_dustwhisper_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_dustwhisper_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_dustwhisper_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_dustwhisper_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_gutterjack_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_gutterjack_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_gutterjack_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_gutterjack_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_gutterjack_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_gutterjack_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hearthframe_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hearthframe_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hearthframe_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hearthframe_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hearthframe_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hearthframe_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hushwire_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hushwire_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hushwire_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hushwire_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hushwire_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_hushwire_v5.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave2_ironclad_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave2_ironclad_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave2_ironclad_v2.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave2_ironclad_v3.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave2_ironclad_v4.json"
       },
       {
-        "commits": 4,
-        "lines": 159,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/rustline/records/wave2_ironclad_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustblood_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustblood_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustblood_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustblood_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustblood_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustblood_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustgrave_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustgrave_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustgrave_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustgrave_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustgrave_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_rustgrave_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_scrap_saint_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_scrap_saint_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_scrap_saint_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_scrap_saint_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave2_scrap_saint_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave3_gristle_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave3_gristle_v2.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave3_hearthframe_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave3_hearthframe_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave4_dockrat_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave4_gristle_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave4_gristle_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v4.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v5.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v6.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_dockrat_v7.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/rustline/records/wave5_gristle_v3.json"
       },
       {
-        "commits": 3,
-        "lines": 63,
+        "commits": 1,
+        "lines": 21,
         "path": "projects/rustline/training/profiles/rustline-style-lora.json"
       },
       {
@@ -5165,1839 +5253,1834 @@
         "path": "projects/salt-road/workflows/profiles/environment-moodboard.json"
       },
       {
-        "commits": 2,
-        "lines": 96,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/README.md"
       },
       {
-        "commits": 2,
-        "lines": 88,
+        "commits": 1,
+        "lines": 44,
         "path": "projects/tallow-fen/canon/constitution.md"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/tallow-fen/canon/review-rubric.md"
       },
       {
-        "commits": 5,
-        "lines": 256,
+        "commits": 1,
+        "lines": 101,
         "path": "projects/tallow-fen/canon/tallow-fen-canon.md"
       },
       {
-        "commits": 2,
-        "lines": 174,
+        "commits": 1,
+        "lines": 87,
         "path": "projects/tallow-fen/constitution.json"
       },
       {
-        "commits": 2,
-        "lines": 64,
+        "commits": 1,
+        "lines": 32,
         "path": "projects/tallow-fen/inputs/prompts/example-wave.json"
       },
       {
-        "commits": 3,
-        "lines": 81,
+        "commits": 1,
+        "lines": 27,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-p2-concepts.json"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave1.json"
       },
       {
-        "commits": 3,
-        "lines": 96,
+        "commits": 1,
+        "lines": 32,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave10-minis.json"
       },
       {
-        "commits": 3,
-        "lines": 66,
+        "commits": 1,
+        "lines": 22,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave11-pall-final.json"
       },
       {
-        "commits": 2,
-        "lines": 92,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave2-creatures.json"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave2-widow.json"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave3-neutral.json"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave3b-neutral-clean.json"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave3c-neutral-tallowlight.json"
       },
       {
-        "commits": 2,
-        "lines": 74,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave4-widow-v2.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave5a-pall.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave5b-brood.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave5c-dredge.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave5d-boil.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave5e-maw.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave6a-pall.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave6b-brood.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave6c-dredge.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave6d-boil.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave6e-maw.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave7b-brood.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave7c-dredge.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave7d-boil.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave7e-maw.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave8a-pall.json"
       },
       {
-        "commits": 3,
-        "lines": 96,
+        "commits": 1,
+        "lines": 32,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave8b-brood.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave8c-dredge.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave8d-boil.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave8e-maw.json"
       },
       {
-        "commits": 3,
-        "lines": 96,
+        "commits": 1,
+        "lines": 32,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave9a-pall.json"
       },
       {
-        "commits": 3,
-        "lines": 96,
+        "commits": 1,
+        "lines": 32,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave9b-brood.json"
       },
       {
-        "commits": 3,
-        "lines": 111,
+        "commits": 1,
+        "lines": 37,
         "path": "projects/tallow-fen/inputs/prompts/tallow-fen-wave9e-maw.json"
       },
       {
-        "commits": 2,
-        "lines": 82,
+        "commits": 1,
+        "lines": 41,
         "path": "projects/tallow-fen/lanes.json"
       },
       {
-        "commits": 2,
-        "lines": 124,
+        "commits": 1,
+        "lines": 62,
         "path": "projects/tallow-fen/outputs/qwen-wave1/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 189,
+        "commits": 1,
+        "lines": 63,
         "path": "projects/tallow-fen/outputs/qwen-wave10-minis/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 105,
+        "commits": 1,
+        "lines": 35,
         "path": "projects/tallow-fen/outputs/qwen-wave11-pall-final/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave5a-pall/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave5b-brood/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave5c-dredge/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave5d-boil/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave5e-maw/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave6a-pall/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave6b-brood/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave6c-dredge/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave6d-boil/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave6e-maw/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave7b-brood/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave7c-dredge/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave7d-boil/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave7e-maw/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave8a-pall/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 189,
+        "commits": 1,
+        "lines": 63,
         "path": "projects/tallow-fen/outputs/qwen-wave8b-brood/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave8c-dredge/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave8d-boil/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave8e-maw/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 189,
+        "commits": 1,
+        "lines": 63,
         "path": "projects/tallow-fen/outputs/qwen-wave9a-pall/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 189,
+        "commits": 1,
+        "lines": 63,
         "path": "projects/tallow-fen/outputs/qwen-wave9b-brood/generation.json"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 1,
+        "lines": 77,
         "path": "projects/tallow-fen/outputs/qwen-wave9e-maw/generation.json"
       },
       {
-        "commits": 6,
-        "lines": 68,
+        "commits": 1,
+        "lines": 29,
         "path": "projects/tallow-fen/project.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe-front_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe-front_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe-profile_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe-profile_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe-water_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe-water_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 368,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 368,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_bog-tithe_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-aloft_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_fen-pall-aloft_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall-beat_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-beat_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall-drift_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-drift_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-face_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_fen-pall-face_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-glow_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-glow_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall-hang_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall-hang_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_fen-pall-hover_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall-hover_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_fen-pall-loom_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_fen-pall-loom_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_fen-pall-low_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_fen-pall-low_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-mist_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_fen-pall-mist_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 146,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_fen-pall-profile_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 146,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_fen-pall-profile_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 153,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/tallow-fen/records/concept_fen-pall-rear_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 153,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/tallow-fen/records/concept_fen-pall-rear_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_fen-pall-skim_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_fen-pall-skim_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_fen-pall_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_mire-maw-blind_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-blind_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-crown_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-crown_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-far_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-far_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-haze_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-haze_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-hulk_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-hulk_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-i2iB_d70_s12210.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-lean_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-lean_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-low_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-low_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-pour_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-pour_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_mire-maw-profile_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-profile_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-rising_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-rising_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-seam_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-seam_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_mire-maw-shore_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-shore_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-spire_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-spire_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-tilt_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-tilt_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-v2b_d75_s14210.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-v2c_d70_s14220.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-v2c_d70_s14221.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3a_d70_s15200.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3a_d70_s15201.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3a_d75_s15200.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3a_d75_s15201.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3b_d70_s15210.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3b_d70_s15211.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3b_d75_s15211.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw-v3c_d70_s15220.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-water_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-maw-water_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_mire-maw_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_mire-maw_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 360,
+        "commits": 1,
+        "lines": 180,
         "path": "projects/tallow-fen/records/concept_mire-widow-back_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 92,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_mire-widow-back_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_mire-widow-front_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_mire-widow-front_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_mire-widow-hunch_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_mire-widow-hunch_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_mire-widow-profile_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_mire-widow-profile_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 92,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_mire-widow-reach_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 96,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_mire-widow-reach_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 360,
+        "commits": 1,
+        "lines": 180,
         "path": "projects/tallow-fen/records/concept_mire-widow-still_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 360,
+        "commits": 1,
+        "lines": 180,
         "path": "projects/tallow-fen/records/concept_mire-widow-still_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 360,
+        "commits": 1,
+        "lines": 180,
         "path": "projects/tallow-fen/records/concept_mire-widow-wade_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 360,
+        "commits": 1,
+        "lines": 180,
         "path": "projects/tallow-fen/records/concept_mire-widow-wade_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 386,
+        "commits": 1,
+        "lines": 173,
         "path": "projects/tallow-fen/records/concept_mire-widow_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 386,
+        "commits": 1,
+        "lines": 173,
         "path": "projects/tallow-fen/records/concept_mire-widow_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_peat-dredge-crest_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_peat-dredge-crest_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-dome_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_peat-dredge-dome_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_peat-dredge-drift_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_peat-dredge-drift_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-gleam_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-gleam_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-hump_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-hump_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_peat-dredge-mid_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_peat-dredge-mid_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_peat-dredge-passing_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_peat-dredge-passing_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-ring_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_peat-dredge-ring_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 153,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/tallow-fen/records/concept_peat-dredge-still_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-still_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_peat-dredge-swell_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-swell_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2a2_d70_s13201.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2a2_d70_s13202.json"
       },
       {
-        "commits": 4,
-        "lines": 155,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2a2_d75_s13201.json"
       },
       {
-        "commits": 4,
-        "lines": 155,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2a2_d75_s13202.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2a_d70_s1310.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2a_d75_s1310.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2c2_d70_s13210.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2c2_d70_s13212.json"
       },
       {
-        "commits": 4,
-        "lines": 155,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2c2_d75_s13212.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v2c_d75_s1310.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v3a_d70_s15300.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v3a_d70_s15301.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_peat-dredge-v3c_d70_s15311.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-wake_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge-wake_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_peat-dredge_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-bank_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-bank_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-blister_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-blister_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-bulge_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 153,
+        "commits": 1,
+        "lines": 51,
         "path": "projects/tallow-fen/records/concept_rust-boil-bulge_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-cyst_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-cyst_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-flats_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-flats_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-i2iA_d70_s12000.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-mudline_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_rust-boil-mudline_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-profile_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-profile_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-rim_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-rim_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-shore_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-shore_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-strain_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-strain_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-taut_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil-taut_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2a2_d70_s13100.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2a2_d70_s13101.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2a2_d70_s13102.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2a2_d75_s13100.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2a2_d75_s13101.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2a2_d75_s13102.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2c2_d70_s13110.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2c2_d70_s13111.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2c2_d70_s13112.json"
       },
       {
-        "commits": 4,
-        "lines": 561,
+        "commits": 1,
+        "lines": 185,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2c2_d75_s13110.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_rust-boil-v2c2_d75_s13112.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_rust-boil_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound-mound_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound-mound_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound-prowl_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound-prowl_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound-stand_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound-stand_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 368,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 368,
+        "commits": 1,
+        "lines": 179,
         "path": "projects/tallow-fen/records/concept_tallow-hound_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_wick-brood-bound_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_wick-brood-bound_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-clot_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-clot_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 150,
+        "commits": 1,
+        "lines": 50,
         "path": "projects/tallow-fen/records/concept_wick-brood-drag_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-drag_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-front_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_wick-brood-front_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-gloam_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-gloam_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-heap_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-heap_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-near_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-near_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-ooze_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_wick-brood-ooze_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-pour_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-pour_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_wick-brood-rest_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_wick-brood-rest_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-settle_v0.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood-settle_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-shallows_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-shallows_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_wick-brood-side_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 138,
+        "commits": 1,
+        "lines": 46,
         "path": "projects/tallow-fen/records/concept_wick-brood-side_v1.json"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 1,
+        "lines": 49,
         "path": "projects/tallow-fen/records/concept_wick-brood-wide_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_wick-brood-wide_v1.json"
       },
       {
-        "commits": 4,
-        "lines": 552,
+        "commits": 1,
+        "lines": 182,
         "path": "projects/tallow-fen/records/concept_wick-brood_v0.json"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 48,
         "path": "projects/tallow-fen/records/concept_wick-brood_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_cart-wheel-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_cart-wheel-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_cart-wheel-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_cart-wheel-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_cart-wheel_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_cart-wheel_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_clay-pot-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_clay-pot-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_clay-pot-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_clay-pot-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_clay-pot_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_clay-pot_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_firewood-bundle-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_firewood-bundle-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_firewood-bundle-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_firewood-bundle-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_firewood-bundle_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_firewood-bundle_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_hand-axe-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_hand-axe-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_hand-axe-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_hand-axe-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_hand-axe_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_hand-axe_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 210,
+        "commits": 1,
+        "lines": 105,
         "path": "projects/tallow-fen/records/obj_hanging-lantern_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 210,
+        "commits": 1,
+        "lines": 105,
         "path": "projects/tallow-fen/records/obj_hanging-lantern_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_iron-kettle-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_iron-kettle-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_iron-kettle-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_iron-kettle-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_iron-kettle_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_iron-kettle_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_leather-boots-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_leather-boots-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_leather-boots-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_leather-boots-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_leather-boots_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_leather-boots_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rope-coil-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rope-coil-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_rope-coil-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_rope-coil-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rope-coil_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rope-coil_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rowing-boat-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rowing-boat-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_rowing-boat-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_rowing-boat-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rowing-boat_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_rowing-boat_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_stone-well-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_stone-well-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_stone-well-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_stone-well-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_stone-well_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_stone-well_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_tree-stump-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_tree-stump-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_tree-stump-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_tree-stump-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_tree-stump_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_tree-stump_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-barrel-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-barrel-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_wooden-barrel-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_wooden-barrel-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-barrel_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-barrel_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-chair-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-chair-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_wooden-chair-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_wooden-chair-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-chair_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-chair_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-fence-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_wooden-fence-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_wooden-fence-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_wooden-fence-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 210,
+        "commits": 1,
+        "lines": 105,
         "path": "projects/tallow-fen/records/obj_wooden-fence_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 210,
+        "commits": 1,
+        "lines": 105,
         "path": "projects/tallow-fen/records/obj_wooden-fence_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_woven-basket-b_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_woven-basket-b_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_woven-basket-c_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 1,
+        "lines": 106,
         "path": "projects/tallow-fen/records/obj_woven-basket-c_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_woven-basket_v0.json"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "projects/tallow-fen/records/obj_woven-basket_v1.json"
       },
       {
-        "commits": 2,
-        "lines": 78,
+        "commits": 1,
+        "lines": 39,
         "path": "projects/tallow-fen/rubric.json"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 1,
+        "lines": 21,
         "path": "projects/tallow-fen/terminology.json"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/tallow-fen/training/manifests/tm-20260609-201701-baf6.json"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/tallow-fen/training/manifests/tm-20260610-030408-4bb6.json"
       },
       {
-        "commits": 3,
-        "lines": 90,
+        "commits": 1,
+        "lines": 30,
         "path": "projects/tallow-fen/training/manifests/tm-20260617-132040-be3a.json"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 1,
+        "lines": 21,
         "path": "projects/tallow-fen/training/profiles/tallow-fen-style-lora.json"
       },
       {
-        "commits": 2,
-        "lines": 122,
+        "commits": 1,
+        "lines": 61,
         "path": "projects/tallow-fen/workflows/profiles/creature-portrait-set.json"
       },
       {
-        "commits": 2,
-        "lines": 116,
-        "path": "projects/tallow-fen/workflows/profiles/silhouette-exploration.json"
-      },
-      {
         "commits": 1,
-        "lines": 38,
-        "path": "runtime/comfyui/txt2img-qwen.json"
+        "lines": 58,
+        "path": "projects/tallow-fen/workflows/profiles/silhouette-exploration.json"
       },
       {
         "commits": 1,
@@ -7020,8 +7103,8 @@
         "path": "schemas/generated-record.schema.json"
       },
       {
-        "commits": 1,
-        "lines": 71,
+        "commits": 2,
+        "lines": 100,
         "path": "scripts/_batch_cut.py"
       },
       {
@@ -7030,8 +7113,8 @@
         "path": "scripts/_resume.js"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 2,
+        "lines": 103,
         "path": "scripts/_seam_cutout.py"
       },
       {
@@ -7046,12 +7129,22 @@
       },
       {
         "commits": 1,
-        "lines": 3,
-        "path": "scripts/brief-compile.js"
+        "lines": 104,
+        "path": "scripts/batch-generate.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "scripts/batch-sheet.js"
       },
       {
         "commits": 1,
         "lines": 3,
+        "path": "scripts/brief-compile.js"
+      },
+      {
+        "commits": 2,
+        "lines": 12,
         "path": "scripts/brief-show.js"
       },
       {
@@ -7065,13 +7158,13 @@
         "path": "scripts/bulk-curate-waves11-18.js"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 28,
         "path": "scripts/canon-bind.js"
       },
       {
-        "commits": 2,
-        "lines": 47,
+        "commits": 3,
+        "lines": 50,
         "path": "scripts/canon-build.js"
       },
       {
@@ -7105,8 +7198,8 @@
         "path": "scripts/card.js"
       },
       {
-        "commits": 1,
-        "lines": 61,
+        "commits": 2,
+        "lines": 66,
         "path": "scripts/checkpoint-eval.js"
       },
       {
@@ -7115,8 +7208,8 @@
         "path": "scripts/checkpoint-eval/README.md"
       },
       {
-        "commits": 1,
-        "lines": 2535,
+        "commits": 3,
+        "lines": 2846,
         "path": "scripts/checkpoint-eval/checkpoint_eval.py"
       },
       {
@@ -7175,8 +7268,8 @@
         "path": "scripts/colab/lane1_jobs_from_canon.py"
       },
       {
-        "commits": 3,
-        "lines": 2670,
+        "commits": 4,
+        "lines": 2706,
         "path": "scripts/colab/lane1_render.py"
       },
       {
@@ -7230,8 +7323,8 @@
         "path": "scripts/colab/lane3_bundle_now.py"
       },
       {
-        "commits": 8,
-        "lines": 3578,
+        "commits": 9,
+        "lines": 3579,
         "path": "scripts/colab/lane3_rung.py"
       },
       {
@@ -7315,8 +7408,13 @@
         "path": "scripts/compare.js"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 1,
+        "lines": 13,
+        "path": "scripts/critique-show.js"
+      },
+      {
+        "commits": 3,
+        "lines": 70,
         "path": "scripts/critique.js"
       },
       {
@@ -7330,8 +7428,8 @@
         "path": "scripts/curate.js"
       },
       {
-        "commits": 3,
-        "lines": 237,
+        "commits": 4,
+        "lines": 260,
         "path": "scripts/doctor.js"
       },
       {
@@ -7340,8 +7438,8 @@
         "path": "scripts/eligibility.js"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 3,
+        "lines": 21,
         "path": "scripts/eval-pack.js"
       },
       {
@@ -7355,23 +7453,23 @@
         "path": "scripts/export.js"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 3,
+        "lines": 140,
         "path": "scripts/generate-controlnet.js"
       },
       {
         "commits": 3,
-        "lines": 85,
+        "lines": 145,
         "path": "scripts/generate-identity.js"
       },
       {
-        "commits": 2,
-        "lines": 67,
+        "commits": 3,
+        "lines": 134,
         "path": "scripts/generate-ipadapter.js"
       },
       {
-        "commits": 7,
-        "lines": 469,
+        "commits": 5,
+        "lines": 127,
         "path": "scripts/generate.js"
       },
       {
@@ -7385,8 +7483,8 @@
         "path": "scripts/ingest.js"
       },
       {
-        "commits": 3,
-        "lines": 96,
+        "commits": 4,
+        "lines": 134,
         "path": "scripts/init.js"
       },
       {
@@ -7400,24 +7498,34 @@
         "path": "scripts/measure_image.py"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 26,
         "path": "scripts/migrate-records.js"
       },
       {
-        "commits": 2,
-        "lines": 7,
+        "commits": 3,
+        "lines": 22,
         "path": "scripts/painterly-test.js"
       },
       {
-        "commits": 1,
-        "lines": 10,
+        "commits": 2,
+        "lines": 45,
         "path": "scripts/painterly.js"
       },
       {
-        "commits": 5,
-        "lines": 503,
+        "commits": 4,
+        "lines": 411,
         "path": "scripts/qwen_generate.py"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "scripts/refine.js"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "scripts/reingest-selected.js"
       },
       {
         "commits": 1,
@@ -7425,9 +7533,14 @@
         "path": "scripts/reingest.js"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 33,
         "path": "scripts/run-generate.js"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "scripts/select.js"
       },
       {
         "commits": 1,
@@ -7470,24 +7583,44 @@
         "path": "scripts/workflow-list.js"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 12,
         "path": "scripts/workflow-show.js"
       },
       {
-        "commits": 4,
-        "lines": 27,
+        "commits": 5,
+        "lines": 32,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 8261,
+        "commits": 6,
+        "lines": 8397,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 3,
+        "lines": 15,
         "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "site/public/favicon.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "site/src/components/Search.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "site/src/components/SiteTitle.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "site/src/content/docs/handbook/architecture.md"
       },
       {
         "commits": 2,
@@ -7495,13 +7628,13 @@
         "path": "site/src/content/docs/handbook/asset-lane.md"
       },
       {
-        "commits": 1,
-        "lines": 58,
+        "commits": 2,
+        "lines": 66,
         "path": "site/src/content/docs/handbook/case-study-rustline.md"
       },
       {
-        "commits": 1,
-        "lines": 51,
+        "commits": 2,
+        "lines": 59,
         "path": "site/src/content/docs/handbook/case-study-tallow-fen.md"
       },
       {
@@ -7510,8 +7643,23 @@
         "path": "site/src/content/docs/handbook/colab-lanes.md"
       },
       {
-        "commits": 5,
-        "lines": 216,
+        "commits": 1,
+        "lines": 2,
+        "path": "site/src/content/docs/handbook/dataset-workflow.md"
+      },
+      {
+        "commits": 1,
+        "lines": 28,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "site/src/content/docs/handbook/index.md"
+      },
+      {
+        "commits": 7,
+        "lines": 220,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
@@ -7521,12 +7669,37 @@
       },
       {
         "commits": 1,
-        "lines": 90,
-        "path": "site/src/pages/index.astro"
+        "lines": 2,
+        "path": "site/src/content/docs/handbook/security.md"
       },
       {
         "commits": 1,
-        "lines": 1380,
+        "lines": 52,
+        "path": "site/src/layouts/SiteLayout.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "site/src/pages/404.astro"
+      },
+      {
+        "commits": 2,
+        "lines": 142,
+        "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 2,
+        "lines": 7,
+        "path": "site/src/site-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 133,
+        "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 3,
+        "lines": 1571,
         "path": "tests/checkpoint_eval/test_checkpoint_eval.py"
       },
       {
@@ -7543,6 +7716,11 @@
         "commits": 1,
         "lines": 30,
         "path": "tests/cli-scripts/checkpoint-eval.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 224,
+        "path": "tests/cli-scripts/cli-hardening.test.js"
       },
       {
         "commits": 1,
@@ -7745,13 +7923,13 @@
         "path": "tests/colab/test_lane1_jobs_from_canon.py"
       },
       {
-        "commits": 2,
-        "lines": 1899,
+        "commits": 3,
+        "lines": 1965,
         "path": "tests/colab/test_lane1_render.py"
       },
       {
-        "commits": 16,
-        "lines": 10044,
+        "commits": 17,
+        "lines": 10087,
         "path": "tests/colab/test_lane3_gpu_rung.py"
       },
       {
@@ -7813,6 +7991,11 @@
         "commits": 5,
         "lines": 1952,
         "path": "tests/colab/test_usage_retry.py"
+      },
+      {
+        "commits": 2,
+        "lines": 402,
+        "path": "tests/fuzz/fuzz.test.js"
       },
       {
         "commits": 2,
@@ -7885,8 +8068,8 @@
         "path": "tests/lib-canon/eligibility-pass-count-guard.test.js"
       },
       {
-        "commits": 1,
-        "lines": 197,
+        "commits": 2,
+        "lines": 245,
         "path": "tests/lib-canon/freeze-gate-broken-config-warns.test.js"
       },
       {
@@ -7926,6 +8109,11 @@
       },
       {
         "commits": 1,
+        "lines": 237,
+        "path": "tests/lib-dataset/holdout-and-eval-isolation.test.js"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "tests/lib-dataset/humanization.test.js"
       },
@@ -7960,8 +8148,8 @@
         "path": "tests/lib-dataset/missing-records-ledger.test.js"
       },
       {
-        "commits": 2,
-        "lines": 357,
+        "commits": 3,
+        "lines": 456,
         "path": "tests/lib-dataset/subject-family-resolution.test.js"
       },
       {
@@ -7985,9 +8173,19 @@
         "path": "tests/lib-freeze/freeze-stamp.test.js"
       },
       {
+        "commits": 1,
+        "lines": 367,
+        "path": "tests/lib-pipeline/brief-selections-diffusers-coverage.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "tests/lib-pipeline/comfyui-schema-drift.test.js"
+      },
+      {
         "commits": 2,
-        "lines": 155,
-        "path": "tests/lib-pipeline/comfyui-workflows.test.js"
+        "lines": 364,
+        "path": "tests/lib-pipeline/gg8-hardening.test.js"
       },
       {
         "commits": 2,
@@ -8008,6 +8206,11 @@
         "commits": 2,
         "lines": 920,
         "path": "tests/lib-pipeline/provenance-chain.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 342,
+        "path": "tests/lib-pipeline/provenance-integrity-hardening.test.js"
       },
       {
         "commits": 1,
@@ -8040,8 +8243,8 @@
         "path": "tests/lib-runtime/b03-reingest-provenance-checkpoint.test.js"
       },
       {
-        "commits": 1,
-        "lines": 144,
+        "commits": 2,
+        "lines": 152,
         "path": "tests/lib-runtime/b04-comfy-health-reason.test.js"
       },
       {
@@ -8066,7 +8269,12 @@
       },
       {
         "commits": 1,
-        "lines": 204,
+        "lines": 165,
+        "path": "tests/lib-runtime/comfyui-loopback-security.test.js"
+      },
+      {
+        "commits": 2,
+        "lines": 218,
         "path": "tests/lib-runtime/comfyui-resilience.test.js"
       },
       {
@@ -8095,9 +8303,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-05T18:23:41.800Z",
+  "generatedAt": "2027-01-02T13:54:45.893Z",
   "generatedFrom": {
-    "commit": "4b53b1286825ca65ce4ad405150eb6fe3be79ced"
+    "commit": "c0c23692fdebae70122342c3e3f07523deef6919"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -8138,13 +8346,6 @@
     },
     {
       "a": "README.es.md",
-      "b": "README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "README.es.md",
       "b": "README.pt-BR.md",
       "either": 7,
       "shared": 7,
@@ -8159,17 +8360,10 @@
     },
     {
       "a": "README.es.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.es.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 9,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.555556
     },
     {
       "a": "README.fr.md",
@@ -8194,13 +8388,6 @@
     },
     {
       "a": "README.fr.md",
-      "b": "README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "README.fr.md",
       "b": "README.pt-BR.md",
       "either": 7,
       "shared": 7,
@@ -8215,17 +8402,10 @@
     },
     {
       "a": "README.fr.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.fr.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 9,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.555556
     },
     {
       "a": "README.hi.md",
@@ -8243,13 +8423,6 @@
     },
     {
       "a": "README.hi.md",
-      "b": "README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "README.hi.md",
       "b": "README.pt-BR.md",
       "either": 7,
       "shared": 7,
@@ -8264,17 +8437,10 @@
     },
     {
       "a": "README.hi.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.hi.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 9,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.555556
     },
     {
       "a": "README.it.md",
@@ -8285,13 +8451,6 @@
     },
     {
       "a": "README.it.md",
-      "b": "README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "README.it.md",
       "b": "README.pt-BR.md",
       "either": 7,
       "shared": 7,
@@ -8306,24 +8465,10 @@
     },
     {
       "a": "README.it.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.it.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 9,
       "shared": 5,
-      "strength": 0.714286
-    },
-    {
-      "a": "README.ja.md",
-      "b": "README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "strength": 0.555556
     },
     {
       "a": "README.ja.md",
@@ -8341,31 +8486,10 @@
     },
     {
       "a": "README.ja.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.ja.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 9,
       "shared": 5,
-      "strength": 0.714286
-    },
-    {
-      "a": "README.md",
-      "b": "README.pt-BR.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "README.md",
-      "b": "README.zh.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "strength": 0.555556
     },
     {
       "a": "README.pt-BR.md",
@@ -8376,94 +8500,101 @@
     },
     {
       "a": "README.pt-BR.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.pt-BR.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
-    },
-    {
-      "a": "README.zh.md",
-      "b": "package.json",
       "either": 9,
-      "shared": 6,
-      "strength": 0.666667
+      "shared": 5,
+      "strength": 0.555556
     },
     {
       "a": "README.zh.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 9,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.555556
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
+    },
+    {
+      "a": "docs/asset-lane-design.md",
+      "b": "lib/asset-ingest.js",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "docs/asset-lane-design.md",
+      "b": "lib/asset-source.js",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "lib/asset-ingest.js",
+      "b": "lib/asset-source.js",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "lib/export.js",
+      "b": "lib/training-packages.js",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
     },
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 12,
-      "shared": 7,
-      "strength": 0.583333
-    },
-    {
-      "a": "package.json",
-      "b": "site/src/content/docs/handbook/reference.md",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "either": 18,
+      "shared": 10,
+      "strength": 0.555556
     },
     {
       "a": "scripts/colab/README.md",
       "b": "tests/colab/test_lane3_gpu_rung.py",
-      "either": 17,
+      "either": 18,
       "shared": 9,
-      "strength": 0.529412
+      "strength": 0.5
     },
     {
       "a": "scripts/colab/REAL_SERVICE_ASSUMPTIONS.md",
@@ -8524,15 +8655,15 @@
     {
       "a": "scripts/colab/colab_window.sh",
       "b": "tests/colab/test_lane3_gpu_rung.py",
-      "either": 25,
+      "either": 26,
       "shared": 14,
-      "strength": 0.56
+      "strength": 0.538462
     },
     {
       "a": "scripts/colab/lane3_rung.py",
-      "b": "scripts/colab/remote_runner.py",
-      "either": 8,
-      "shared": 4,
+      "b": "tests/colab/test_lane3_gpu_rung.py",
+      "either": 16,
+      "shared": 8,
       "strength": 0.5
     },
     {
@@ -8566,9 +8697,9 @@
     {
       "a": "scripts/colab/launch_lane1_stub.sh",
       "b": "tests/colab/test_lane3_gpu_rung.py",
-      "either": 27,
+      "either": 28,
       "shared": 14,
-      "strength": 0.518519
+      "strength": 0.5
     },
     {
       "a": "scripts/colab/launch_lane3_stub.sh",
@@ -8580,9 +8711,9 @@
     {
       "a": "scripts/colab/launch_lane3_stub.sh",
       "b": "tests/colab/test_lane3_gpu_rung.py",
-      "either": 28,
+      "either": 29,
       "shared": 15,
-      "strength": 0.535714
+      "strength": 0.517241
     },
     {
       "a": "tests/colab/test_gpu_rate_gate.py",
@@ -8609,16 +8740,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-01T06:43:33-05:00",
-    "inScopeFiles": 2452,
+    "headDate": "2027-01-02T04:37:23-05:00",
+    "inScopeFiles": 2465,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 146,
+    "qualifyingCommits": 136,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-04T11:43:33.000Z",
+    "since": "2026-07-06T09:37:23.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

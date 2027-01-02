@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enableDebug, handleCliError, inputError } from '../lib/errors.js';
-import { setLogLevel } from '../lib/log.js';
+import { getLogLevel, installQuietConsoleFilter, setLogLevel, verbose } from '../lib/log.js';
 import { findClosest } from '../lib/args.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -971,6 +971,20 @@ function installProcessHandlers() {
   });
 }
 
+async function runScript(modulePath, commandLabel, commandArgs) {
+  const wantsJson = commandArgs.includes('--json');
+  const restoreQuiet = getLogLevel() === 'quiet' && !wantsJson
+    ? installQuietConsoleFilter()
+    : null;
+  verbose('cli', `dispatching ${commandLabel}${commandArgs.length ? ' ' + commandArgs.join(' ') : ''}`);
+  try {
+    const mod = await import(modulePath);
+    await mod.run(commandArgs);
+  } finally {
+    if (restoreQuiet) restoreQuiet();
+  }
+}
+
 async function main() {
   installProcessHandlers();
 
@@ -1011,8 +1025,7 @@ async function main() {
       commandArgs = args.slice(2);
       const twoWordKey = `${head} ${args[1]}`;
       if (argvHasHelp(commandArgs) && printCommandHelp(twoWordKey)) return;
-      const mod = await import(table[args[1]]);
-      await mod.run(commandArgs);
+      await runScript(table[args[1]], twoWordKey, commandArgs);
       return;
     }
   }
@@ -1047,29 +1060,25 @@ async function main() {
     if (args[1] && CRITIQUE_COMMANDS[args[1]]) {
       commandArgs = args.slice(2);
       if (argvHasHelp(commandArgs) && printCommandHelp(`critique ${args[1]}`)) return;
-      const mod = await import(CRITIQUE_COMMANDS[args[1]]);
-      await mod.run(commandArgs);
+      await runScript(CRITIQUE_COMMANDS[args[1]], `critique ${args[1]}`, commandArgs);
       return;
     }
     if (argvHasHelp(commandArgs) && printCommandHelp('critique')) return;
-    const mod = await import('../scripts/critique.js');
-    await mod.run(commandArgs);
+    await runScript('../scripts/critique.js', 'critique', commandArgs);
     return;
   }
 
   // "refine" — single command
   if (command === 'refine') {
     if (argvHasHelp(commandArgs) && printCommandHelp('refine')) return;
-    const mod = await import('../scripts/refine.js');
-    await mod.run(commandArgs);
+    await runScript('../scripts/refine.js', 'refine', commandArgs);
     return;
   }
 
   // "select" — single command
   if (command === 'select') {
     if (argvHasHelp(commandArgs) && printCommandHelp('select')) return;
-    const mod = await import('../scripts/select.js');
-    await mod.run(commandArgs);
+    await runScript('../scripts/select.js', 'select', commandArgs);
     return;
   }
 
@@ -1085,8 +1094,7 @@ async function main() {
   // Per-command --help for one-word commands
   if (argvHasHelp(commandArgs) && printCommandHelp(command)) return;
 
-  const mod = await import(modulePath);
-  await mod.run(commandArgs);
+  await runScript(modulePath, command, commandArgs);
 }
 
 main().catch(handleCliError);
