@@ -17,9 +17,10 @@
 
 import { readdir, readFile, writeFile, access } from 'node:fs/promises';
 import { join, basename } from 'node:path';
-import { getProjectName } from '../lib/args.js';
+import { parseArgs, getProjectName } from '../lib/args.js';
 import { getProjectRoot } from '../lib/paths.js';
 import { handleCliError } from '../lib/errors.js';
+import { info, setLogLevel } from '../lib/log.js';
 
 async function fileExists(p) {
   try { await access(p); return true; } catch { return false; }
@@ -93,15 +94,28 @@ async function migrateRecord(filePath, GAME_ROOT, DRY_RUN) {
 }
 
 export async function run(argv = process.argv.slice(2)) {
+  const { flags } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      'dry-run': { type: 'boolean' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   const projectName = getProjectName(argv);
   const GAME_ROOT = getProjectRoot(projectName);
   const RECORDS_DIR = join(GAME_ROOT, 'records');
-  const DRY_RUN = argv.includes('--dry-run');
+  const DRY_RUN = flags['dry-run'] === true;
 
-  console.log(DRY_RUN ? '=== DRY RUN ===' : '=== APPLYING MIGRATION ===');
+  info(DRY_RUN ? '=== DRY RUN ===' : '=== APPLYING MIGRATION ===');
 
   const files = (await readdir(RECORDS_DIR)).filter(f => f.endsWith('.json'));
-  console.log(`Found ${files.length} record files\n`);
+  info(`Found ${files.length} record files\n`);
 
   const results = { skipped: 0, migrated: 0, pathFixed: 0, identity: 0, errors: 0 };
 

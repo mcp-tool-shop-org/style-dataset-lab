@@ -28,21 +28,35 @@ Requires Node.js 20+. ComfyUI is only needed for changes that touch the generati
 Every change ships with tests. For bug fixes, add a regression test that would have failed before the fix.
 
 ```bash
-# Run the full suite
+# Run the full JavaScript test suite
 npm test
 
-# Run a single file
+# Run the JS suite with c8 coverage (>= 90% lib/ line coverage gate)
+npm run coverage
+
+# Run a single JS test file
 node --test tests/path/to/file.test.js
+
+# Run Python evaluation & Colab kit tests (CPU-only, >= 90% coverage gate)
+CUDA_VISIBLE_DEVICES="" pytest tests/colab tests/checkpoint_eval \
+  --cov=scripts/colab --cov=scripts/checkpoint-eval --cov-fail-under=90
+
+# Check dependency audits and Atlas structural map
+npm audit --audit-level=high
+npm audit --audit-level=high --prefix site
+npm_config_ignore_scripts=true npx --yes @dogfood-lab/atlas@1.28.0 check
 ```
 
-CI runs the same suite on Node 20 and Node 22 (see `.github/workflows/ci.yml`).
+CI runs Node 20, 22, and 24 plus Python 3.12, 3.13, and 3.14 (see `.github/workflows/ci.yml` and `AGENTS.md`).
 
 ## PR checklist
 
 Before opening a PR:
 
-- [ ] `npm test` passes locally
+- [ ] `npm run coverage` passes locally (`>= 90%` line coverage on `lib/`)
 - [ ] `npm run verify` passes locally
+- [ ] `CUDA_VISIBLE_DEVICES="" pytest tests/colab tests/checkpoint_eval` passes if Python scripts were touched
+- [ ] `npm audit --audit-level=high` (root and `site/`) and `atlas check` pass
 - [ ] New features have test coverage
 - [ ] `CHANGELOG.md` has an entry under `## [Unreleased]`
 - [ ] If you touched `package.json`, you regenerated `package-lock.json` (`npm install --package-lock-only`)

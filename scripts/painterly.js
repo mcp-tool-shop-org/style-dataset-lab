@@ -18,10 +18,11 @@
 import { writeFile, mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { existsSync } from "node:fs";
-import { getProjectName, parseNumberFlag } from "../lib/args.js";
+import { parseArgs, getProjectName, parseNumberFlag } from "../lib/args.js";
 import { getProjectRoot, resolveSafeProjectPath } from "../lib/paths.js";
 import { runtimeError, handleCliError } from "../lib/errors.js";
 import { comfyHealth, submitAndWait, downloadImage, uploadImage } from "../lib/comfyui.js";
+import { setLogLevel } from "../lib/log.js";
 
 // ── Config ──
 
@@ -144,22 +145,30 @@ function buildImg2ImgWorkflow(imagePath, seed) {
 }
 
 export async function run(argv = process.argv.slice(2)) {
+  const { flags } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      source: { type: 'string' },
+      limit: { type: 'string' },
+      offset: { type: 'string' },
+      'dry-run': { type: 'boolean' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   const projectName = getProjectName(argv);
   const GAME_ROOT = getProjectRoot(projectName);
   const COMFY_URL = process.env.COMFY_URL || "http://127.0.0.1:8188";
 
-  const dryRun = argv.includes("--dry-run");
-
-  // Parse args
-  let sourceDir = "outputs/approved";
-  let limit = 100;
-  let offset = 0;
-
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--source" && argv[i + 1]) sourceDir = argv[++i];
-    else if (argv[i] === "--limit" && argv[i + 1]) limit = parseNumberFlag('limit', argv[++i], { int: true, min: 1 });
-    else if (argv[i] === "--offset" && argv[i + 1]) offset = parseNumberFlag('offset', argv[++i], { int: true, min: 0 });
-  }
+  const dryRun = flags['dry-run'] === true;
+  const sourceDir = flags.source ?? "outputs/approved";
+  const limit = flags.limit !== undefined ? parseNumberFlag('limit', flags.limit, { int: true, min: 1 }) : 100;
+  const offset = flags.offset !== undefined ? parseNumberFlag('offset', flags.offset, { int: true, min: 0 }) : 0;
 
   const fullSourceDir = resolveSafeProjectPath(GAME_ROOT, sourceDir, { flagName: 'source' });
   const outDir = join(GAME_ROOT, "outputs/painterly");

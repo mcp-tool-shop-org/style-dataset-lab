@@ -14,13 +14,14 @@
 
 import { writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { getProjectName, parseNumberFlag, takeFlagValue } from "../lib/args.js";
+import { parseArgs, getProjectName, parseNumberFlag } from "../lib/args.js";
 import { getProjectRoot, resolveSafeProjectPath } from "../lib/paths.js";
 import { readJsonFile } from "../lib/config.js";
 import { inputError, runtimeError, handleCliError } from "../lib/errors.js";
 import { comfyHealth, submitAndWait, downloadImage, uploadImage } from "../lib/comfyui.js";
 import { assertNotFrozenBySubject } from "../lib/freeze-gate.js";
 import { isResumable, logResumedSkip } from "./_resume.js";
+import { setLogLevel } from "../lib/log.js";
 
 const DEFAULTS = {
   checkpoint: "dreamshaperXL_v21TurboDPMSDE.safetensors",
@@ -34,32 +35,46 @@ const DEFAULTS = {
   base_seed: 27100,
 };
 
-// H4: takeFlagValue() (lib/args.js) recognizes BOTH `--flag value` and
-// `--flag=value`. The prior `argv.indexOf(flag)`-based get() only matched a
-// token EXACTLY equal to e.g. "--weight" — false for the single token
-// "--weight=1.1" — so the equals form silently fell back to the default
-// with no error and no warning.
 function parseLocalArgs(argv) {
-  const get = (flagName, def) => {
-    const v = takeFlagValue(argv, flagName);
-    return v === undefined ? def : v;
-  };
+  const { flags } = parseArgs(argv, {
+    flags: {
+      project: { type: 'string' },
+      game: { type: 'string' },
+      subject: { type: 'string' },
+      guide: { type: 'string' },
+      prompt: { type: 'string' },
+      'prompt-file': { type: 'string' },
+      negative: { type: 'string' },
+      seeds: { type: 'string' },
+      weight: { type: 'string' },
+      'guidance-end': { type: 'string' },
+      model: { type: 'string' },
+      reason: { type: 'string' },
+      'dry-run': { type: 'boolean' },
+      resume: { type: 'boolean' },
+      'i-know': { type: 'boolean' },
+      quiet: { type: 'boolean', alias: 'q' },
+      verbose: { type: 'boolean', alias: 'v' },
+    },
+    deprecated: { game: 'project' },
+  });
+  if (flags.quiet) setLogLevel('quiet');
+  else if (flags.verbose) setLogLevel('verbose');
+
   return {
-    subject: get("subject", "unknown"),
-    guidePath: get("guide", null),
-    prompt: get("prompt", null),
-    promptFile: get("prompt-file", null),
-    negative: get("negative", null),
-    seeds: parseNumberFlag('seeds', get("seeds", "4"), { int: true, min: 1 }),
-    weight: parseNumberFlag('weight', get("weight", "0.70"), { min: 0, max: 2 }),
-    guidanceEnd: parseNumberFlag('guidance-end', get("guidance-end", "0.65"), { min: 0, max: 1 }),
-    controlModel: get("model", "controlnet-canny-sdxl-1.0.safetensors"),
-    dryRun: argv.includes("--dry-run"),
-    // H5: skip a seed slot whose output image already exists. This script
-    // (unlike generate.js / generate-identity.js) never writes a
-    // records/<id>.json — only the output PNG — so resumability here is
-    // image-existence only; see scripts/_resume.js's requireRecord doc.
-    resume: argv.includes("--resume"),
+    subject: flags.subject ?? "unknown",
+    guidePath: flags.guide ?? null,
+    prompt: flags.prompt ?? null,
+    promptFile: flags['prompt-file'] ?? null,
+    negative: flags.negative ?? null,
+    seeds: parseNumberFlag('seeds', flags.seeds ?? "4", { int: true, min: 1 }),
+    weight: parseNumberFlag('weight', flags.weight ?? "0.70", { min: 0, max: 2 }),
+    guidanceEnd: parseNumberFlag('guidance-end', flags['guidance-end'] ?? "0.65", { min: 0, max: 1 }),
+    controlModel: flags.model ?? "controlnet-canny-sdxl-1.0.safetensors",
+    dryRun: flags['dry-run'] === true,
+    resume: flags.resume === true,
+    iKnow: flags['i-know'] === true,
+    bypassReason: flags.reason ?? null,
   };
 }
 
@@ -186,11 +201,10 @@ export async function run(argv = process.argv.slice(2)) {
 
   // Freeze gate (advisory): refuse if the subject's canon entry is frozen.
   // Supports --i-know + --reason bypass for soft-advisory entries.
-  const bypassReason = takeFlagValue(argv, 'reason') ?? null;
   await assertNotFrozenBySubject(GAME_ROOT, opts.subject, {
     action: 'generate:controlnet',
-    allowSoftAdvisoryBypass: argv.includes('--i-know'),
-    bypassReason,
+    allowSoftAdvisoryBypass: opts.iKnow,
+    bypassReason: opts.bypassReason,
     by: 'mike',
   });
 

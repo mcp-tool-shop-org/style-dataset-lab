@@ -1179,6 +1179,71 @@ def _resolve_hf_revision(
     return rev
 
 
+DEFAULT_CSD_REVISION = "5bc26a6fb0487f3f00a2a7313135103a005b1b67"
+DREAMSIM_PINNED_VERSION = "0.2.1"
+
+
+def resolve_model_provenance(
+    model_revisions: dict[str, str] | None = None,
+    *,
+    csd_sha256: str | None = None,
+    require_pinned_models: bool = False,
+) -> dict[str, Any]:
+    """Validate and resolve HF commit SHA pins and weight integrity settings for all eval models."""
+    revs = model_revisions or {}
+    csd_rev = _resolve_hf_revision(
+        "tomg-group-umd/CSD-ViT-L",
+        revs.get("tomg-group-umd/CSD-ViT-L", DEFAULT_CSD_REVISION),
+        env_var="SDLAB_CSD_REVISION",
+        require_pinned=True,
+    )
+    clip_rev = _resolve_hf_revision(
+        "openai/clip-vit-base-patch32",
+        revs.get("openai/clip-vit-base-patch32"),
+        env_var="SDLAB_CLIP_REVISION",
+        require_pinned=require_pinned_models,
+    )
+    dino_rev = _resolve_hf_revision(
+        "facebook/dinov2-base",
+        revs.get("facebook/dinov2-base"),
+        env_var="SDLAB_DINO_REVISION",
+        require_pinned=require_pinned_models,
+    )
+    raw_csd_sha = csd_sha256 or os.environ.get("SDLAB_CSD_SHA256") or None
+    norm_csd_sha: str | None = None
+    if raw_csd_sha is not None and str(raw_csd_sha).strip():
+        candidate = str(raw_csd_sha).strip().lower().removeprefix("sha256:")
+        if not HEX_SHA256_RE.fullmatch(candidate):
+            raise CheckpointEvalRefusal(
+                "CHECKPOINT_SHA_MISMATCH",
+                f"--csd-sha256 value {raw_csd_sha!r} is not a 64-hex SHA-256 digest",
+            )
+        norm_csd_sha = candidate
+    return {
+        "require_pinned_models": bool(require_pinned_models),
+        "models": {
+            "tomg-group-umd/CSD-ViT-L": {
+                "revision": csd_rev,
+                "pinned": bool(csd_rev),
+                "expected_sha256": norm_csd_sha,
+            },
+            "openai/clip-vit-base-patch32": {
+                "revision": clip_rev,
+                "pinned": bool(clip_rev),
+            },
+            "facebook/dinov2-base": {
+                "revision": dino_rev,
+                "pinned": bool(dino_rev),
+            },
+            "ssundaram21/dreamsim": {
+                "variant": "open_clip_vitb32",
+                "package_version": DREAMSIM_PINNED_VERSION,
+                "weights_only": True,
+            },
+        },
+    }
+
+
 def _build_csd_vit_large(checkpoint_path: str | Path, *, expected_sha256: str | None = None) -> Any:  # pragma: no cover
     """Construct CSD_CLIP ViT-L/14 architecture and load `tomg-group-umd/CSD-ViT-L` weights on CPU."""
     import torch
@@ -1280,6 +1345,7 @@ class RealEmbedder:  # pragma: no cover
         batch_size: int = 16,
         model_revisions: dict[str, str] | None = None,
         csd_sha256: str | None = None,
+        require_pinned_models: bool = False,
     ) -> None:
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
         import numpy as np  # type: ignore
@@ -1301,22 +1367,24 @@ class RealEmbedder:  # pragma: no cover
         self.device_mode = device.lower()
         self.batch_size = batch_size
 
-        revs = model_revisions or {}
+        self.model_provenance = resolve_model_provenance(
+            model_revisions,
+            csd_sha256=csd_sha256,
+            require_pinned_models=require_pinned_models,
+        )
+        models_prov = self.model_provenance["models"]
 
         # 1. CSD-ViT-L
-        csd_rev = _resolve_hf_revision(
-            "tomg-group-umd/CSD-ViT-L",
-            revs.get("tomg-group-umd/CSD-ViT-L", "5bc26a6fb0487f3f00a2a7313135103a005b1b67"),
-            env_var="SDLAB_CSD_REVISION",
-            require_pinned=True,
-        )
+        csd_rev = models_prov["tomg-group-umd/CSD-ViT-L"]["revision"]
         csd_ckpt = hf_hub_download(
             "tomg-group-umd/CSD-ViT-L",
             "pytorch_model.bin",
             revision=csd_rev,
         )
-        expected_csd_sha = csd_sha256 or os.environ.get("SDLAB_CSD_SHA256") or None
-        self.csd_model = _build_csd_vit_large(csd_ckpt, expected_sha256=expected_csd_sha)
+        expected_csd_sha = models_prov["tomg-group-umd/CSD-ViT-L"]["expected_sha256"]
+        actual_csd_sha = _verify_file_sha256(Path(csd_ckpt), expected_csd_sha)
+        models_prov["tomg-group-umd/CSD-ViT-L"]["verified_sha256"] = actual_csd_sha
+        self.csd_model = _build_csd_vit_large(csd_ckpt, expected_sha256=actual_csd_sha)
         self.csd_preprocess = transforms.Compose(
             [
                 transforms.Resize(size=224, interpolation=transforms.InterpolationMode.BICUBIC),
@@ -1327,21 +1395,13 @@ class RealEmbedder:  # pragma: no cover
         )
 
         # 2. Content-only CLIP-T (openai/clip-vit-base-patch32)
-        clip_rev = _resolve_hf_revision(
-            "openai/clip-vit-base-patch32",
-            revs.get("openai/clip-vit-base-patch32"),
-            env_var="SDLAB_CLIP_REVISION",
-        )
+        clip_rev = models_prov["openai/clip-vit-base-patch32"]["revision"]
         clip_kwargs = {"revision": clip_rev} if clip_rev else {}
         self.clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32", **clip_kwargs).to("cpu").eval()
         self.clip_proc = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32", **clip_kwargs)
 
         # 3. DINOv2 (facebook/dinov2-base)
-        dino_rev = _resolve_hf_revision(
-            "facebook/dinov2-base",
-            revs.get("facebook/dinov2-base"),
-            env_var="SDLAB_DINO_REVISION",
-        )
+        dino_rev = models_prov["facebook/dinov2-base"]["revision"]
         dino_kwargs = {"revision": dino_rev} if dino_rev else {}
         self.dino_model = AutoModel.from_pretrained("facebook/dinov2-base", **dino_kwargs).to("cpu").eval()
         self.dino_proc = AutoImageProcessor.from_pretrained("facebook/dinov2-base", **dino_kwargs)
@@ -2325,6 +2385,9 @@ def evaluate_runs(
     corridors_sha: str | None = None,
     embedder: Any | None = None,
     topk: int = 5,
+    model_revisions: dict[str, str] | None = None,
+    csd_sha256: str | None = None,
+    require_pinned_models: bool = False,
 ) -> dict[str, Any]:
     """Run paired checkpoint evaluation for run A (and optional run B) and write outputs to `out_dir`."""
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -2424,7 +2487,41 @@ def evaluate_runs(
         paired_b = pair_run_samples(run_dirs["B"], len(cfg_a["prompts"]), target_steps, run_label="B")
         run_b_fp = compute_run_samples_fingerprint(run_dirs["B"], run_label="B")
 
-    active_embedder = embedder if embedder is not None else RealEmbedder(device=device)
+    if embedder is not None:
+        resolved_provenance = (
+            resolve_model_provenance(
+                model_revisions,
+                csd_sha256=csd_sha256,
+                require_pinned_models=require_pinned_models,
+            )
+            if (model_revisions or csd_sha256 or require_pinned_models)
+            else {
+                "require_pinned_models": False,
+                "models": {
+                    "tomg-group-umd/CSD-ViT-L": {
+                        "revision": DEFAULT_CSD_REVISION,
+                        "pinned": True,
+                        "expected_sha256": None,
+                    },
+                    "openai/clip-vit-base-patch32": {"revision": None, "pinned": False},
+                    "facebook/dinov2-base": {"revision": None, "pinned": False},
+                    "ssundaram21/dreamsim": {
+                        "variant": "open_clip_vitb32",
+                        "package_version": DREAMSIM_PINNED_VERSION,
+                        "weights_only": True,
+                    },
+                },
+            }
+        )
+        active_embedder = embedder
+    else:
+        active_embedder = RealEmbedder(
+            device=device,
+            model_revisions=model_revisions,
+            csd_sha256=csd_sha256,
+            require_pinned_models=require_pinned_models,
+        )
+        resolved_provenance = active_embedder.model_provenance
     training_cache = get_or_create_training_embeddings(training_dir, out_path, active_embedder)
 
     run_a_res = _evaluate_single_run("A", paired_a, cfg_a, training_cache, active_embedder, topk=topk)
@@ -2470,6 +2567,7 @@ def evaluate_runs(
             ("device", getattr(active_embedder, "device_description", device)),
             ("cuda_visible_devices", os.environ.get("CUDA_VISIBLE_DEVICES", "")),
             ("models_and_licences", getattr(active_embedder, "models_used", MODEL_LICENCE_TABLE)),
+            ("model_provenance", getattr(active_embedder, "model_provenance", resolved_provenance)),
             (
                 "config",
                 {
@@ -2606,6 +2704,31 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Top-k nearest training images for CSD style cosine (default: 5).",
     )
     parser.add_argument(
+        "--csd-revision",
+        default=None,
+        help="Optional 40-hex HF commit SHA pin for tomg-group-umd/CSD-ViT-L (default: built-in pin or SDLAB_CSD_REVISION).",
+    )
+    parser.add_argument(
+        "--csd-sha256",
+        default=None,
+        help="Optional 64-hex SHA-256 digest for CSD-ViT-L pytorch_model.bin (or set SDLAB_CSD_SHA256).",
+    )
+    parser.add_argument(
+        "--clip-revision",
+        default=None,
+        help="Optional 40-hex HF commit SHA pin for openai/clip-vit-base-patch32 (or set SDLAB_CLIP_REVISION).",
+    )
+    parser.add_argument(
+        "--dino-revision",
+        default=None,
+        help="Optional 40-hex HF commit SHA pin for facebook/dinov2-base (or set SDLAB_DINO_REVISION).",
+    )
+    parser.add_argument(
+        "--require-pinned-models",
+        action="store_true",
+        help="Fail closed (UNPINNED_MODEL_REVISION) unless all HF evaluation model revisions are pinned to 40-hex commit SHAs.",
+    )
+    parser.add_argument(
         "--fake-embedder",
         action="store_true",
         help="Use deterministic synthetic fake embedder (for unit/CLI tests on synthetic fixtures).",
@@ -2621,6 +2744,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         run_dirs = _parse_run_args(args.run)
         steps = _parse_steps_arg(args.steps)
         embedder = FakeEmbedder() if args.fake_embedder else None
+        model_revisions: dict[str, str] = {}
+        if args.csd_revision:
+            model_revisions["tomg-group-umd/CSD-ViT-L"] = args.csd_revision
+        if args.clip_revision:
+            model_revisions["openai/clip-vit-base-patch32"] = args.clip_revision
+        if args.dino_revision:
+            model_revisions["facebook/dinov2-base"] = args.dino_revision
         evaluate_runs(
             training_dir=args.training_dir,
             run_dirs=run_dirs,
@@ -2634,6 +2764,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             corridors_sha=args.corridors_sha,
             embedder=embedder,
             topk=args.topk,
+            model_revisions=model_revisions or None,
+            csd_sha256=args.csd_sha256,
+            require_pinned_models=args.require_pinned_models,
         )
         return 0
     except CheckpointEvalRefusal as exc:

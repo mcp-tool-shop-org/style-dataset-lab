@@ -25,7 +25,7 @@
 
 - [x] `[all]` Errors follow the Structured Error Shape: `code`, `message`, `hint`, `cause?`, `retryable?` (2026-04-14)
 - [x] `[cli]` `sdlab` exits non-zero on error; stderr carries structured messages (2026-04-21)
-- [x] `[cli]` `--help` and subcommand help accurate for v3.0.0 surface (2026-04-21)
+- [x] `[cli]` `--help` and subcommand help accurate for v3.8.0 surface (2027-01-02)
 - [ ] `[mcp]` SKIP: not an MCP server
 - [ ] `[mcp]` SKIP: not an MCP server
 - [ ] `[desktop]` SKIP: not a desktop app
@@ -44,15 +44,15 @@
 ## D. Shipping Hygiene
 
 - [x] `[all]` `verify` script exists (test + build + smoke in one command) (2026-04-21 — `npm run verify` runs `sdlab --help && sdlab project doctor --project star-freight`)
-- [x] `[all]` Version in manifest matches git tag (2026-04-21 — v3.0.0)
-- [x] `[all]` Dependency scanning runs in CI (ecosystem-appropriate) (2026-04-21 — `.github/dependabot.yml` monitors npm + github-actions monthly; zero runtime deps keep the surface trivial)
-- [x] `[all]` Automated dependency update mechanism exists (2026-04-21 — `.github/dependabot.yml` opens grouped monthly PRs)
-- [x] `[npm]` `npm pack --dry-run` includes README, CHANGELOG, LICENSE, SECURITY, CONTRIBUTING, CODE_OF_CONDUCT and the canonical `bin/`, `lib/`, `scripts/`, `templates/` trees; excludes wave-specific one-off curation scripts via `files` negation (2026-04-21 — 135 files, 173.9 kB tarball)
+- [x] `[all]` Version in manifest matches git tag (2027-01-02 — v3.8.0)
+- [x] `[all]` Dependency scanning runs in CI (ecosystem-appropriate) (2027-01-02 — `npm audit --audit-level=high` for root + `site/` in CI; `.github/dependabot.yml` monitors `npm`, `pip` (`/scripts/colab/locks`), and `github-actions` monthly)
+- [x] `[all]` Automated dependency update mechanism exists (2027-01-02 — `.github/dependabot.yml` monitors root npm, `site/` npm, `/scripts/colab/locks` pip, and `github-actions`)
+- [x] `[npm]` `npm pack --dry-run` includes README, CHANGELOG, LICENSE, SECURITY, CONTRIBUTING, CODE_OF_CONDUCT and the canonical `bin/`, `lib/`, `runtime/`, `scripts/`, `templates/` trees; excludes wave-specific one-off curation scripts and Python helper scripts via `files` negation (2027-01-02)
 - [x] `[npm]` `engines.node` set (2026-04-14 — >=20)
-- [x] `[npm]` `package-lock.json` present and matches `package.json` version (2026-04-21 — regenerated from stale v2.2.1 to v3.0.0; zero runtime deps keep it shallow)
+- [x] `[npm]` `package-lock.json` present and matches `package.json` version (2027-01-02 — v3.8.0; single runtime dependency `yaml`)
 - [ ] `[vsix]` SKIP: not a VS Code extension
 - [ ] `[desktop]` SKIP: not a desktop app
-- [x] `[all]` Test suite green on Node 20 + Node 22 (2026-04-21 — 63 tests across 11 files; `node --test tests/**/*.test.js`)
+- [x] `[all]` Test suite green on Node 20, 22, 24 + Python 3.12, 3.13, 3.14 with `>= 90%` JS & Python coverage gates (2027-01-02)
 
 ## E. Identity (soft gate — does not block ship)
 

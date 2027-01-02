@@ -41,6 +41,7 @@ jobs:
     permissions:
       contents: read
     strategy:
+      fail-fast: false
       matrix:
         node-version: [20, 22, 24]
     env:
@@ -58,6 +59,8 @@ jobs:
       # Atlas requires Node 22 or later, so the check runs on the 22 cell only.
       - name: Atlas check
         if: matrix.node-version == 22
+        env:
+          npm_config_ignore_scripts: 'true'
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
       - run: npm ci --ignore-scripts
       - name: Audit root dependencies (Node 22 only)
@@ -107,6 +110,7 @@ jobs:
       - name: Verify script
         run: npm run verify
       - name: Tests
+        if: matrix.node-version != 22
         run: npm test
       - name: Coverage (Node 22 only)
         id: tests
@@ -170,6 +174,38 @@ jobs:
           if-no-files-found: error
           retention-days: 3
           overwrite: true
+
+  python-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12.15', '3.13', '3.14.9']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python (${{ matrix.python-version }})
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-bootstrap"
+          printf 'uv==0.13.5 --hash=sha256:fa8d26e08e34c29c0c4e820cf3181757086d547240b4f4d31ff1d8bd810ca946\n' > "$RUNNER_TEMP/uv-bootstrap.txt"
+          "$RUNNER_TEMP/uv-bootstrap/bin/python" -m pip install --quiet --require-hashes --only-binary :all: --no-deps -r "$RUNNER_TEMP/uv-bootstrap.txt"
+          export PATH="$RUNNER_TEMP/uv-bootstrap/bin:$HOME/.local/bin:$PATH"
+          uv python install "${{ matrix.python-version }}"
+          uv venv .venv-py --python "${{ matrix.python-version }}"
+          uv pip install --python .venv-py/bin/python \
+            pytest==9.2.0 \
+            pillow==13.0.0 \
+            numpy==2.5.4 \
+            scipy==1.18.1
+          .venv-py/bin/python --version
+      - name: Python tests
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+        run: .venv-py/bin/python -m pytest tests/colab tests/checkpoint_eval
 
   codecov:
     # Uploads what the test job saved, from a job of its own, so the OIDC
