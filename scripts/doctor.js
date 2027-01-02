@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { parseArgs, getProjectName } from '../lib/args.js';
 import { REPO_ROOT, getProjectRoot, getRuntimeDir } from '../lib/paths.js';
 import { runtimeError, handleCliError } from '../lib/errors.js';
-import { info, setLogLevel } from '../lib/log.js';
+import { info, log, result, setLogLevel } from '../lib/log.js';
 
 const REQUIRED_CONFIG_FILES = [
   'project.json',
@@ -60,8 +60,8 @@ function pass(msg) { info(`  \x1b[32m✓\x1b[0m ${msg}`); }
 // hint is optional so existing terse call sites (a handful of genuinely
 // self-explanatory failures) keep working unchanged.
 function fail(msg, hint) {
-  console.log(`  \x1b[31m✗\x1b[0m ${msg}`);
-  if (hint) console.log(`    \x1b[33mHint:\x1b[0m ${hint}`);
+  log(`  \x1b[31m✗\x1b[0m ${msg}`);
+  if (hint) log(`    \x1b[33mHint:\x1b[0m ${hint}`);
 }
 function warn(msg) { info(`  \x1b[33m⚠\x1b[0m ${msg}`); }
 
@@ -616,9 +616,9 @@ export async function run(argv = process.argv.slice(2)) {
   }
 
   // ── Summary ──
-  console.log('');
+  info('');
   const status = failures === 0 ? '\x1b[32mHEALTHY\x1b[0m' : '\x1b[31mFAILED\x1b[0m';
-  console.log(`═══ ${status} — ${passes} passed, ${failures} failed, ${warnings} warnings ═══`);
+  result(`═══ ${status} — ${passes} passed, ${failures} failed, ${warnings} warnings ═══`);
 
   if (failures > 0) {
     throw runtimeError(
